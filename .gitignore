@@ -5,3 +5,5 @@ dist
 .playwright-mcp
 banner.html
 src/banner.js
+/cv/
+/marca/
