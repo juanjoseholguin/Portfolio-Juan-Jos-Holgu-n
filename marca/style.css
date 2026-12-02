@@ -345,3 +345,17 @@ html.dark .work-bg span { color: rgb(255 255 255 / 0.07); } html.dark .work-titl
   .band div { font-size: 1.4rem; } .mascot { top: 11%; }
   .floaters .f2, .floaters .f5 { display: none; }
 }
+
+/* Pencil Sketch */
+.sketch { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; padding: clamp(90px, 12vw, 160px) var(--gutter); background: #f4f1e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E"); color: #2a2a2a; }
+.hand { font-family: 'Caveat', cursive; font-size: 1.9rem; }
+.sk-copy .hand { margin-top: 18px; color: #555; }
+.sk-art { width: 100%; }
+.sk-art .d { stroke-dasharray: 1400; stroke-dashoffset: 1400; transition: stroke-dashoffset 2.6s cubic-bezier(.22,1,.36,1); }
+.sketch.in .d { stroke-dashoffset: 0; }
+.sketch.in .d:nth-child(2) { transition-delay: .4s; } .sketch.in .d:nth-child(3) { transition-delay: .8s; } .sketch.in .d:nth-child(4) { transition-delay: 1.2s; } .sketch.in .d:nth-child(n+5) { transition-delay: 1.6s; }
+.hatchfill { transition: opacity 1s 2.2s; } .sketch.in .hatchfill { opacity: .7; }
+.note { font-size: 30px; opacity: 0; transition: opacity .6s 2.6s; } .note.n2 { transition-delay: 3s; } .sketch.in .note { opacity: 1; }
+.sketch.in .sk-art g { animation: boil .3s steps(2) infinite 3.4s; }
+@keyframes boil { 50% { transform: translate(.4px, -.3px); } }
+@media (max-width: 860px) { .sketch { grid-template-columns: 1fr; } }

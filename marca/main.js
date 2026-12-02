@@ -151,7 +151,7 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     requestAnimationFrame(step);
   });
 }), { threshold: 0.25 });
-$$('[data-reveal], [data-wipe]').forEach((el) => io.observe(el));
+$$('[data-reveal], [data-wipe], [data-sketch]').forEach((el) => io.observe(el));
 $$('.tools span').forEach((s, i) => s.style.setProperty('--n', i));
 
 // Cursor, imanes y brillo del vidrio

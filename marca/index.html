@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f3f1ec" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,900;1,900&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,900;1,900&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%2321c55e' d='M0-48C5-20 9-14 18-18S38-38 34-34 18-9 20-3 48 0 48 0 20 4 20 9 38 34 34 34 13 18 9 20 5 48 0 48-5 20-9 20-34 38-34 34-18 13-20 9-48 0-48 0-20-4-20-9-38-34-34-34-13-18-9-20-5-48 0-48Z'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./style.css" />
 </head>
@@ -104,6 +104,24 @@
       <div class="tunnel" aria-label="Projects"></div>
       <div class="work-progress mono"><span id="work-i">01</span> / <span id="work-n">12</span></div>
     </div>
+  </section>
+
+  <section class="sketch" data-sketch>
+    <div class="sk-copy"><p class="mono kicker">Process</p><h2 class="big"><span>Every interface</span><span><i class="serif">starts as a sketch.</i></span></h2><p class="hand">research → wireframe → system → code ✓</p></div>
+    <svg class="sk-art" viewBox="0 0 600 460" aria-hidden="true">
+      <defs><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="2" /><feDisplacementMap in="SourceGraphic" scale="2.4" /></filter>
+      <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v7" stroke="#555" stroke-width="1.2" /></pattern></defs>
+      <g filter="url(#pencil)" fill="none" stroke="#3a3a3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="d" d="M40 60h200v340H40z" /><path class="d" d="M60 90h160M60 120h110M60 160h160v90H60zM60 280h70v40H60zM150 280h70v40h-70zM60 350h160" />
+        <path class="d" d="M300 70h260v200H300zM300 105h260M320 140h90v100h-90zM430 140h110M430 170h80M430 200h100" />
+        <path class="d" d="M300 320c60-40 120 40 180-10s60-20 80 0" stroke="#ff3db8" stroke-width="3.5" />
+        <circle class="d" cx="540" cy="380" r="34" stroke="#2347e8" stroke-width="3" />
+        <path class="d" d="M250 200q30-10 45 0" /><path class="d" d="M288 192l8 8-10 4" />
+      </g>
+      <rect class="hatchfill" x="60" y="160" width="160" height="90" fill="url(#hatch)" opacity="0" />
+      <text class="hand note" x="330" y="300" fill="#ff3db8">user flow!</text>
+      <text class="hand note n2" x="500" y="440" fill="#2347e8">ship it</text>
+    </svg>
   </section>
 
   <section class="services" data-wipe>
