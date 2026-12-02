@@ -26,7 +26,7 @@ const count = $('#count');
 document.body.classList.add('loading');
 let shown = 0;
 const target = { v: 0 };
-const imgs = $$('.person img');
+const imgs = $$('.polaroid img');
 let loaded = 0;
 imgs.forEach((im) => (im.complete ? loaded++ : im.addEventListener('load', () => loaded++, { once: true })));
 const start = performance.now();
@@ -61,22 +61,19 @@ addEventListener('resize', measure);
 new ResizeObserver(measure).observe(document.body);
 
 // Casco y lápiz: trayectoria con el scroll
-const helmet = $('.helmet'), pencil = $('.pencil'), heroPin = $('.hero-pin');
-function heroFrame(p, t) {
-  const h = ease(clamp(p / 0.72));
-  const arc = Math.sin(clamp(p / 0.72) * Math.PI);
-  const idle = (1 - h) * Math.sin(t / 600) * 10;
-  helmet.style.transform = `translate(${(1 - h) * 120}%, ${-(1 - h) * 125 - arc * 25 + idle}%) rotate(${(1 - h) * -340 + Math.sin(t / 900) * (1 - h) * 8}deg) scale(${1 + (1 - h) * 0.25})`;
-  const q = ease(clamp((p - 0.15) / 0.6));
-  pencil.style.transform = `translate(${-(1 - q) * 160}%, ${-(1 - q) * 210 + (1 - q) * Math.sin(t / 700) * 8}%) rotate(${(1 - q) * 260 + 8}deg)`;
-  heroPin.style.setProperty('--p', h.toFixed(3));
-  heroPin.style.setProperty('--tag', ease(clamp((p - 0.72) / 0.2)).toFixed(3));
-}
+const heroPin = $('.hero-pin'), pupils = $$('.pupil');
+function heroFrame(p) { heroPin.style.setProperty('--p', ease(p).toFixed(3)); }
+addEventListener('pointermove', (e) => {
+  const dx = clamp((e.clientX / innerWidth - 0.7) * 2, -1, 1), dy = clamp((e.clientY / innerHeight - 0.3) * 2, -1, 1);
+  pupils.forEach((pp) => pp.setAttribute('transform', `translate(${dx * 4} ${dy * 5})`));
+}, { passive: true });
 
 // Túnel de tarjetas
 const tunnel = $('.tunnel');
 const GAP = 1100;
-let cards = [];
+let cards = [], lastIdx = -1;
+const COLORS = ['#d7ff3a', '#c9b5ff', '#ffd400', '#ff9ad5', '#7fd1ff', '#ff7a45'];
+const workPin = $('.work-pin'), workName = $('#work-name');
 projectsReady.then((all) => {
   const list = all.slice(0, 12);
   $('#work-n').textContent = String(list.length).padStart(2, '0');
@@ -90,7 +87,7 @@ projectsReady.then((all) => {
     a.setAttribute('aria-label', `${p.name}, open on Behance`);
     tunnel.append(a);
     const [sx, sy] = spots[i % spots.length];
-    return { el: a, x: sx, y: sy, z: -i * GAP, r: (i % 2 ? 1 : -1) * (8 + (i % 3) * 5) };
+    return { el: a, name: p.name.split(/[·|:.]/)[0].trim(), x: sx, y: sy, z: -i * GAP, r: (i % 2 ? 1 : -1) * (8 + (i % 3) * 5) };
   });
   window.dispatchEvent(new CustomEvent('projects', { detail: all }));
 });
@@ -107,8 +104,12 @@ function tunnelFrame(q) {
     c.el.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
     c.el.style.transform = `translate3d(${c.x * M.vw * k}px, ${c.y * M.vh}px, ${z}px) rotateY(${c.r * (1 - o * 0.6)}deg)`;
   }
+  const idx = clamp(Math.round((travel - 600) / GAP), 0, cards.length - 1);
+  if (idx !== lastIdx) { lastIdx = idx; workPin.style.setProperty('--wbg', COLORS[idx % COLORS.length]); workName.textContent = cards[idx].name; }
   $('#work-i').textContent = String(clamp(Math.round((travel - 600) / GAP) + 1, 1, cards.length)).padStart(2, '0');
 }
+
+new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); (await import('./balls.js')).createBalls($('.balls')); }, { rootMargin: '100% 0px' }).observe($('.toolbox'));
 
 // Ciudad 3D: se carga cuando está cerca
 let cityApi = null;
@@ -126,7 +127,7 @@ const cityUi = $(".city-ui");
 function frame(t) {
   sy += (scrollY - sy) * (reduced ? 1 : 0.14);
   const y = sy, vh = M.vh;
-  heroFrame(reduced ? 1 : clamp((y - M.hero) / (M.heroH - vh)), t);
+  heroFrame(reduced ? 1 : clamp((y - M.hero) / (M.heroH - vh)));
   lines.forEach((l, i) => {
     const rel = clamp((y + vh - M.lines[i]) / (vh * 2));
     l.style.transform = `translateX(${(Number(l.dataset.speed) * (rel - 0.5) * 40) - (Number(l.dataset.speed) > 0 ? 30 : 10)}%)`;

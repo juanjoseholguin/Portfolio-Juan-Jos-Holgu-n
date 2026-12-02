@@ -12,13 +12,13 @@ export function createCity(canvas, projects, label) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const SKY = new THREE.Color('#cfe3f2');
+  const SKY = new THREE.Color('#120c3a');
   scene.background = SKY;
-  scene.fog = new THREE.Fog('#dfe9f0', 60, 230);
+  scene.fog = new THREE.Fog('#1a1150', 50, 210);
   const camera = new THREE.PerspectiveCamera(small ? 62 : 50, 1, 0.1, 400);
 
-  scene.add(new THREE.HemisphereLight('#ffffff', '#b9a98f', 1.5));
-  const sun = new THREE.DirectionalLight('#fff1dc', 2.6);
+  scene.add(new THREE.HemisphereLight('#7f8cff', '#2a1a3a', 0.9));
+  const sun = new THREE.DirectionalLight('#9fb4ff', 0.9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 160 });
@@ -52,9 +52,8 @@ export function createCity(canvas, projects, label) {
   const winCanvas = document.createElement('canvas');
   winCanvas.width = winCanvas.height = 128;
   const g = winCanvas.getContext('2d');
-  g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128);
-  g.fillStyle = '#8fa3b3'; g.fillRect(18, 16, 40, 52); g.fillRect(72, 16, 40, 52); g.fillRect(18, 80, 40, 40); g.fillRect(72, 80, 40, 40);
-  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(18, 16, 14, 52); g.fillRect(72, 80, 14, 40);
+  g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128);
+  for (const [x, y, w, h] of [[18, 16, 40, 52], [72, 16, 40, 52], [18, 80, 40, 40], [72, 80, 40, 40]]) { g.fillStyle = Math.random() > 0.45 ? (Math.random() > 0.5 ? '#ffd27a' : '#ff9ad5') : '#1b1f33'; g.fillRect(x, y, w, h); }
   const winTex = new THREE.CanvasTexture(winCanvas);
   winTex.colorSpace = THREE.SRGBColorSpace;
   winTex.wrapS = winTex.wrapT = THREE.RepeatWrapping;
@@ -69,7 +68,7 @@ export function createCity(canvas, projects, label) {
       const w = 10 + rnd() * 10, d = 12 + rnd() * 8, h = 12 + rnd() * (rnd() > 0.8 ? 60 : 30);
       const tex = winTex.clone(); tex.needsUpdate = true; tex.repeat.set(Math.round(w / 3.2), Math.round(h / 3.6));
       const color = palette[Math.floor(rnd() * palette.length)];
-      const b = mesh(new THREE.BoxGeometry(d, h, w), std(color, { map: tex, roughness: 0.7 }), s * (ROAD + WALK + 1 + d / 2), h / 2, z - w / 2);
+      const b = mesh(new THREE.BoxGeometry(d, h, w), std(color, { emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.3, roughness: 0.7 }), s * (ROAD + WALK + 1 + d / 2), h / 2, z - w / 2);
       scene.add(b);
       scene.add(mesh(new THREE.BoxGeometry(d + 0.6, 0.6, w + 0.6), std('#2b2a28'), b.position.x, h + 0.3, b.position.z));
       z -= w + 1 + rnd() * 3;
@@ -86,6 +85,7 @@ export function createCity(canvas, projects, label) {
     } else {
       scene.add(mesh(new THREE.CylinderGeometry(0.08, 0.1, 6), lamp, x, 3.1, z));
       scene.add(mesh(new THREE.BoxGeometry(1.4, 0.15, 0.3), lamp, x - s * 0.6, 6.1, z));
+      scene.add(mesh(new THREE.SphereGeometry(0.28, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffe2a0' }), x - s * 1.1, 5.9, z, false));
     }
   }
 
@@ -109,6 +109,9 @@ export function createCity(canvas, projects, label) {
     face.position.set(0, LIFT + H / 2, 0.06);
     face.userData = { project: p, group };
     group.add(face);
+    const neon = new THREE.Mesh(new THREE.BoxGeometry(W + 1.2, 0.15, 0.15), new THREE.MeshBasicMaterial({ color: ['#21c55e', '#ff3db8', '#2f6bff', '#ffd400'][i % 4] }));
+    neon.position.set(0, LIFT - 0.3, 0.3); group.add(neon);
+    const glow = new THREE.PointLight(['#21c55e', '#ff3db8', '#2f6bff', '#ffd400'][i % 4], 40, 22, 1.5); glow.position.set(0, LIFT + H / 2, 4); group.add(glow);
     // Lámparas sobre la valla
     for (const px of [-W / 3, 0, W / 3]) group.add(mesh(new THREE.BoxGeometry(0.2, 0.2, 1.2), frameMat, px, LIFT + H + 0.5, 0.4, false));
     scene.add(group);
