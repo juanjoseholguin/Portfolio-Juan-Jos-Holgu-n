@@ -26,7 +26,7 @@ const count = $('#count');
 document.body.classList.add('loading');
 let shown = 0;
 const target = { v: 0 };
-const imgs = $$('.polaroid img');
+const imgs = [];
 let loaded = 0;
 imgs.forEach((im) => (im.complete ? loaded++ : im.addEventListener('load', () => loaded++, { once: true })));
 const start = performance.now();
@@ -151,7 +151,8 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     requestAnimationFrame(step);
   });
 }), { threshold: 0.25 });
-$$('[data-reveal]').forEach((el) => io.observe(el));
+$$('[data-reveal], [data-wipe]').forEach((el) => io.observe(el));
+$$('.tools span').forEach((s, i) => s.style.setProperty('--n', i));
 
 // Cursor, imanes y brillo del vidrio
 const cursor = $('.cursor');

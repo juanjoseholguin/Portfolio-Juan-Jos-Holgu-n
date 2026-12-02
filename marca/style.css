@@ -261,3 +261,33 @@ footer { margin-top: clamp(80px, 12vw, 160px); }
   .hero .sticker.s-smile { right: 40%; top: 74%; }
   .hero-title { font-size: clamp(2.6rem, 13vw, 4rem); }
 }
+
+/* ===== v4: más movimiento ===== */
+.hero-logo { position: absolute; z-index: 1; left: 50%; bottom: -6%; translate: -50% 0; font-size: clamp(8rem, 34vw, 34rem); color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / 0.35); white-space: nowrap; animation: drift-x 18s ease-in-out infinite alternate; pointer-events: none; }
+.hero-logo .logo-word .i svg { fill: rgb(215 255 58 / 0.7); }
+@keyframes drift-x { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+.floaters { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.floaters > * { position: absolute; animation: floaty 9s ease-in-out infinite alternate; }
+.floaters .f1 { width: 90px; height: 90px; border-radius: 50%; background: #ff3db8; left: 4%; top: 12%; }
+.floaters .f2 { width: 140px; height: 60px; border-radius: 999px; background: #2347e8; right: 6%; top: 8%; animation-duration: 11s; rotate: -18deg; }
+.floaters .f3 { width: 70px; height: 70px; background: #ffd400; left: 46%; bottom: 6%; rotate: 20deg; border-radius: 14px; animation-duration: 7s; }
+.floaters .f4 { width: 110px; fill: #21c55e; right: 10%; bottom: 10%; animation: spin 12s linear infinite; }
+.floaters .f5 { width: 46px; height: 46px; border: 6px solid #111; border-radius: 50%; left: 30%; top: 4%; animation-duration: 6s; }
+@keyframes floaty { to { transform: translate(30px, -40px) rotate(25deg); } }
+.about, .contact { position: relative; } .about > *:not(.floaters), .contact > *:not(.floaters) { position: relative; z-index: 1; }
+.about-blocks .mini { border-radius: 0; border: 0; background: none; box-shadow: none; width: 90px; animation: spin 10s linear infinite; filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.25)); }
+.band { overflow: hidden; background: #d7ff3a; color: #111; padding: 18px 0; rotate: -2deg; margin: -10px -2vw; position: relative; z-index: 3; border-block: 3px solid #111; }
+.band.b2 { background: #ff3db8; color: #fff; rotate: 2deg; }
+.band div { display: flex; gap: 28px; width: max-content; font: 900 clamp(1.6rem, 3.6vw, 3rem)/1 var(--grot); text-transform: uppercase; letter-spacing: -0.03em; animation: tape 22s linear infinite; }
+.band.b2 div { animation-direction: reverse; }
+@keyframes tape { to { transform: translateX(-50%); } }
+[data-wipe] { clip-path: inset(6% 4% 6% 4% round 48px); transition: clip-path 1.2s var(--ease); }
+[data-wipe].in { clip-path: inset(0 0 0 0 round 0); }
+.blk { opacity: 0; transform: translateY(60px) rotate(8deg); transition: opacity 0.8s var(--out), transform 1s var(--out); }
+.in .blk, .about-blocks.in .blk { opacity: 1; transform: none; }
+.about-blocks.in .blk:nth-child(2) { transition-delay: 0.1s; } .about-blocks.in .blk:nth-child(3) { transition-delay: 0.2s; } .about-blocks.in .blk:nth-child(4) { transition-delay: 0.3s; }
+.tools span { animation: pop-in 0.6s var(--out) both; animation-play-state: paused; }
+.tools.in span { animation-play-state: running; }
+@keyframes pop-in { from { transform: scale(0) rotate(-40deg); } }
+.tools span:nth-child(n) { animation-delay: calc(var(--n, 0) * 60ms); }
+.kicker::before { content: '✱ '; color: var(--green); display: inline-block; animation: spin 6s linear infinite; }
