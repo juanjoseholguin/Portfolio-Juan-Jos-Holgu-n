@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchRecent, mergeProjects } from '../lib/behance.mjs';
+import { fetchRecent, mergeProjects, fillDescriptions } from '../lib/behance.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'public/data');
@@ -43,6 +43,7 @@ async function main() {
     .then((text) => JSON.parse(text).window ?? [])
     .catch(() => []);
   const { projects: merged, window, removed } = mergeProjects(recent, previous, previousWindow);
+  await fillDescriptions(merged);
   if (removed.length) console.log(`Quitados de Behance: ${removed.join(', ')}`);
 
   if (!merged.length) {

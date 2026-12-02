@@ -73,7 +73,7 @@ const tunnel = $('.tunnel');
 const GAP = 1100;
 let cards = [], lastIdx = -1;
 const COLORS = ['#d7ff3a', '#c9b5ff', '#ffd400', '#ff9ad5', '#7fd1ff', '#ff7a45'];
-const workPin = $('.work-pin'), workName = $('#work-name');
+const workPin = $('.work-pin'), workName = $('#work-name'), wt = $('#work-title'), wd = $('#work-desc'), wi = $('.work-info');
 projectsReady.then((all) => {
   const list = all.slice(0, 12);
   $('#work-n').textContent = String(list.length).padStart(2, '0');
@@ -87,7 +87,7 @@ projectsReady.then((all) => {
     a.setAttribute('aria-label', `${p.name}, open on Behance`);
     tunnel.append(a);
     const [sx, sy] = spots[i % spots.length];
-    return { el: a, name: p.name.split(/[·|:.]/)[0].trim(), x: sx, y: sy, z: -i * GAP, r: (i % 2 ? 1 : -1) * (8 + (i % 3) * 5) };
+    return { el: a, full: p.name, desc: (p.description || 'Open the case study on Behance.').split(/(?<=\.)\s/)[0].slice(0, 140), name: p.name.split(/[·|:.]/)[0].trim(), x: sx, y: sy, z: -i * GAP, r: (i % 2 ? 1 : -1) * (8 + (i % 3) * 5) };
   });
   window.dispatchEvent(new CustomEvent('projects', { detail: all }));
 });
@@ -105,7 +105,7 @@ function tunnelFrame(q) {
     c.el.style.transform = `translate3d(${c.x * M.vw * k}px, ${c.y * M.vh}px, ${z}px) rotateY(${c.r * (1 - o * 0.6)}deg)`;
   }
   const idx = clamp(Math.round((travel - 600) / GAP), 0, cards.length - 1);
-  if (idx !== lastIdx) { lastIdx = idx; workPin.style.setProperty('--wbg', COLORS[idx % COLORS.length]); workName.textContent = cards[idx].name; }
+  if (idx !== lastIdx) { lastIdx = idx; workPin.style.setProperty('--wbg', COLORS[idx % COLORS.length]); workName.textContent = cards[idx].name; wt.textContent = cards[idx].full; wd.textContent = cards[idx].desc; wi.classList.remove('flip'); void wi.offsetWidth; wi.classList.add('flip'); }
   $('#work-i').textContent = String(clamp(Math.round((travel - 600) / GAP) + 1, 1, cards.length)).padStart(2, '0');
 }
 
@@ -183,3 +183,21 @@ $$('[data-drag]').forEach((s) => {
   const end = () => { on = false; s.classList.remove('dragging'); };
   s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
 });
+
+// Modo oscuro
+const modeBtn = $('.mode');
+try { if (localStorage.getItem('dark') === '1') document.documentElement.classList.add('dark'); } catch {}
+modeBtn.addEventListener('click', () => { const on = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('dark', on ? '1' : '0'); } catch {} });
+
+// Lista de servicios: imagen que sigue al cursor
+const svcImg = $('.svc-img');
+$$('.svc li').forEach((li) => {
+  li.addEventListener('pointerenter', () => { svcImg.src = li.dataset.img; svcImg.classList.add('on'); });
+  li.addEventListener('pointerleave', () => svcImg.classList.remove('on'));
+});
+addEventListener('pointermove', (e) => { if (svcImg.classList.contains('on')) svcImg.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 120}px)`; }, { passive: true });
+
+// Luces apagadas: la linterna sigue al cursor
+const lights = $('[data-lights]');
+projectsReady.then((all) => { $('.lights-grid').innerHTML = all.slice(0, 24).map((p) => `<img src="${p.cover}" alt="" loading="lazy" />`).join(''); });
+lights.addEventListener('pointermove', (e) => { const r = lights.getBoundingClientRect(); lights.style.setProperty('--mx', `${e.clientX - r.left}px`); lights.style.setProperty('--my', `${e.clientY - r.top}px`); });

@@ -68,7 +68,7 @@ export function createCity(canvas, projects, label) {
       const w = 10 + rnd() * 10, d = 12 + rnd() * 8, h = 12 + rnd() * (rnd() > 0.8 ? 60 : 30);
       const tex = winTex.clone(); tex.needsUpdate = true; tex.repeat.set(Math.round(w / 3.2), Math.round(h / 3.6));
       const color = palette[Math.floor(rnd() * palette.length)];
-      const b = mesh(new THREE.BoxGeometry(d, h, w), std(color, { emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.3, roughness: 0.7 }), s * (ROAD + WALK + 1 + d / 2), h / 2, z - w / 2);
+      const b = mesh(new THREE.BoxGeometry(d, h, w), std(color, { emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.3, roughness: 0.7 }), s * (ROAD + WALK + 9 + d / 2), h / 2, z - w / 2);
       scene.add(b);
       scene.add(mesh(new THREE.BoxGeometry(d + 0.6, 0.6, w + 0.6), std('#2b2a28'), b.position.x, h + 0.3, b.position.z));
       z -= w + 1 + rnd() * 3;
@@ -93,7 +93,9 @@ export function createCity(canvas, projects, label) {
   const loader = new THREE.TextureLoader();
   const boards = [];
   const frameMat = std('#151413', { roughness: 0.5, metalness: 0.3 });
-  const list = projects.length ? projects.slice(0, count) : [];
+  const MSG = [['DESIGN', 'at night', '#d7ff3a'], ['MUSIC', '& sports', '#ff3db8'], ['2×', 'award winner', '#ffd400'], ['RESEARCH', 'first', '#7fd1ff'], ['MOTION', 'stop motion', '#ff7a45'], ['HIRE', 'me →', '#c9b5ff'], ['CALI', 'Colombia', '#21c55e'], ['CODE', '& craft', '#ffffff']];
+  const msgTex = ([a, b, bg]) => { const cv = document.createElement('canvas'); cv.width = 808; cv.height = 632; const x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 808, 632); x.fillStyle = '#111'; x.font = '900 190px Inter Tight, sans-serif'; x.textAlign = 'center'; x.fillText(a, 404, 340, 760); x.font = 'italic 110px Instrument Serif, serif'; x.fillText(b, 404, 480, 760); const t = new THREE.CanvasTexture(cv); return t; };
+  const list = MSG.map((m, i) => ({ msg: m, url: i === 5 ? '#contact' : null, name: m[0] + ' ' + m[1] }));
   list.forEach((p, i) => {
     const s = i % 2 ? 1 : -1;
     const z = -14 - i * SPACING;
@@ -103,7 +105,7 @@ export function createCity(canvas, projects, label) {
     const W = 13, H = W * 632 / 808, LIFT = 7.5;
     for (const px of [-W / 3, W / 3]) group.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, LIFT), frameMat, px, LIFT / 2, -0.3));
     group.add(mesh(new THREE.BoxGeometry(W + 0.8, H + 0.8, 0.5), frameMat, 0, LIFT + H / 2, -0.2));
-    const tex = loader.load(p.cover);
+    const tex = msgTex(p.msg);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
     face.position.set(0, LIFT + H / 2, 0.06);
@@ -173,7 +175,7 @@ export function createCity(canvas, projects, label) {
     mx = ndc.x; my = ndc.y;
   });
   canvas.addEventListener('pointerleave', () => ndc.set(9, 9));
-  canvas.addEventListener('click', () => { if (hovered) window.open(hovered.userData.project.url, '_blank', 'noopener'); });
+  canvas.addEventListener('click', () => { if (hovered?.userData.project.url) location.hash = hovered.userData.project.url; });
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -216,7 +218,7 @@ export function createCity(canvas, projects, label) {
       canvas.style.cursor = hit ? 'pointer' : '';
       canvas.classList.toggle('hot', !!hit);
       label.hidden = !hit;
-      if (hit) label.innerHTML = `${escapeHtml(hit.userData.project.name)}<small>Open on Behance ↗</small>`;
+      if (hit) label.innerHTML = `${escapeHtml(hit.userData.project.name)}`;
     }
     if (hovered) {
       hovered.userData.group.scale.lerp(v.set(1.06, 1.06, 1.06), 0.2);

@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fetchRecent, mergeProjects } from '../lib/behance.mjs';
+import { fetchRecent, mergeProjects, fillDescriptions } from '../lib/behance.mjs';
 
 const readJson = async (file) => JSON.parse(await fs.readFile(path.join(process.cwd(), 'public/data', file), 'utf8'));
 
@@ -10,7 +10,8 @@ export default async function handler(req, res) {
     const [profile, saved] = await Promise.all([readJson('profile.json'), readJson('projects.json')]);
     const recent = await fetchRecent(profile.behanceUsername);
     const known = new Map(saved.projects.map((p) => [p.id, p]));
-    const projects = mergeProjects(recent, saved.projects, saved.window).projects.map(({ coverUrl, ...p }) => {
+    const merged = await fillDescriptions(mergeProjects(recent, saved.projects, saved.window).projects, 3);
+    const projects = merged.map(({ coverUrl, ...p }) => {
       const stored = known.get(p.id);
       const cover = stored?.cover ?? (coverUrl ? `api/cover?u=${encodeURIComponent(coverUrl)}` : null);
       return { ...stored, ...p, description: p.description || stored?.description, cover };

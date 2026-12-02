@@ -45,7 +45,7 @@
 <header class="nav glass">
   <a class="logo" href="#top" aria-label="holguín, home"><span class="logo-word">holg<span class="u">u</span><span class="i">ı<svg viewBox="-50 -50 100 100"><use href="#star" /></svg></span>n</span><sup>®</sup></a>
   <nav aria-label="Sections">
-    <a href="#work">Work</a><a href="#city">City</a><a href="#awards">Awards</a><a class="pill" href="#contact">Let's talk</a>
+    <a href="#work">Work</a><a href="#city">City</a><a href="#awards">Awards</a><button class="mode" type="button" aria-label="Toggle dark mode">◐</button><a class="pill" href="#contact">Let's talk</a>
   </nav>
 </header>
 
@@ -53,8 +53,6 @@
   <section class="hero" data-hero>
     <div class="hero-pin">
       <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hero-corner tl"><b>Juan José Holguín</b><span>Designer who codes</span></div>
-      <div class="hero-corner tr"><span>Cali, Colombia</span><span>Available for work</span></div>
       <h1 class="hero-title"><span class="row"><span>I design</span></span><span class="row swap" aria-label="interfaces, brands, motion, posters, 3D"><span class="words"><b>interfaces</b><b>brands</b><b>motion</b><b>posters</b><b>3D worlds</b><b>interfaces</b></span></span><span class="row"><span><i class="serif">that people</i> feel.</span></span></h1>
       <div class="mascot" data-drag aria-hidden="true"><svg viewBox="-60 -60 120 120"><use href="#star" fill="#21c55e" transform="scale(1.15)" /><g class="eyes"><ellipse cx="-13" cy="-4" rx="9" ry="12" fill="#fff" /><ellipse cx="13" cy="-4" rx="9" ry="12" fill="#fff" /><circle class="pupil" cx="-13" cy="-2" r="5" /><circle class="pupil" cx="13" cy="-2" r="5" /></g><path d="M-10 14q10 9 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" /></svg></div>
       <div class="hero-logo" aria-hidden="true"><span class="logo-word">holg<span class="u">u</span><span class="i">ı<svg viewBox="-50 -50 100 100"><use href="#star" /></svg></span>n</span></div>
@@ -81,7 +79,7 @@
       <svg class="mini" viewBox="-60 -60 120 120"><use href="#star" fill="#121110" /></svg>
     </div>
     <div class="about-copy">
-      <p class="mono kicker">About · 01</p>
+      <p class="mono kicker">About</p>
       <h2 class="big" data-reveal="lines"><span>I turn research</span><span>into interfaces</span><span><i class="serif">people trust.</i></span></h2>
       <p data-reveal="fade">I study Interactive Media Design at Universidad Icesi (graduating 2028) and sit on the program's student committee. I work across UX research, interfaces, design systems, branding, posters, motion and frontend. Music, sports and racing keep me moving.</p>
       <div class="stats" data-reveal="fade">
@@ -89,40 +87,57 @@
         <div><b data-count="34" id="stat-projects">0</b><span>projects on Behance</span></div>
         <div><b data-count="11" data-suffix="s">0</b><span>to screen a candidate with HireFast</span></div>
       </div>
-      <div class="tools" data-reveal="fade" aria-label="Tools">
-        <span title="Figma"><svg viewBox="0 0 24 24"><path d="M8 2h4v6.6H8a3.3 3.3 0 1 1 0-6.6Zm4 0h4a3.3 3.3 0 1 1 0 6.6h-4Zm-4 6.7h4v6.6H8a3.3 3.3 0 1 1 0-6.6Zm8 0a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6ZM8 15.4h4V19a3.3 3.3 0 1 1-4-3.6Z" /></svg></span>
-        <span title="Illustrator"><b>Ai</b></span><span title="Photoshop"><b>Ps</b></span><span title="After Effects"><b>Ae</b></span>
-        <span title="React"><svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><ellipse rx="10" ry="4" /><ellipse rx="10" ry="4" transform="rotate(60)" /><ellipse rx="10" ry="4" transform="rotate(120)" /><circle r="2" fill="currentColor" /></svg></span>
-        <span title="three.js"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21 8 2l13 5Z M8 2l2 13 11-8 M3 21l7-6" /></svg></span>
-        <span title="n8n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="4" cy="12" r="2.4" /><circle cx="12" cy="7" r="2.4" /><circle cx="12" cy="17" r="2.4" /><circle cx="20" cy="12" r="2.4" /><path d="M6.2 11 10 8m-3.8 5L10 16m4.2-8L18 11m-3.8 5L18 13" /></svg></span>
-        <span title="Gemini"><svg viewBox="-12 -12 24 24"><path d="M0-11C1-4 4-1 11 0 4 1 1 4 0 11-1 4-4 1-11 0-4-1-1-4 0-11Z" /></svg></span>
-        <span title="JavaScript"><b>JS</b></span>
-      </div>
     </div>
   </section>
 
   <section data-wipe class="toolbox">
-    <div class="tb-copy"><p class="mono kicker light">Toolbox · 02</p><h2 class="big"><span>Tools I</span><span><i class="serif">play with.</i></span></h2><p>Push them around. Click to make them jump.</p></div>
+    <div class="tb-copy"><p class="mono kicker light">Toolbox</p><h2 class="big"><span>Tools I</span><span><i class="serif">play with.</i></span></h2><p>Push them around. Click to make them jump.</p></div>
     <canvas class="balls" aria-label="3D balls with the logos of my tools"></canvas>
   </section>
 
   <div class="band" aria-hidden="true"><div><span>Brand</span>✱<span>UX research</span>✱<span>Posters</span>✱<span>Motion</span>✱<span>3D</span>✱<span>Interfaces</span>✱<span>Brand</span>✱<span>UX research</span>✱<span>Posters</span>✱<span>Motion</span>✱<span>3D</span>✱<span>Interfaces</span>✱</div></div>
   <section class="work" id="work" data-tunnel>
     <div class="work-pin">
-      <div class="work-title"><p class="mono kicker">Selected work · 03</p><h2 class="big"><span>Fly through</span><span><i class="serif">the work.</i></span></h2></div>
+      <div class="work-title"><p class="mono kicker">Selected work</p><h2 class="big"><span>Fly through</span><span><i class="serif">the work.</i></span></h2></div>
       <div class="work-bg" aria-hidden="true"><span id="work-name"></span></div>
+      <div class="work-info"><b id="work-title"></b><p id="work-desc"></p></div>
       <div class="tunnel" aria-label="Projects"></div>
       <div class="work-progress mono"><span id="work-i">01</span> / <span id="work-n">12</span></div>
     </div>
+  </section>
+
+  <section class="services" data-wipe>
+    <p class="mono kicker">What I do</p>
+    <ul class="svc">
+      <li data-img="/covers/258404671.webp"><b>UX research</b><span>Interviews, insights, trust</span></li>
+      <li data-img="/covers/258911583.webp"><b>Design systems</b><span>Tokens, components, docs</span></li>
+      <li data-img="/covers/259082025.webp"><b>AI automation</b><span>n8n, Gemini, agents</span></li>
+      <li data-img="/covers/256507675.webp"><b>Brand &amp; games</b><span>Identity, packaging, play</span></li>
+      <li data-img="/covers/221578125.webp"><b>Motion</b><span>Stop motion, After Effects</span></li>
+    </ul>
+    <img class="svc-img" alt="" />
+  </section>
+
+  <section class="lights" data-lights>
+    <div class="lights-grid" aria-hidden="true"></div>
+    <div class="lights-copy"><p class="mono kicker light">Lights off</p><h2 class="big"><span>Move the light</span><span><i class="serif">to find the work.</i></span></h2></div>
+  </section>
+
+  <section class="tv-sec">
+    <div class="tv-copy"><p class="mono kicker light">Now playing</p><h2 class="big"><span>Besos</span><span><i class="serif">de Vino.</i></span></h2><p>A stop-motion poem. Best Audiovisual Design, Premio Equinoccio 2025.</p><a class="key glass" data-magnet href="https://www.behance.net/gallery/221578125/StopMotion-%28Animation%29-Poema-Besos-de-Vino" target="_blank" rel="noopener">Watch it ↗</a></div>
+    <a class="tv" href="https://www.behance.net/gallery/221578125/StopMotion-%28Animation%29-Poema-Besos-de-Vino" target="_blank" rel="noopener" aria-label="Watch Besos de Vino">
+      <div class="screen"><img src="/stills/still1.webp" alt="" /><img src="/stills/still2.webp" alt="" /><img src="/stills/still3.webp" alt="" /><i class="noise"></i><span class="rec mono">● PLAY</span></div>
+      <div class="knobs"><i></i><i></i></div>
+    </a>
   </section>
 
   <section class="city" id="city" data-city>
     <div class="city-pin">
       <canvas class="city-canvas" aria-label="3D city with billboards showing projects. Click a billboard to open it."></canvas>
       <div class="city-ui">
-        <p class="mono kicker">Night city · 04</p>
-        <h2 class="big"><span>My work on</span><span><i class="serif">every corner.</i></span></h2>
-        <p class="city-hint">Scroll to walk down the avenue. Click a billboard to open the project.</p>
+        <p class="mono kicker">Night city</p>
+        <h2 class="big"><span>A night in</span><span><i class="serif">my city.</i></span></h2>
+        <p class="city-hint">Scroll to cruise. Every billboard is a piece of me.</p>
       </div>
       <div class="city-label glass" hidden></div>
     </div>
@@ -138,7 +153,7 @@
       </g>
     </svg>
     <div class="wrap">
-      <p class="mono kicker light">Recognition · 05</p>
+      <p class="mono kicker light">Recognition</p>
       <h2 class="mega" data-reveal="lines"><span>Award</span><span><i class="serif">winning.</i></span></h2>
       <div class="award-grid">
         <a class="award glass" data-magnet href="https://www.behance.net/gallery/256507675/Carrera-a-la-locura-Board-Game" target="_blank" rel="noopener"><span class="year">2026</span><h3>Best Visual Design</h3><p>Premio Equinoccio Icesi, for Carrera a la Locura, a board game built with basic code and NFC.</p><span class="go">See the project ↗</span></a>
@@ -150,7 +165,7 @@
   <section data-wipe class="contact" id="contact">
     <div class="floaters" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><svg class="f4" viewBox="-50 -50 100 100"><use href="#star" /></svg><i class="f5"></i></div>
     <div class="wrap">
-      <p class="mono kicker">Contact · 06</p>
+      <p class="mono kicker">Contact</p>
       <h2 class="mega" data-reveal="lines"><span>Let's work</span><span><i class="serif">together.</i></span></h2>
       <a class="mail" href="mailto:juanjoseholguin128@gmail.com">juanjoseholguin128@gmail.com <span>↗</span></a>
       <div class="keys">
