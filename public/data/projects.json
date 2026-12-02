@@ -1,6 +1,6 @@
 {
   "username": "juanjoholgun1",
-  "syncedAt": "2026-12-01T05:49:54.601Z",
+  "syncedAt": "2026-12-02T02:43:26.770Z",
   "window": [
     "258404671",
     "256507675",
@@ -16,6 +16,14 @@
     "213687773"
   ],
   "projects": [
+    {
+      "id": "259286577",
+      "name": "Open Door UI UX",
+      "url": "https://www.behance.net/gallery/259286577/Open-Door-UI-UX",
+      "publishedOn": 1796139419,
+      "description": "",
+      "cover": "covers/259286577.webp"
+    },
     {
       "id": "259082025",
       "name": "HireFast · AI Recruiter Built with n8n & Gemini",
