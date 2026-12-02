@@ -122,6 +122,7 @@ new IntersectionObserver(async ([e], o) => {
 // Bucle principal con scroll suavizado
 let sy = scrollY, lastY = scrollY;
 const nav = $('.nav');
+const cityUi = $(".city-ui");
 function frame(t) {
   sy += (scrollY - sy) * (reduced ? 1 : 0.14);
   const y = sy, vh = M.vh;
@@ -131,6 +132,7 @@ function frame(t) {
     l.style.transform = `translateX(${(Number(l.dataset.speed) * (rel - 0.5) * 40) - (Number(l.dataset.speed) > 0 ? 30 : 10)}%)`;
   });
   tunnelFrame(clamp((y - M.work) / (M.workH - vh)));
+  cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 7)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
   requestAnimationFrame(frame);
