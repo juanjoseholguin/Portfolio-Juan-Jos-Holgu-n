@@ -274,3 +274,25 @@ $$('.frame').forEach((f) => {
 
 // Holgui, el personaje 3D
 addEventListener('load', () => setTimeout(() => import('./ghost.js').then((m) => m.createGhost()), 900));
+
+// Historia editorial: escenas con cortes mientras bajas
+const story = $('[data-story]');
+if (story) {
+  const scenes = $$('.scene', story), n = scenes.length, num = $('.st-n', story), bar = $('.st-bar', story);
+  let cur = 0;
+  const tick = () => {
+    const r = story.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    if (r.bottom > 0 && r.top < innerHeight) {
+      const idx = Math.min(n - 1, Math.floor(p * n));
+      if (idx !== cur) {
+        scenes.forEach((s, i) => { s.classList.toggle('prev', i === cur); s.classList.toggle('on', i === idx); });
+        cur = idx; num.textContent = String(idx + 1).padStart(2, '0');
+        story.classList.remove('cut'); void story.offsetWidth; story.classList.add('cut');
+      }
+      scenes[cur].style.setProperty('--k', clamp(p * n - cur).toFixed(3));
+      bar.style.setProperty('--p', p.toFixed(3));
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
