@@ -780,3 +780,10 @@ html:not(.dark) .manifesto { background: #f3f1ec; color: #111; }
   .big-logo { font-size: 25vw; }
 }
 @media (max-width: 860px) { .services .pop.p1 { left: auto; right: 6%; top: 2%; } }
+
+/* Formulario que envía de verdad */
+.hello .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.hello-note { grid-column: 1 / -1; margin: 0; font-size: 0.78rem; color: #111; min-height: 1em; }
+.hello.sent .hello-note { color: #0a7a35; } .hello.fail .hello-note { color: #b3261e; }
+.hello.sent button { background: #21c55e; }
+.hello button:disabled { opacity: 0.7; cursor: progress; }

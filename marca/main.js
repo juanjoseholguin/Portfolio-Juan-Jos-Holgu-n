@@ -323,11 +323,20 @@ if (tv) {
 
 // Formulario de contacto: abre el correo ya escrito
 const hello = $('[data-hello]');
-hello?.addEventListener('submit', (e) => {
+hello?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = new FormData(hello);
-  const body = `${f.get('msg')}\n\n${f.get('name')} · ${f.get('email')}`;
-  location.href = `mailto:juanjoseholguin128@gmail.com?subject=${encodeURIComponent('Let\'s start a story · ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+  const f = new FormData(hello), btn = $('button', hello), note = $('.hello-note', hello);
+  const data = Object.fromEntries(f);
+  const mailto = () => { location.href = `mailto:juanjoseholguin128@gmail.com?subject=${encodeURIComponent('Let\'s start a story · ' + data.name)}&body=${encodeURIComponent(`${data.msg}\n\n${data.name} · ${data.email}`)}`; };
+  btn.disabled = true; btn.textContent = 'Sending…'; hello.classList.remove('sent', 'fail');
+  try {
+    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error(r.status);
+    hello.reset(); hello.classList.add('sent'); btn.textContent = 'Sent ✓'; note.textContent = 'Got it! I will reply within a day.';
+  } catch {
+    hello.classList.add('fail'); btn.textContent = 'Send it ↗'; note.textContent = 'Could not send it from here, opening your email app instead.';
+    setTimeout(mailto, 900);
+  } finally { setTimeout(() => { btn.disabled = false; if (hello.classList.contains('sent')) btn.textContent = 'Send another ↗'; }, 2500); }
 });
 
 // Manifiesto: las palabras se encienden mientras bajas
