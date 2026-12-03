@@ -334,8 +334,8 @@ hello?.addEventListener('submit', async (e) => {
     if (!r.ok) throw new Error(r.status);
     hello.reset(); hello.classList.add('sent'); btn.textContent = 'Sent ✓'; note.textContent = 'Got it! I will reply within a day.';
   } catch {
-    hello.classList.add('fail'); btn.textContent = 'Send it ↗'; note.textContent = 'Could not send it from here, opening your email app instead.';
-    setTimeout(mailto, 900);
+    btn.textContent = 'Send it ↗'; note.textContent = 'Opening your email app with your message ready…';
+    setTimeout(mailto, 500);
   } finally { setTimeout(() => { btn.disabled = false; if (hello.classList.contains('sent')) btn.textContent = 'Send another ↗'; }, 2500); }
 });
 
