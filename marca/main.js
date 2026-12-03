@@ -280,10 +280,12 @@ if (story) {
       const idx = Math.min(n - 1, Math.floor(p * n));
       if (idx !== cur) {
         const old = $('img', scenes[cur]).getAttribute('src');
-        for (const half of ['a', 'b']) { const d = document.createElement('div'); d.className = 'slice ' + half; d.innerHTML = `<img src="${old}" alt="" />`; $('.st-pin', story).append(d); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('go'))); setTimeout(() => d.remove(), 1200); }
+        const paper = document.createElement('div'); paper.className = 'crumple'; paper.innerHTML = `<img src="${old}" alt="" />`; $('.st-pin', story).append(paper);
+        const disp = $('#crumple feDisplacementMap'), t0 = performance.now();
+        const warp = (now) => { const k = clamp((now - t0) / 700); disp?.setAttribute('scale', (Math.sin(k * Math.PI / 2) * 60).toFixed(1)); if (k < 1) requestAnimationFrame(warp); };
+        requestAnimationFrame(warp); setTimeout(() => paper.remove(), 1250);
         scenes.forEach((s, i) => s.classList.toggle('on', i === idx));
         cur = idx; num.textContent = String(idx + 1).padStart(2, '0');
-        story.classList.remove('cut'); void story.offsetWidth; story.classList.add('cut');
       }
       scenes[cur].style.setProperty('--k', clamp(p * n - cur).toFixed(3));
       bar.style.setProperty('--p', p.toFixed(3));
@@ -327,3 +329,20 @@ hello?.addEventListener('submit', (e) => {
   const body = `${f.get('msg')}\n\n${f.get('name')} · ${f.get('email')}`;
   location.href = `mailto:juanjoseholguin128@gmail.com?subject=${encodeURIComponent('Let\'s start a story · ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
 });
+
+// Manifiesto: las palabras se encienden mientras bajas
+const mf = $('[data-manifesto]');
+if (mf) {
+  const ws = $$('.w', mf), stars = $$('.mf-star', mf);
+  const tickM = () => {
+    const r = mf.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      const p = clamp((-r.top + innerHeight * 0.35) / (r.height - innerHeight * 0.6));
+      const n = Math.round(p * ws.length);
+      ws.forEach((w, i) => w.classList.toggle('on', i < n));
+      stars.forEach((s, i) => s.classList.toggle('on', p > 0.25 + i * 0.22));
+    }
+    requestAnimationFrame(tickM);
+  };
+  tickM();
+}

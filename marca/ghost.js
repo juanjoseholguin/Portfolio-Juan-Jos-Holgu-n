@@ -8,7 +8,7 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const LINES = {
   hero: "Yo! I'm Glitch. Let me show you around.",
   about: 'This is Juan. Designer who codes.',
-  story: 'Story time. Watch the cuts.',
+  story: 'Story time. Watch the paper fly.',
   services: 'Here is what he can do for you.',
   roulette: 'Spin it. Every card is a case study.',
   sketch: 'Watch it draw itself as you scroll.',
@@ -16,6 +16,7 @@ const LINES = {
   'tv-sec': 'Award-winning stop motion. Press play.',
   city: 'Cali at night. Read the billboards.',
   awards: 'The hall of fame. Fancy, right?',
+  manifesto: 'Read it slowly. He means it.',
   contact: 'Your turn. Say hi to Juan!',
 };
 
