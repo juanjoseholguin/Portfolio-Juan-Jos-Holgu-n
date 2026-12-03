@@ -33,7 +33,7 @@ export function createCity(canvas, projects, label) {
     return m;
   };
 
-  const count = Math.max(projects.length ? Math.min(projects.length, 12) : 6, 6);
+  const count = 8;
   const SPACING = 34;
   const LENGTH = count * SPACING + 60;
 
@@ -95,7 +95,8 @@ export function createCity(canvas, projects, label) {
   const frameMat = std('#151413', { roughness: 0.5, metalness: 0.3 });
   const MSG = [['COFFEE', 'powered designer', '#d7ff3a'], ['FIGMA', 'all day, every day', '#ff3db8'], ['2×', 'Premio Equinoccio', '#ffd400'], ['ASK', 'users first', '#7fd1ff'], ['n8n', 'bots on duty 24/7', '#ff7a45'], ['OPEN', 'to work →', '#c9b5ff'], ['SALSA', 'made in Cali', '#21c55e'], ['PIXELS', '& paper', '#ffffff']];
   const msgTex = ([a, b, bg]) => { const cv = document.createElement('canvas'); cv.width = 808; cv.height = 632; const x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 808, 632); x.fillStyle = '#111'; x.font = '900 190px Inter Tight, sans-serif'; x.textAlign = 'center'; x.fillText(a, 404, 340, 760); x.font = 'italic 110px Instrument Serif, serif'; x.fillText(b, 404, 480, 760); const t = new THREE.CanvasTexture(cv); return t; };
-  const list = MSG.map((m, i) => ({ msg: m, url: i === 5 ? '#contact' : null, name: m[0] + ' ' + m[1] }));
+  const pro = projects.slice(0, 4);
+  const list = MSG.slice(0, 8).map((m, i) => (i % 2 === 0 && pro[i / 2] ? { cover: pro[i / 2].cover, url: pro[i / 2].url, name: pro[i / 2].name } : { msg: m, url: m[0] === 'OPEN' ? '#contact' : null, name: m[0] + ' ' + m[1] }));
   list.forEach((p, i) => {
     const s = i % 2 ? 1 : -1;
     const z = -14 - i * SPACING;
@@ -105,7 +106,7 @@ export function createCity(canvas, projects, label) {
     const W = 13, H = W * 632 / 808, LIFT = 7.5;
     for (const px of [-W / 3, W / 3]) group.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, LIFT), frameMat, px, LIFT / 2, -0.3));
     group.add(mesh(new THREE.BoxGeometry(W + 0.8, H + 0.8, 0.5), frameMat, 0, LIFT + H / 2, -0.2));
-    const tex = msgTex(p.msg);
+    const tex = p.cover ? loader.load(p.cover) : msgTex(p.msg);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
     face.position.set(0, LIFT + H / 2, 0.06);
@@ -124,10 +125,10 @@ export function createCity(canvas, projects, label) {
   const stills = [1, 2, 3].map((n) => { const t = loader.load(`/stills/still${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; return t; });
   const bigMat = new THREE.MeshBasicMaterial({ map: stills[0], toneMapped: false });
   const big = new THREE.Mesh(new THREE.PlaneGeometry(26, 17), bigMat);
-  big.position.set(0, 24, -LENGTH * 0.55); scene.add(big);
-  scene.add(mesh(new THREE.BoxGeometry(27.5, 18.5, 0.6), frameMat, 0, 24, -LENGTH * 0.55 - 0.4));
-  for (const px of [-8, 8]) scene.add(mesh(new THREE.BoxGeometry(0.6, 15, 0.6), frameMat, px, 7.5, -LENGTH * 0.55 - 0.4));
-  const bigGlow = new THREE.PointLight('#ff9ad5', 120, 60, 1.4); bigGlow.position.set(0, 22, -LENGTH * 0.55 + 10); scene.add(bigGlow);
+  big.position.set(0, 16, 16 - LENGTH - 34); scene.add(big);
+  scene.add(mesh(new THREE.BoxGeometry(27.5, 18.5, 0.6), frameMat, 0, 16, 16 - LENGTH - 34.4));
+  for (const px of [-8, 8]) scene.add(mesh(new THREE.BoxGeometry(0.6, 15, 0.6), frameMat, px, 7.5, 16 - LENGTH - 34.4));
+  const bigGlow = new THREE.PointLight('#ff9ad5', 120, 60, 1.4); bigGlow.position.set(0, 16, 16 - LENGTH - 24); scene.add(bigGlow);
   setInterval(() => { bigMat.map = stills[(stills.indexOf(bigMat.map) + 1) % 3]; }, 420);
 
   // Gente caminando
@@ -185,7 +186,7 @@ export function createCity(canvas, projects, label) {
     mx = ndc.x; my = ndc.y;
   });
   canvas.addEventListener('pointerleave', () => ndc.set(9, 9));
-  canvas.addEventListener('click', () => { if (hovered?.userData.project.url) location.hash = hovered.userData.project.url; });
+  canvas.addEventListener('click', () => { if (hovered?.userData.project.url) { const u = hovered.userData.project.url; if (u.startsWith('#')) location.hash = u; else window.open(u, '_blank', 'noopener'); } });
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;

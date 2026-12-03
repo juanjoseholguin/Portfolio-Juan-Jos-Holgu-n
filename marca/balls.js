@@ -27,7 +27,7 @@ export function createBalls(canvas) {
     const map = m.material?.map, name = SKILLS[i];
     if (!map?.image?.getContext || !['three.js', 'Blender', 'Zeroheight', 'Gemini', 'n8n', 'After Effects'].includes(name)) return;
     const c = map.image, x = c.getContext('2d');
-    x.save(); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
+    x.save(); x.clearRect(0, 0, c.width, c.height);
     let size = 44; x.font = `800 ${size}px Poppins, sans-serif`;
     while (x.measureText(name).width > c.width * 0.36 && size > 14) x.font = `800 ${--size}px Poppins, sans-serif`;
     x.fillStyle = '#120a2c'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(name, c.width / 2, c.height / 2 + 2); x.restore();
@@ -67,6 +67,7 @@ export function createBalls(canvas) {
     setTimeout(() => {
       src.visible = false; out = src;
       const img = src.material?.map?.image;
+      gum.style.backgroundColor = src.material?.color ? '#' + src.material.color.getHexString() : '#fff';
       gum.style.backgroundImage = img?.toDataURL ? `radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.7), transparent 34%), radial-gradient(circle at 60% 70%, transparent 50%, rgb(0 0 0 / 0.25)), url(${img.toDataURL()})` : '';
       gum.hidden = false; gum.classList.remove('drop'); void gum.offsetWidth; gum.classList.add('drop');
       card.querySelector('b').textContent = SKILLS[i];

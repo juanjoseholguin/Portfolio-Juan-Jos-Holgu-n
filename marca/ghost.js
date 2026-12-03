@@ -8,7 +8,7 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const LINES = {
   hero: "Yo! I'm Glitch. Let me show you around.",
   about: 'This is Juan. Designer who codes.',
-  story: 'Story time. Keep scrolling.',
+  story: 'Story time. Watch the cuts.',
   services: 'Here is what he can do for you.',
   roulette: 'Spin it. Every card is a case study.',
   sketch: 'Watch it draw itself as you scroll.',
@@ -112,7 +112,7 @@ export function createGhost() {
     current = name; say(LINES[name]);
     const next = ['about', 'sketch', 'awards'].includes(name) ? 'left' : 'right';
     if (next !== side) { side = next; wrap.classList.toggle('left', side === 'left'); moveT = 1.1; facing = side === 'left' ? -1 : 1; }
-  }), { threshold: 0.4 });
+  }), { rootMargin: '-48% 0px -48% 0px' });
   Object.keys(LINES).forEach((c) => document.querySelectorAll('section.' + c).forEach((s) => io.observe(s)));
   setTimeout(() => say(LINES.hero), 700);
 

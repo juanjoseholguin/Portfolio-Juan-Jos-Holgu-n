@@ -189,18 +189,12 @@ $$('[data-drag]').forEach((s) => {
 
 // Modo oscuro
 const modeBtn = $('.mode');
-try { if (localStorage.getItem('dark') === '1') document.documentElement.classList.add('dark'); } catch {}
+try { if (localStorage.getItem('dark') !== '0') document.documentElement.classList.add('dark'); } catch { document.documentElement.classList.add('dark'); }
 const syncMode = () => { const on = document.documentElement.classList.contains('dark'); modeBtn.classList.toggle('on', on); modeBtn.setAttribute('aria-checked', on); };
 syncMode();
 modeBtn.addEventListener('click', () => { const on = document.documentElement.classList.toggle('dark'); syncMode(); try { localStorage.setItem('dark', on ? '1' : '0'); } catch {} });
 
 // Lista de servicios: imagen que sigue al cursor
-const svcImg = $('.svc-img');
-$$('.svc li').forEach((li) => {
-  li.addEventListener('pointerenter', () => { svcImg.src = li.dataset.img; svcImg.classList.add('on'); });
-  li.addEventListener('pointerleave', () => svcImg.classList.remove('on'));
-});
-addEventListener('pointermove', (e) => { if (svcImg.classList.contains('on')) svcImg.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 120}px)`; }, { passive: true });
 
 // Toggles
 $$('.toggles .tgl').forEach((t) => t.addEventListener('click', () => { const on = t.classList.toggle('on'); t.setAttribute('aria-checked', on); }));
@@ -285,7 +279,9 @@ if (story) {
     if (r.bottom > 0 && r.top < innerHeight) {
       const idx = Math.min(n - 1, Math.floor(p * n));
       if (idx !== cur) {
-        scenes.forEach((s, i) => { s.classList.toggle('prev', i === cur); s.classList.toggle('on', i === idx); });
+        const old = $('img', scenes[cur]).getAttribute('src');
+        for (const half of ['a', 'b']) { const d = document.createElement('div'); d.className = 'slice ' + half; d.innerHTML = `<img src="${old}" alt="" />`; $('.st-pin', story).append(d); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('go'))); setTimeout(() => d.remove(), 1200); }
+        scenes.forEach((s, i) => s.classList.toggle('on', i === idx));
         cur = idx; num.textContent = String(idx + 1).padStart(2, '0');
         story.classList.remove('cut'); void story.offsetWidth; story.classList.add('cut');
       }
@@ -296,3 +292,38 @@ if (story) {
   };
   tick();
 }
+
+// TV: se reproduce ahí mismo, perillas de escena y volumen
+const tv = $('[data-tv]');
+if (tv) {
+  const imgs = $$('.screen img', tv), osd = $('.osd', tv), rec = $('.rec', tv);
+  let i = 0, timer = null, vol = 2, ctx = null, master = null, osdT;
+  imgs[0].classList.add('show');
+  const show = (k) => { imgs.forEach((im, n) => im.classList.toggle('show', n === k)); };
+  const flashOsd = (t) => { osd.textContent = t; osd.classList.add('on'); clearTimeout(osdT); osdT = setTimeout(() => osd.classList.remove('on'), 1400); };
+  const sound = () => {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    [220, 277.18, 329.63, 440].forEach((f, n) => { const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain(); o.type = n === 3 ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.value = 0.18; l.frequency.value = 0.15 + n * 0.07; lg.gain.value = 0.12; l.connect(lg).connect(g.gain); o.connect(g).connect(master); o.start(); l.start(); });
+  };
+  const setVol = () => { if (master) master.gain.setTargetAtTime(timer ? vol * 0.05 : 0, ctx.currentTime, 0.2); };
+  const toggle = () => {
+    sound();
+    if (timer) { clearInterval(timer); timer = null; tv.classList.remove('playing'); rec.textContent = '❚❚ PAUSED'; }
+    else { timer = setInterval(() => show((i = (i + 1) % imgs.length)), 380); tv.classList.add('playing'); rec.textContent = '● PLAYING · CH 03'; }
+    setVol();
+  };
+  $('.screen', tv).addEventListener('click', toggle);
+  $('.dial', tv).addEventListener('click', (e) => { e.currentTarget.style.rotate = `${(parseFloat(e.currentTarget.style.rotate) || 0) + 60}deg`; show((i = (i + 1) % imgs.length)); flashOsd(`SCENE ${i + 1}`); });
+  $('.dial.d2', tv).addEventListener('click', (e) => { vol = (vol + 1) % 5; e.currentTarget.style.rotate = `${vol * 60}deg`; sound(); setVol(); flashOsd('VOL ' + '▮'.repeat(vol) + '▯'.repeat(4 - vol)); });
+}
+
+// Formulario de contacto: abre el correo ya escrito
+const hello = $('[data-hello]');
+hello?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(hello);
+  const body = `${f.get('msg')}\n\n${f.get('name')} · ${f.get('email')}`;
+  location.href = `mailto:juanjoseholguin128@gmail.com?subject=${encodeURIComponent('Let\'s start a story · ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+});
