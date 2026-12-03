@@ -1,0 +1,139 @@
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+// Glitch: fantasmita pixel en 3D (vóxeles) con gafas de sol. Flota por la página,
+// cambia de lado entre secciones, mira el cursor y comenta cada parte.
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+
+const LINES = {
+  hero: "Yo! I'm Glitch. Let me show you around.",
+  about: 'This is Juan. Designer who codes.',
+  services: 'Here is what he can do for you.',
+  roulette: 'Spin it. Every card is a case study.',
+  sketch: 'Watch it draw itself as you scroll.',
+  toolbox: 'Drop a coin, get a tool.',
+  'tv-sec': 'Award-winning stop motion. Press play.',
+  city: 'Cali at night. Read the billboards.',
+  awards: 'The hall of fame. Fancy, right?',
+  contact: 'Your turn. Say hi to Juan!',
+};
+
+// Mapa del fantasma (14×14). X cuerpo, G gafas, L brillo, M boca, C mejillas
+const BODY = [
+  '.....XXXX.....',
+  '...XXXXXXXX...',
+  '..XXXXXXXXXX..',
+  '.XXXXXXXXXXXX.',
+  '.XGGGGGGGGGGX.',
+  'XXGGLGXXGLGGXX',
+  'XXXGGXXXXGGXXX',
+  'XXXXXXXXXXXXXX',
+  'XXCXXXXXXXXCXX',
+  'XXXXXMXXMXXXXX',
+  'XXXXXXMMXXXXXX',
+  'XXXXXXXXXXXXXX',
+];
+const SKIRT = [
+  ['XX.XXX..XXX.XX', 'X...XX..XX...X'],
+  ['XXX.XXXXXX.XXX', '.X...XXXX...X.'],
+];
+
+export function createGhost() {
+  const wrap = document.createElement('div');
+  wrap.className = 'buddy';
+  wrap.innerHTML = '<p class="buddy-say" role="status"></p><canvas aria-label="Glitch, a 3D pixel ghost with sunglasses. Click him."></canvas>';
+  document.body.append(wrap);
+  const canvas = wrap.querySelector('canvas'), bubble = wrap.querySelector('.buddy-say');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(26, 0.8, 0.1, 50);
+  camera.position.set(0, 0.2, 7.5);
+  const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(3, 4, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight('#ff4fd8', 2.2); rim.position.set(-4, 1, -3); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight('#5cf2ff', 1.4); rim2.position.set(4, -1, -3); scene.add(rim2);
+
+  const S = 0.14, D = 4; // tamaño de vóxel y profundidad
+  const COLORS = { X: '#2347e8', G: '#0c0c12', L: '#d7ff3a', M: '#0c1a6b', C: '#ff7ab8' };
+  const geo = new THREE.BoxGeometry(S * 0.94, S * 0.94, S * 0.94);
+  const mat = new THREE.MeshPhysicalMaterial({ roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
+  const build = (rows) => {
+    const cells = [];
+    rows.forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch === '.') return;
+      for (let z = 0; z < D; z++) cells.push([x, y, z, z === D - 1 ? ch : 'X']);
+      if (ch === 'G' || ch === 'L') cells.push([x, y, D, ch]); // las gafas sobresalen
+    }));
+    const m = new THREE.InstancedMesh(geo, mat, cells.length);
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    cells.forEach(([x, y, z, ch], i) => {
+      o.position.set((x - 6.5) * S, (6.5 - y) * S, (z - D / 2) * S); o.updateMatrix();
+      m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(COLORS[ch]));
+    });
+    return m;
+  };
+  const ghost = new THREE.Group(); scene.add(ghost);
+  ghost.add(build(BODY));
+  const skirts = SKIRT.map((rows) => { const m = build([...Array(12).fill('..............'), ...rows]); ghost.add(m); return m; });
+
+  // Sombra suave
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const g = sc.getContext('2d'), grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(20,10,60,.35)'); grd.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.45; scene.add(shadow);
+
+  const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  resize(); addEventListener('resize', resize);
+
+  let sayTimer;
+  const say = (text) => { bubble.textContent = text; bubble.classList.remove('show'); void bubble.offsetWidth; bubble.classList.add('show'); clearTimeout(sayTimer); sayTimer = setTimeout(() => bubble.classList.remove('show'), 3600); };
+
+  let t = 0, vel = 0, lastY = scrollY, spin = 0, moveT = 0, facing = 0;
+  const look = { x: 0, y: 0 }, target = { x: 0, y: 0 };
+  addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    target.x = clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), -1, 1);
+    target.y = clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2), -1, 1);
+  });
+  const quips = ['Deal with it 😎', 'Boo! Did I scare you?', 'Waka waka.', 'Hire Juan, trust me.', 'Pixel perfect.'];
+  canvas.addEventListener('click', () => { spin = 1; say(quips[(Math.random() * quips.length) | 0]); });
+
+  let side = 'right', current = '';
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const name = [...e.target.classList].find((c) => LINES[c]);
+    if (!name || name === current) return;
+    current = name; say(LINES[name]);
+    const next = ['about', 'sketch', 'awards'].includes(name) ? 'left' : 'right';
+    if (next !== side) { side = next; wrap.classList.toggle('left', side === 'left'); moveT = 1.1; facing = side === 'left' ? -1 : 1; }
+  }), { threshold: 0.4 });
+  Object.keys(LINES).forEach((c) => document.querySelectorAll('section.' + c).forEach((s) => io.observe(s)));
+  setTimeout(() => say(LINES.hero), 700);
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 1 / 20);
+    if (document.hidden) return;
+    t += dt;
+    const v = (scrollY - lastY) / Math.max(dt, 1 / 120); lastY = scrollY;
+    vel += (clamp(v / 1800, -1, 1) - vel) * 0.08;
+    moveT = Math.max(0, moveT - dt);
+    const frameIdx = Math.floor(t * 4) % 2;
+    skirts.forEach((m, i) => (m.visible = i === frameIdx));
+    look.x += (target.x - look.x) * 0.07; look.y += (target.y - look.y) * 0.07;
+    const fy = moveT > 0 ? facing * 0.9 : look.x * 0.5;
+    ghost.rotation.y += (fy - ghost.rotation.y) * 0.1 + (spin > 0 ? dt * 14 * spin : 0);
+    if (spin > 0) { spin = Math.max(0, spin - dt * 1.4); if (spin === 0) ghost.rotation.y %= Math.PI * 2; }
+    ghost.rotation.x = clamp(look.y * 0.25 + vel * 0.4, -0.4, 0.4);
+    ghost.rotation.z = Math.sin(t * 1.3) * 0.06 - look.x * 0.05;
+    ghost.position.y = Math.sin(t * 2.2) * 0.12 + (moveT > 0 ? Math.abs(Math.sin(t * 9)) * 0.15 : 0);
+    shadow.scale.setScalar(1 - ghost.position.y * 0.5);
+    shadow.material.opacity = 0.8 - ghost.position.y;
+    renderer.render(scene, camera);
+  });
+}

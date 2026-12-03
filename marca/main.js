@@ -17,7 +17,8 @@ async function loadProjects() {
   return (data.projects || [])
     .filter((p) => !hidden.has(String(p.id)))
     .map((p) => ({ ...p, ...profile.projectCopy?.[p.id] }))
-    .map((p) => ({ ...p, name: String(p.name).replace(/\s\?\s/g, ' · '), cover: '/' + String(p.cover).replace(/^\//, '') }));
+    .map((p) => ({ ...p, name: String(p.name).replace(/\s\?\s/g, ' · '), cover: '/' + String(p.cover).replace(/^\//, '') }))
+    .map((p) => ({ ...p, description: p.description || `${p.name.split(/[·|:]/)[0].trim()}: a design project from first concept to final visuals. See the full process on Behance.` }));
 }
 const projectsReady = loadProjects().catch(() => []);
 
@@ -136,10 +137,10 @@ function frame(t) {
   cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 7)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
-  if (sk) { const r = sk.getBoundingClientRect(), k = clamp((vh - r.top) / (vh + r.height * 0.4)); sk.style.setProperty('--draw', k.toFixed(3)); sk.classList.toggle('in', k > 0.85); }
+  if (sk) { const r = sk.getBoundingClientRect(), k = clamp(-r.top / (r.height - vh)); skPaths.forEach((p, i) => (p.style.strokeDashoffset = (1400 * (1 - clamp((k - i * 0.07) / 0.45))).toFixed(1))); sk.classList.toggle('in', k > 0.82); }
   requestAnimationFrame(frame);
 }
-const sk = $('[data-sketch]');
+const sk = $('[data-sketch]'), skPaths = sk ? $$('.d', sk) : [];
 requestAnimationFrame(frame);
 
 // Apariciones y contadores
@@ -200,20 +201,6 @@ $$('.svc li').forEach((li) => {
   li.addEventListener('pointerleave', () => svcImg.classList.remove('on'));
 });
 addEventListener('pointermove', (e) => { if (svcImg.classList.contains('on')) svcImg.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 120}px)`; }, { passive: true });
-
-// Luces apagadas: la linterna sigue al cursor
-const lights = $('[data-lights]');
-const COL = ['#d7ff3a', '#c9b5ff', '#ffd400', '#ff9ad5', '#7fd1ff', '#ff7a45'];
-projectsReady.then((all) => {
-  const list = all.slice(0, 14), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const html = list.map((p, i) => `<div class="fcard" data-url="${esc(p.url)}" tabindex="0"><div class="front"><img src="${p.cover}" alt="${esc(p.name)}" loading="lazy" /></div><div class="back" style="background:${COL[i % COL.length]}"><div><h3>${esc(p.name)}</h3><p>${esc(String(p.description || '').split(/(?<=\.)\s/)[0].slice(0, 150))}</p></div><small>Double click to open ↗</small></div></div>`).join('');
-  $('.deck-track').innerHTML = html + html;
-  $$('.fcard').forEach((c) => {
-    c.addEventListener('click', () => c.classList.toggle('flipped'));
-    c.addEventListener('dblclick', () => window.open(c.dataset.url, '_blank', 'noopener'));
-    c.addEventListener('keydown', (e) => { if (e.key === 'Enter') window.open(c.dataset.url, '_blank', 'noopener'); });
-  });
-});
 
 // Toggles
 $$('.toggles .tgl').forEach((t) => t.addEventListener('click', () => { const on = t.classList.toggle('on'); t.setAttribute('aria-checked', on); }));
@@ -286,4 +273,4 @@ $$('.frame').forEach((f) => {
 });
 
 // Holgui, el personaje 3D
-addEventListener('load', () => setTimeout(() => import('./buddy.js').then((m) => m.createBuddy()), 900));
+addEventListener('load', () => setTimeout(() => import('./ghost.js').then((m) => m.createGhost()), 900));

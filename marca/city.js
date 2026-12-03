@@ -93,7 +93,7 @@ export function createCity(canvas, projects, label) {
   const loader = new THREE.TextureLoader();
   const boards = [];
   const frameMat = std('#151413', { roughness: 0.5, metalness: 0.3 });
-  const MSG = [['DESIGN', 'at night', '#d7ff3a'], ['MUSIC', '& sports', '#ff3db8'], ['2×', 'award winner', '#ffd400'], ['RESEARCH', 'first', '#7fd1ff'], ['MOTION', 'stop motion', '#ff7a45'], ['HIRE', 'me →', '#c9b5ff'], ['CALI', 'Colombia', '#21c55e'], ['CODE', '& craft', '#ffffff']];
+  const MSG = [['COFFEE', 'powered designer', '#d7ff3a'], ['FIGMA', 'all day, every day', '#ff3db8'], ['2×', 'Premio Equinoccio', '#ffd400'], ['ASK', 'users first', '#7fd1ff'], ['n8n', 'bots on duty 24/7', '#ff7a45'], ['OPEN', 'to work →', '#c9b5ff'], ['SALSA', 'made in Cali', '#21c55e'], ['PIXELS', '& paper', '#ffffff']];
   const msgTex = ([a, b, bg]) => { const cv = document.createElement('canvas'); cv.width = 808; cv.height = 632; const x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 808, 632); x.fillStyle = '#111'; x.font = '900 190px Inter Tight, sans-serif'; x.textAlign = 'center'; x.fillText(a, 404, 340, 760); x.font = 'italic 110px Instrument Serif, serif'; x.fillText(b, 404, 480, 760); const t = new THREE.CanvasTexture(cv); return t; };
   const list = MSG.map((m, i) => ({ msg: m, url: i === 5 ? '#contact' : null, name: m[0] + ' ' + m[1] }));
   list.forEach((p, i) => {
