@@ -12,12 +12,12 @@ export function createCity(canvas, projects, label) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const SKY = new THREE.Color('#120c3a');
+  const SKY = new THREE.Color('#2a1d6e');
   scene.background = SKY;
-  scene.fog = new THREE.Fog('#1a1150', 50, 210);
+  scene.fog = new THREE.Fog('#3a2a80', 60, 240);
   const camera = new THREE.PerspectiveCamera(small ? 62 : 50, 1, 0.1, 400);
 
-  scene.add(new THREE.HemisphereLight('#7f8cff', '#2a1a3a', 0.9));
+  scene.add(new THREE.HemisphereLight('#a7b2ff', '#5a3a6a', 1.6));
   const sun = new THREE.DirectionalLight('#9fb4ff', 0.9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
@@ -68,7 +68,7 @@ export function createCity(canvas, projects, label) {
       const w = 10 + rnd() * 10, d = 12 + rnd() * 8, h = 12 + rnd() * (rnd() > 0.8 ? 60 : 30);
       const tex = winTex.clone(); tex.needsUpdate = true; tex.repeat.set(Math.round(w / 3.2), Math.round(h / 3.6));
       const color = palette[Math.floor(rnd() * palette.length)];
-      const b = mesh(new THREE.BoxGeometry(d, h, w), std(color, { emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.3, roughness: 0.7 }), s * (ROAD + WALK + 9 + d / 2), h / 2, z - w / 2);
+      const b = mesh(new THREE.BoxGeometry(d, h, w), std(color, { emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.8, roughness: 0.7 }), s * (ROAD + WALK + 9 + d / 2), h / 2, z - w / 2);
       scene.add(b);
       scene.add(mesh(new THREE.BoxGeometry(d + 0.6, 0.6, w + 0.6), std('#2b2a28'), b.position.x, h + 0.3, b.position.z));
       z -= w + 1 + rnd() * 3;
@@ -119,6 +119,16 @@ export function createCity(canvas, projects, label) {
     scene.add(group);
     boards.push(face);
   });
+
+  // Valla gigante: Besos de Vino en stop motion
+  const stills = [1, 2, 3].map((n) => { const t = loader.load(`/stills/still${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; return t; });
+  const bigMat = new THREE.MeshBasicMaterial({ map: stills[0], toneMapped: false });
+  const big = new THREE.Mesh(new THREE.PlaneGeometry(26, 17), bigMat);
+  big.position.set(0, 24, -LENGTH * 0.55); scene.add(big);
+  scene.add(mesh(new THREE.BoxGeometry(27.5, 18.5, 0.6), frameMat, 0, 24, -LENGTH * 0.55 - 0.4));
+  for (const px of [-8, 8]) scene.add(mesh(new THREE.BoxGeometry(0.6, 15, 0.6), frameMat, px, 7.5, -LENGTH * 0.55 - 0.4));
+  const bigGlow = new THREE.PointLight('#ff9ad5', 120, 60, 1.4); bigGlow.position.set(0, 22, -LENGTH * 0.55 + 10); scene.add(bigGlow);
+  setInterval(() => { bigMat.map = stills[(stills.indexOf(bigMat.map) + 1) % 3]; }, 420);
 
   // Gente caminando
   const skin = ['#f1c9a5', '#d9a47a', '#a8734a', '#6b4429'].map((c) => std(c));

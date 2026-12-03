@@ -77,7 +77,7 @@ const workPin = $('.work-pin'), workName = $('#work-name'), wt = $('#work-title'
 projectsReady.then((all) => {
   const list = all.slice(0, 12);
   $('#work-n').textContent = String(list.length).padStart(2, '0');
-  const st = $('#stat-projects'); if (all.length) st.dataset.count = all.length;
+  const st = $('#stat-projects'); if (st && all.length) st.dataset.count = all.length;
   const spots = [[-0.28, -0.12], [0.26, 0.1], [-0.18, 0.16], [0.3, -0.14], [0, 0.02], [-0.32, 0.04]];
   cards = list.map((p, i) => {
     const a = document.createElement('a');
@@ -93,7 +93,7 @@ projectsReady.then((all) => {
 });
 function tunnelFrame(q) {
   if (!cards.length) return;
-  const travel = q * (cards.length - 1) * GAP + 600;
+  const travel = q * (cards.length - 1) * GAP + 600 + GAP * 0.5;
   const k = M.vw < 700 ? 0.5 : 1;
   for (const c of cards) {
     const z = c.z + travel;
@@ -104,7 +104,7 @@ function tunnelFrame(q) {
     c.el.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
     c.el.style.transform = `translate3d(${c.x * M.vw * k}px, ${c.y * M.vh}px, ${z}px) rotateY(${c.r * (1 - o * 0.6)}deg)`;
   }
-  const idx = clamp(Math.round((travel - 600) / GAP), 0, cards.length - 1);
+  const idx = clamp(Math.floor((travel - 600 + GAP * 0.85) / GAP), 0, cards.length - 1);
   if (idx !== lastIdx) { lastIdx = idx; workPin.style.setProperty('--wbg', COLORS[idx % COLORS.length]); workName.textContent = cards[idx].name; wt.textContent = cards[idx].full; wd.textContent = cards[idx].desc; wi.classList.remove('flip'); void wi.offsetWidth; wi.classList.add('flip'); }
   $('#work-i').textContent = String(clamp(Math.round((travel - 600) / GAP) + 1, 1, cards.length)).padStart(2, '0');
 }
@@ -136,8 +136,10 @@ function frame(t) {
   cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 7)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
+  if (sk) { const r = sk.getBoundingClientRect(), k = clamp((vh - r.top) / (vh + r.height * 0.4)); sk.style.setProperty('--draw', k.toFixed(3)); sk.classList.toggle('in', k > 0.85); }
   requestAnimationFrame(frame);
 }
+const sk = $('[data-sketch]');
 requestAnimationFrame(frame);
 
 // Apariciones y contadores
@@ -151,7 +153,7 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     requestAnimationFrame(step);
   });
 }), { threshold: 0.25 });
-$$('[data-reveal], [data-wipe], [data-sketch]').forEach((el) => io.observe(el));
+$$('[data-reveal], [data-wipe]').forEach((el) => io.observe(el));
 $$('.tools span').forEach((s, i) => s.style.setProperty('--n', i));
 
 // Cursor, imanes y brillo del vidrio
@@ -187,7 +189,9 @@ $$('[data-drag]').forEach((s) => {
 // Modo oscuro
 const modeBtn = $('.mode');
 try { if (localStorage.getItem('dark') === '1') document.documentElement.classList.add('dark'); } catch {}
-modeBtn.addEventListener('click', () => { const on = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('dark', on ? '1' : '0'); } catch {} });
+const syncMode = () => { const on = document.documentElement.classList.contains('dark'); modeBtn.classList.toggle('on', on); modeBtn.setAttribute('aria-checked', on); };
+syncMode();
+modeBtn.addEventListener('click', () => { const on = document.documentElement.classList.toggle('dark'); syncMode(); try { localStorage.setItem('dark', on ? '1' : '0'); } catch {} });
 
 // Lista de servicios: imagen que sigue al cursor
 const svcImg = $('.svc-img');
@@ -199,5 +203,87 @@ addEventListener('pointermove', (e) => { if (svcImg.classList.contains('on')) sv
 
 // Luces apagadas: la linterna sigue al cursor
 const lights = $('[data-lights]');
-projectsReady.then((all) => { $('.lights-grid').innerHTML = all.slice(0, 24).map((p) => `<img src="${p.cover}" alt="" loading="lazy" />`).join(''); });
-lights.addEventListener('pointermove', (e) => { const r = lights.getBoundingClientRect(); lights.style.setProperty('--mx', `${e.clientX - r.left}px`); lights.style.setProperty('--my', `${e.clientY - r.top}px`); });
+const COL = ['#d7ff3a', '#c9b5ff', '#ffd400', '#ff9ad5', '#7fd1ff', '#ff7a45'];
+projectsReady.then((all) => {
+  const list = all.slice(0, 14), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const html = list.map((p, i) => `<div class="fcard" data-url="${esc(p.url)}" tabindex="0"><div class="front"><img src="${p.cover}" alt="${esc(p.name)}" loading="lazy" /></div><div class="back" style="background:${COL[i % COL.length]}"><div><h3>${esc(p.name)}</h3><p>${esc(String(p.description || '').split(/(?<=\.)\s/)[0].slice(0, 150))}</p></div><small>Double click to open ↗</small></div></div>`).join('');
+  $('.deck-track').innerHTML = html + html;
+  $$('.fcard').forEach((c) => {
+    c.addEventListener('click', () => c.classList.toggle('flipped'));
+    c.addEventListener('dblclick', () => window.open(c.dataset.url, '_blank', 'noopener'));
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter') window.open(c.dataset.url, '_blank', 'noopener'); });
+  });
+});
+
+// Toggles
+$$('.toggles .tgl').forEach((t) => t.addEventListener('click', () => { const on = t.classList.toggle('on'); t.setAttribute('aria-checked', on); }));
+
+// Ruleta de proyectos: se gira arrastrando o con flechas, la página baja normal
+const rl = $('[data-roulette]');
+projectsReady.then((all) => {
+  const list = all.slice(0, 12); if (!rl || !list.length) return;
+  const n = list.length, STEP = 360 / n, wheel = $('.wheel', rl), stage = $('.rl-stage', rl), info = $('.rl-info', rl);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const short = (p) => String(p.description || 'Open the case study on Behance.').split(/(?<=[.])\s/)[0].slice(0, 150);
+  wheel.innerHTML = list.map((p, i) => `<div class="wcard" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.name)}"><img src="${p.cover}" alt="" loading="lazy" /></div>`).join('');
+  const cards = $$('.wcard', wheel);
+  let ang = 0, target = 0, last = -1, drag = null, moved = false, idle = 0, R = 760;
+  const layout = () => { const m = innerWidth < 860; R = m ? 520 : 760; wheel.style.top = `${(m ? 165 : 200) + R}px`; };
+  layout(); addEventListener('resize', layout);
+  const idxOf = (a) => ((Math.round(-a / STEP) % n) + n) % n;
+  const go = (d) => { target = Math.round(target / STEP) * STEP - d * STEP; idle = 0; };
+  $('.rl-prev', rl).addEventListener('click', () => go(-1));
+  $('.rl-next', rl).addEventListener('click', () => go(1));
+  stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, t: target }; moved = false; idle = 0; });
+  addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; target = drag.t + dx * 0.12; });
+  addEventListener('pointerup', () => { if (drag) { target = Math.round(target / STEP) * STEP; drag = null; } });
+  const zoom = $('.rl-zoom');
+  const openZoom = (p) => { $('img', zoom).src = p.cover; $('b', zoom).textContent = p.name; $('p', zoom).textContent = p.description || ''; $('a', zoom).href = p.url; zoom.hidden = false; $('.rl-close', zoom).focus(); };
+  const closeZoom = () => { zoom.hidden = true; };
+  $('.rl-close', zoom).addEventListener('click', closeZoom);
+  zoom.addEventListener('click', (e) => { if (e.target === zoom) closeZoom(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeZoom(); });
+  cards.forEach((c) => {
+    const act = () => {
+      if (moved) return;
+      const i = +c.dataset.i, cur = idxOf(target);
+      if (i === cur) return openZoom(list[i]);
+      let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n; go(d);
+    };
+    c.addEventListener('click', act);
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter') act(); });
+  });
+  let visible = false;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(rl);
+  const tick = () => {
+    if (visible) {
+      idle += 1 / 60;
+      if (!drag && idle > 4) { go(1); idle = 0; }
+      ang += (target - ang) * 0.09;
+      cards.forEach((c, i) => { const a = i * STEP + ang; c.style.transform = `rotate(${a}deg) translateY(${-R}px)`; });
+      const idx = idxOf(ang);
+      if (idx !== last) { last = idx; cards.forEach((c, i) => c.classList.toggle('cur', i === idx)); $('b', info).textContent = list[idx].name; $('p', info).textContent = short(list[idx]); }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+});
+
+// Stop motion de stickers
+const popIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); popIo.unobserve(e.target); } }), { threshold: 0.25 });
+$$('.pops').forEach((p) => popIo.observe(p));
+
+// Salón de la fama: cuadros colgados que se balancean
+$$('.frame').forEach((f) => {
+  let a = (Math.random() - 0.5) * 10, v = 0, drag = null, moved = false;
+  f.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, a }; moved = false; f.setPointerCapture(e.pointerId); f.style.cursor = 'grabbing'; });
+  f.addEventListener('pointermove', (e) => { if (drag) { const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) moved = true; a = clamp(drag.a + dx * 0.25, -40, 40); v = 0; } else { v += (e.movementX || 0) * 0.02; } });
+  const up = () => { drag = null; f.style.cursor = ''; };
+  f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
+  f.addEventListener('click', (e) => { if (moved) e.preventDefault(); });
+  const sw = () => { if (!drag) { v += -a * 0.012; v *= 0.985; a += v; } f.style.transform = `rotate(${a.toFixed(2)}deg)`; requestAnimationFrame(sw); };
+  sw();
+});
+
+// Holgui, el personaje 3D
+addEventListener('load', () => setTimeout(() => import('./buddy.js').then((m) => m.createBuddy()), 900));
