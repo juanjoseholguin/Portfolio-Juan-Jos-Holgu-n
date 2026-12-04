@@ -1,5 +1,5 @@
 /* Formulario de contacto de /marca: envía el mensaje al correo de Juan José con Resend. */
-const TO = process.env.CONTACT_TO || 'juanjoseholguin128@gmail.com';
+const TO = process.env.CONTACT_TO || 'juanjoseholguindesign@gmail.com';
 const FROM = process.env.CONTACT_FROM || 'holguín · portfolio <onboarding@resend.dev>';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 

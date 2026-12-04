@@ -327,7 +327,7 @@ hello?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = new FormData(hello), btn = $('button', hello), note = $('.hello-note', hello);
   const data = Object.fromEntries(f);
-  const mailto = () => { location.href = `mailto:juanjoseholguin128@gmail.com?subject=${encodeURIComponent('Let\'s start a story · ' + data.name)}&body=${encodeURIComponent(`${data.msg}\n\n${data.name} · ${data.email}`)}`; };
+  const mailto = () => { location.href = `mailto:juanjoseholguindesign@gmail.com?subject=${encodeURIComponent('Let\'s start a story · ' + data.name)}&body=${encodeURIComponent(`${data.msg}\n\n${data.name} · ${data.email}`)}`; };
   btn.disabled = true; btn.textContent = 'Sending…'; hello.classList.remove('sent', 'fail');
   try {
     const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
