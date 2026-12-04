@@ -362,3 +362,36 @@ const tickClock = () => { if (clockEl) clockEl.textContent = new Intl.DateTimeFo
 tickClock(); setInterval(tickClock, 30000);
 const sp = $('.scroll-progress');
 if (sp) { const upd = () => sp.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)); addEventListener('scroll', upd, { passive: true }); upd(); }
+
+// Cursor con etiqueta según lo que hay debajo
+const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.frame', 'Open'], ['.vend canvas, .coin-btn', 'Drop'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go']];
+const clabel = $('.cursor-label');
+document.addEventListener('pointerover', (e) => {
+  const hit = LABELS.find(([sel]) => e.target.closest(sel));
+  cursor.classList.toggle('label', !!hit); if (hit) clabel.textContent = hit[1];
+});
+
+// Imanes en botones y enlaces importantes
+$$('.key, .pill, .hello button, .nav-3d, .st-cta').forEach((el) => {
+  if (el.hasAttribute('data-magnet')) return;
+  el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.2}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`; });
+  el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+});
+
+// Títulos con máscara: cada línea sube al entrar en pantalla
+const maskIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); maskIO.unobserve(e.target); } }), { threshold: 0.3 });
+$$('h2.big:not([data-reveal]), .mf-pin .kicker').forEach((h) => {
+  if (h.tagName !== 'H2') return;
+  [...h.children].forEach((line) => { if (line.tagName === 'SPAN') line.innerHTML = `<span class="ln">${line.innerHTML}</span>`; });
+  h.classList.add('mask'); maskIO.observe(h);
+});
+
+// Fotos que se revelan con cortina
+$$('.me-cut img, .svc img, .tv-copy img').forEach((im) => { im.classList.add('reveal-img'); maskIO.observe(im); });
+
+// Curva del contacto que se aplana al subir
+const contactSec = $('.contact');
+if (contactSec) {
+  const curve = () => { const r = contactSec.getBoundingClientRect(); const k = clamp(r.top / innerHeight); contactSec.style.setProperty('--curve', `${(k * 18).toFixed(2)}vw`); };
+  addEventListener('scroll', curve, { passive: true }); curve();
+}

@@ -806,3 +806,35 @@ html:not(.dark) .manifesto { background: #f3f1ec; color: #111; }
 @media (max-width: 860px) { .hero-status { top: auto; bottom: auto; right: auto; left: var(--gutter); top: 96px; font-size: 0.62rem; } }
 @media (prefers-reduced-motion: reduce) { .hero-status i { animation: none; } }
 .nav nav { align-items: center; } .nav nav a, .nav nav .pill { white-space: nowrap; } .nav nav a.nav-3d { padding: 7px 14px; line-height: 1.1; }
+
+/* ===== v14: acabado tipo portafolio premiado ===== */
+/* Back to top fuera del alcance del fantasma */
+.contact .foot { padding-right: 230px; }
+@media (max-width: 860px) { .contact .foot { padding-right: 96px; } }
+.to-top { position: relative; z-index: 61; }
+
+/* Grano de película en toda la página */
+.film-grain { position: fixed; inset: -100%; z-index: 89; pointer-events: none; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grainmove 0.8s steps(4) infinite; }
+@keyframes grainmove { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+
+/* Cursor con etiqueta contextual */
+.cursor-label { position: absolute; left: 0; top: 0; translate: -50% -50%; font: 800 0.72rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #111; opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
+.cursor.label { mix-blend-mode: normal; }
+.cursor.label span { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #2bff6a; }
+.cursor.label .cursor-label { opacity: 1; }
+
+/* Títulos que suben línea por línea con máscara */
+h2.mask > span { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+h2.mask .ln { display: inline-block; transform: translateY(108%) rotate(3deg); transform-origin: 0 100%; transition: transform 1.15s cubic-bezier(0.19, 1, 0.22, 1); }
+h2.mask.in .ln { transform: none; }
+h2.mask > span:nth-child(2) .ln { transition-delay: 0.12s; }
+
+/* Curva que se aplana al entrar al contacto */
+.contact { border-radius: var(--curve, 0) var(--curve, 0) 0 0 / calc(var(--curve, 0) * 0.5) calc(var(--curve, 0) * 0.5) 0 0; }
+
+/* Imágenes que se revelan con cortina */
+.reveal-img { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1); }
+.reveal-img.in { clip-path: inset(0); }
+
+@media (hover: none) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .film-grain { animation: none; } h2.mask .ln { transform: none; transition: none; } .reveal-img { clip-path: none; } }
