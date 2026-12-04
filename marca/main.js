@@ -355,3 +355,10 @@ if (mf) {
   };
   tickM();
 }
+
+// Hora local de Cali y barra de progreso de lectura
+const clockEl = $('[data-clock]');
+const tickClock = () => { if (clockEl) clockEl.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' }).format(new Date()); };
+tickClock(); setInterval(tickClock, 30000);
+const sp = $('.scroll-progress');
+if (sp) { const upd = () => sp.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)); addEventListener('scroll', upd, { passive: true }); upd(); }

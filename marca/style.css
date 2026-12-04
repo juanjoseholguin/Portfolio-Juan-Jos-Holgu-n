@@ -787,3 +787,22 @@ html:not(.dark) .manifesto { background: #f3f1ec; color: #111; }
 .hello.sent .hello-note { color: #0a7a35; } .hello.fail .hello-note { color: #b3261e; }
 .hello.sent button { background: #21c55e; }
 .hello button:disabled { opacity: 0.7; cursor: progress; }
+
+.nav-3d { padding: 6px 14px; border-radius: 99px; background: #ff7a1a; color: #111 !important; font-weight: 800; white-space: nowrap; }
+@media (max-width: 860px) { .nav nav a.nav-3d { display: inline-block; padding: 6px 10px; font-size: 0.8rem; } .nav-3d .long { display: none; } }
+
+/* ===== v13: título más contenido, verde vivo, detalles de portafolio ===== */
+:root { --green: #2bff6a; }
+.hero-title { font-size: clamp(2.8rem, min(8.4vw, 15vh), 8.4rem); top: 44%; }
+.hero-logo .logo-word .i svg, .logo-word .i svg { fill: #2bff6a; filter: drop-shadow(0 0 10px rgb(43 255 106 / 0.6)); }
+.big-logo .i svg { filter: none; }
+.hero-status { position: absolute; z-index: 5; right: var(--gutter); top: calc(var(--gutter) + 84px); display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 99px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); backdrop-filter: blur(8px); color: #fff; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity 0.8s 0.9s; }
+.ready .hero-status { opacity: 1; }
+.hero-status i { width: 8px; height: 8px; border-radius: 50%; background: #2bff6a; box-shadow: 0 0 0 0 rgb(43 255 106 / 0.7); animation: ping 1.8s infinite; }
+.hero-status .hs-time { opacity: 0.7; } .hero-status b { font-weight: 700; }
+@keyframes ping { 70% { box-shadow: 0 0 0 9px rgb(43 255 106 / 0); } 100% { box-shadow: 0 0 0 0 rgb(43 255 106 / 0); } }
+.scroll-progress { position: fixed; left: 0; top: 0; z-index: 90; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg, #2bff6a, #ff7a1a); pointer-events: none; }
+.to-top { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .hero-status { top: auto; bottom: auto; right: auto; left: var(--gutter); top: 96px; font-size: 0.62rem; } }
+@media (prefers-reduced-motion: reduce) { .hero-status i { animation: none; } }
+.nav nav { align-items: center; } .nav nav a, .nav nav .pill { white-space: nowrap; } .nav nav a.nav-3d { padding: 7px 14px; line-height: 1.1; }

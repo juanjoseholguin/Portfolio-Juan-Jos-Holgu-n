@@ -6,3 +6,6 @@ dist
 banner.html
 src/banner.js
 /cv/
+
+.vercel
+.env*

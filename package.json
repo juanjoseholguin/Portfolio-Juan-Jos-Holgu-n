@@ -7,7 +7,7 @@
     "dev": "vite",
     "editar": "vite --open /editor.html",
     "sync": "node scripts/sync-behance.mjs",
-    "build": "node scripts/sync-behance.mjs && vite build",
+    "build": "node scripts/sync-behance.mjs && vite build && node scripts/swap-home.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
