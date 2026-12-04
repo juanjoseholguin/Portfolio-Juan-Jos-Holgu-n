@@ -4,7 +4,7 @@
   "role": "UI/UX Designer",
   "location": "Cali, Colombia",
   "statement": "I blend art and logic to create stories you can click, swipe, and feel.",
-  "about": "I design clear digital experiences with personality. I animate in After Effects, illustrate in Illustrator and Photoshop, and prototype apps in Figma. I also code in JavaScript, TypeScript, and React, and I am learning Python.",
+  "about": "I design clear digital experiences with personality. I study Interactive Media Design at Universidad Icesi on a Colgate-Palmolive scholarship. I animate in After Effects, illustrate in Illustrator and Photoshop, and prototype apps in Figma. I also code in JavaScript, TypeScript and React. English B2, certified by the university.",
   "awards": [
     {
       "prize": "Premio Equinoccio Icesi",
@@ -25,14 +25,29 @@
   ],
   "experience": [
     {
+      "role": "Teaching Assistant, Master's in Design & Media",
+      "org": "Universidad Icesi",
+      "period": "Jul 2026 – Present"
+    },
+    {
+      "role": "UX/UI Designer & Front-end Developer",
+      "org": "Promotora Esquema, academic project (Open Door)",
+      "period": "Jul 2026 – Present"
+    },
+    {
+      "role": "UX/UI Designer",
+      "org": "Fundación Carvajal, academic project",
+      "period": "Jan – Jun 2025"
+    },
+    {
       "role": "Student committee member",
       "org": "Interactive Media Design program, Universidad Icesi",
       "period": ""
     },
     {
-      "role": "Interactive Media Design",
-      "org": "Universidad Icesi",
-      "period": ""
+      "role": "Colgate-Palmolive scholarship",
+      "org": "Interactive Media Design, Universidad Icesi",
+      "period": "2023 – Present"
     }
   ],
   "skills": [
@@ -59,7 +74,24 @@
       "url": "https://github.com/juanjoseholguin"
     }
   ],
-  "hiddenProjects": ["258878569","206810735","192151093","193297007","195829491","195483745","221577429","205225273","195032543","200378247","197096197","207340831","211102061","230018955","230018329","225070249"],
+  "hiddenProjects": [
+    "258878569",
+    "206810735",
+    "192151093",
+    "193297007",
+    "195829491",
+    "195483745",
+    "221577429",
+    "205225273",
+    "195032543",
+    "200378247",
+    "197096197",
+    "207340831",
+    "211102061",
+    "230018955",
+    "230018329",
+    "225070249"
+  ],
   "extraProjects": [],
   "featuredCount": 12,
   "featuredIds": [
