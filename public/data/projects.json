@@ -1,6 +1,6 @@
 {
-  "username": "juanjoholgun1",
-  "syncedAt": "2026-12-04T04:24:02.454Z",
+  "username": "juanjoseholguin",
+  "syncedAt": "2026-12-04T14:55:37.581Z",
   "window": [
     "258404671",
     "256507675",
@@ -51,6 +51,16 @@
       "cover": "covers/258404671.webp"
     },
     {
+      "id": "221835013",
+      "name": "Titeres | Bambalina web",
+      "url": "https://www.behance.net/gallery/221835013/Titeres-Bambalina-web",
+      "publishedOn": 1742413941,
+      "description": "A web design project: Titeres, from research and concept to final interface. See the full process on Behance.",
+      "views": 70,
+      "appreciations": 1,
+      "cover": "covers/221835013.webp"
+    },
+    {
       "id": "256507675",
       "name": "\"Carrera a la locura\" Board Game",
       "url": "https://www.behance.net/gallery/256507675/Carrera-a-la-locura-Board-Game",
@@ -91,6 +101,16 @@
       "cover": "covers/248445809.webp"
     },
     {
+      "id": "247885537",
+      "name": "Diseño de Producto ? Premio Mario Hernández 2026",
+      "url": "https://www.behance.net/gallery/247885537/Diseno-de-Producto-Premio-Mario-Hernandez-2026",
+      "publishedOn": 1776640516,
+      "description": "Este proyecto corresponde al desarrollo de un concepto de diseño de producto en marroquinería, realizado en el marco del Premio Mario Hernández 2026, enfocado en la creación de un bolso de lujo que integra identidad de marca, diseño de patrón y exploración material.\n\nEl proceso incluyó:\n\nDesarrollo de concepto inspirado en la cultura cafetera colombiana\nDiseño de patrón geométrico con monograma (MH) aplicado sobre superficie\nExploración de materiales como cuero vegetal y acabados premium\nPropuesta formal del bolso tipo bucket bag\nVisualización mediante mockups hiperrealistas\n\nLa propuesta busca resaltar la riqueza cultural de Colombia a través de una estética contemporánea, combinando tradición artesanal con lenguaje visual de lujo.",
+      "views": 301,
+      "appreciations": 6,
+      "cover": "covers/247885537.webp"
+    },
+    {
       "id": "246316083",
       "name": "Lipton UI/UX Website Redesign",
       "url": "https://www.behance.net/gallery/246316083/Lipton-UIUX-Website-Redesign",
@@ -119,26 +139,6 @@
       "views": 88,
       "appreciations": 6,
       "cover": "covers/236184621.webp"
-    },
-    {
-      "id": "221835013",
-      "name": "Titeres | Bambalina web",
-      "url": "https://www.behance.net/gallery/221835013/Titeres-Bambalina-web",
-      "publishedOn": 1742413941,
-      "description": "A web design project: Titeres, from research and concept to final interface. See the full process on Behance.",
-      "views": 70,
-      "appreciations": 1,
-      "cover": "covers/221835013.webp"
-    },
-    {
-      "id": "247885537",
-      "name": "Diseño de Producto ? Premio Mario Hernández 2026",
-      "url": "https://www.behance.net/gallery/247885537/Diseno-de-Producto-Premio-Mario-Hernandez-2026",
-      "publishedOn": 1776640516,
-      "description": "Este proyecto corresponde al desarrollo de un concepto de diseño de producto en marroquinería, realizado en el marco del Premio Mario Hernández 2026, enfocado en la creación de un bolso de lujo que integra identidad de marca, diseño de patrón y exploración material.\n\nEl proceso incluyó:\n\nDesarrollo de concepto inspirado en la cultura cafetera colombiana\nDiseño de patrón geométrico con monograma (MH) aplicado sobre superficie\nExploración de materiales como cuero vegetal y acabados premium\nPropuesta formal del bolso tipo bucket bag\nVisualización mediante mockups hiperrealistas\n\nLa propuesta busca resaltar la riqueza cultural de Colombia a través de una estética contemporánea, combinando tradición artesanal con lenguaje visual de lujo.",
-      "views": 301,
-      "appreciations": 6,
-      "cover": "covers/247885537.webp"
     },
     {
       "id": "234035797",
@@ -193,7 +193,7 @@
       "name": "Rebranding Telecom Colombia",
       "url": "https://www.behance.net/gallery/206810163/Rebranding-Telecom-Colombia",
       "publishedOn": 1725079035,
-      "description": "",
+      "description": "A branding project: Rebranding Telecom Colombia, from research and concept to final interface. See the full process on Behance.",
       "views": 72,
       "appreciations": 4,
       "cover": "covers/206810163.webp"
@@ -203,7 +203,8 @@
       "name": "Telecom Logo",
       "url": "https://www.behance.net/gallery/206815283/Telecom-Logo",
       "publishedOn": null,
-      "cover": "covers/206815283.webp"
+      "cover": "covers/206815283.webp",
+      "description": "A branding project: Telecom Logo, from research and concept to final interface. See the full process on Behance."
     },
     {
       "id": "211102061",
