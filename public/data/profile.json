@@ -90,7 +90,10 @@
     "211102061",
     "230018955",
     "230018329",
-    "225070249"
+    "225070249",
+    "221835013",
+    "246316083",
+    "234185511"
   ],
   "extraProjects": [],
   "featuredCount": 12,
@@ -169,7 +172,7 @@
     },
     "221578125": {
       "name": "Besos de Vino: Stop-Motion Poem",
-      "description": "A stop-motion animated poem. Winner of Best Audiovisual Design at Premio Equinoccio, Pixel Media 2025 (DMI week, Universidad Icesi)."
+      "description": "A stop-motion animated poem. Winner of Best Audiovisual Design at Premio Equinoccio, Pixel Media 2025 (Interactive Media Design week, Universidad Icesi)."
     },
     "221835013": {
       "name": "Títeres Bambalina: Website",
@@ -224,6 +227,10 @@
     "258404671": {
       "name": "Yango: Redesigning Digital Trust",
       "description": "An academic UX/UI redesign that explores how to improve the perception of trust in Yango's ride-hailing experience, focused on its Economy service in Cali, Colombia.\n\nThrough exploratory user research, we studied how people judge an app's reliability before getting into a stranger's car, and found opportunities to make safety information more visible, improve driver identification, and clarify ride requirements."
+    },
+    "258911583": {
+      "name": "LORE. Design System: A story worth keeping",
+      "description": "LORE. is an app that turns a group's shared memories into a curated, editorial book: not everything, just what mattered.\n\nI designed its full design system: brand identity, foundations (color, type, spacing, grids), 24 components with their states, documentation and a playable prototype, so the product can grow with one consistent visual language."
     }
   },
   "instagram": "juanjoseholguin_"
