@@ -60,7 +60,7 @@ export function zoomChapter(project) {
       <img class="zoom-full" src="${project.cover}" alt="Cover of ${project.name.replace(/"/g, '&quot;')}" loading="lazy" />
       <div class="zoom-caption">
         <h2>Carrera a la Locura</h2>
-        <p>A board game built with basic code and NFC. Best Visual Design, Premio Equinoccio Icesi 2026.</p>
+        <p>A board game built with basic code and NFC. Best Visual Design, Premio Equinoccio, Pixel Media 2026.</p>
         <a class="btn" href="${project.url}" target="_blank" rel="noopener">See the game</a>
       </div>
     </div>
@@ -120,7 +120,7 @@ export function tvChapter() {
         <h2 id="tv-title" aria-label="${title}">${[...title]
           .map((c) => `<span class="jump" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`)
           .join('')}</h2>
-        <p>An animated poem made by hand. Best Audiovisual Design, Premio Equinoccio Icesi 2025.</p>
+        <p>An animated poem made by hand. Best Audiovisual Design, Premio Equinoccio, Pixel Media 2025.</p>
         <a class="tv-link" href="${TV_LINK}" target="_blank" rel="noopener">See the project on Behance</a>
       </div>
       <div class="tv">

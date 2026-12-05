@@ -7,17 +7,17 @@
   "about": "I design clear digital experiences with personality. I study Interactive Media Design at Universidad Icesi on a Colgate-Palmolive scholarship. I animate in After Effects, illustrate in Illustrator and Photoshop, and prototype apps in Figma. I also code in JavaScript, TypeScript and React. English B2, certified by the university.",
   "awards": [
     {
-      "prize": "Premio Equinoccio Icesi",
+      "prize": "Premio Equinoccio · Pixel Media",
       "title": "Best Visual Design",
-      "detail": "For Carrera a la Locura, a board game built with basic code and NFC.",
+      "detail": "Pixel Media, Oct 30 2026. For Carrera a la Locura, a board game built with basic code and NFC.",
       "year": "2026",
       "url": "https://www.behance.net/gallery/256507675/Carrera-a-la-locura-Board-Game",
       "icon": "die"
     },
     {
-      "prize": "Premio Equinoccio Icesi",
+      "prize": "Premio Equinoccio · Pixel Media",
       "title": "Best Audiovisual Design",
-      "detail": "For Besos de Vino, a stop-motion animated poem.",
+      "detail": "Pixel Media, Oct 31 2025. For Besos de Vino, a stop-motion animated poem.",
       "year": "2025",
       "url": "https://www.behance.net/gallery/221578125/StopMotion-%28Animation%29-Poema-Besos-de-Vino",
       "icon": "film"
@@ -30,13 +30,13 @@
       "period": "Jul 2026 – Present"
     },
     {
-      "role": "UX/UI Designer & Front-end Developer",
-      "org": "Promotora Esquema, academic project (Open Door)",
-      "period": "Jul 2026 – Present"
+      "role": "Proyecto Integrador II · UX/UI & front-end (Open Door)",
+      "org": "Academic project with Promotora Esquema",
+      "period": "Jul – Nov 2026"
     },
     {
-      "role": "UX/UI Designer",
-      "org": "Fundación Carvajal, academic project",
+      "role": "Proyecto Integrador · UX/UI design",
+      "org": "Academic project with Fundación Carvajal",
       "period": "Jan – Jun 2025"
     },
     {
@@ -169,7 +169,7 @@
     },
     "221578125": {
       "name": "Besos de Vino: Stop-Motion Poem",
-      "description": "A stop-motion animated poem. Winner of Best Audiovisual Design at Premio Equinoccio Icesi 2025."
+      "description": "A stop-motion animated poem. Winner of Best Audiovisual Design at Premio Equinoccio, Pixel Media 2025 (DMI week, Universidad Icesi)."
     },
     "221835013": {
       "name": "Títeres Bambalina: Website",
