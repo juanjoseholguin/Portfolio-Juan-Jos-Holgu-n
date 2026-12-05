@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-04T22:32:13.002Z",
+  "syncedAt": "2026-12-05T07:53:34.169Z",
   "window": [
     "258404671",
     "256507675",
@@ -49,16 +49,6 @@
       "views": 13,
       "appreciations": 4,
       "cover": "covers/258404671.webp"
-    },
-    {
-      "id": "221835013",
-      "name": "Titeres | Bambalina web",
-      "url": "https://www.behance.net/gallery/221835013/Titeres-Bambalina-web",
-      "publishedOn": 1742413941,
-      "description": "A web design project: Titeres, from research and concept to final interface. See the full process on Behance.",
-      "views": 70,
-      "appreciations": 1,
-      "cover": "covers/221835013.webp"
     },
     {
       "id": "256507675",
@@ -111,16 +101,6 @@
       "cover": "covers/247885537.webp"
     },
     {
-      "id": "246316083",
-      "name": "Lipton UI/UX Website Redesign",
-      "url": "https://www.behance.net/gallery/246316083/Lipton-UIUX-Website-Redesign",
-      "publishedOn": 1774327697,
-      "description": "This project reimagines Lipton's website with a fresh and modern approach, enhancing navigation, visual appeal, and user interaction to create a more engaging digital experience.",
-      "views": 13,
-      "appreciations": 0,
-      "cover": "covers/246316083.webp"
-    },
-    {
       "id": "239441539",
       "name": "GameState - Gaming Clip Social Network (UX/UI)",
       "url": "https://www.behance.net/gallery/239441539/GameState-Gaming-Clip-Social-Network-%28UXUI%29",
@@ -149,6 +129,26 @@
       "views": 76,
       "appreciations": 3,
       "cover": "covers/234035797.webp"
+    },
+    {
+      "id": "221835013",
+      "name": "Titeres | Bambalina web",
+      "url": "https://www.behance.net/gallery/221835013/Titeres-Bambalina-web",
+      "publishedOn": 1742413941,
+      "description": "A web design project: Titeres, from research and concept to final interface. See the full process on Behance.",
+      "views": 70,
+      "appreciations": 1,
+      "cover": "covers/221835013.webp"
+    },
+    {
+      "id": "246316083",
+      "name": "Lipton UI/UX Website Redesign",
+      "url": "https://www.behance.net/gallery/246316083/Lipton-UIUX-Website-Redesign",
+      "publishedOn": 1774327697,
+      "description": "This project reimagines Lipton's website with a fresh and modern approach, enhancing navigation, visual appeal, and user interaction to create a more engaging digital experience.",
+      "views": 13,
+      "appreciations": 0,
+      "cover": "covers/246316083.webp"
     },
     {
       "id": "258878569",
@@ -227,7 +227,8 @@
       "name": "After Hours - The Weeknd: Video Lyrics en After Effects",
       "url": "https://www.behance.net/gallery/225070249/After-Hours-The-Weeknd-Video-Lyrics-en-After-Effects",
       "publishedOn": null,
-      "cover": "covers/225070249.webp"
+      "cover": "covers/225070249.webp",
+      "description": "A design project: After Hours - The Weeknd, from research and concept to final interface. See the full process on Behance."
     },
     {
       "id": "230018955",
