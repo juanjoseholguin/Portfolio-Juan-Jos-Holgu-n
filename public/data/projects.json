@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-05T07:53:34.169Z",
+  "syncedAt": "2026-12-05T18:03:52.594Z",
   "window": [
     "258404671",
     "256507675",
@@ -235,7 +235,8 @@
       "name": "The Legend of Zelda: Artbook Rococó",
       "url": "https://www.behance.net/gallery/230018955/The-Legend-of-Zelda-Artbook-Rococo",
       "publishedOn": null,
-      "cover": "covers/230018955.webp"
+      "cover": "covers/230018955.webp",
+      "description": "A design project: The Legend of Zelda, from research and concept to final interface. See the full process on Behance."
     },
     {
       "id": "221577429",
