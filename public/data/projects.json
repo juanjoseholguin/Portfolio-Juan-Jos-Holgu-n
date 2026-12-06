@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-06T00:09:54.405Z",
+  "syncedAt": "2026-12-06T07:39:48.125Z",
   "window": [
     "258404671",
     "256507675",
@@ -251,7 +251,8 @@
       "name": "Trailer Sunflower Jack",
       "url": "https://www.behance.net/gallery/230018329/Trailer-Sunflower-Jack",
       "publishedOn": null,
-      "cover": "covers/230018329.webp"
+      "cover": "covers/230018329.webp",
+      "description": "A design project: Trailer Sunflower Jack, from research and concept to final interface. See the full process on Behance."
     },
     {
       "id": "200378247",
