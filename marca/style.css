@@ -838,3 +838,23 @@ h2.mask > span:nth-child(2) .ln { transition-delay: 0.12s; }
 
 @media (hover: none) { .cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) { .film-grain { animation: none; } h2.mask .ln { transform: none; transition: none; } .reveal-img { clip-path: none; } }
+
+/* Mobile pass: menú que cabe, título legible, intro limpia */
+@media (max-width: 600px) {
+  .nav { left: 10px; right: 10px; translate: none; width: auto; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 14px; }
+  .nav.hide { translate: 0 -140%; }
+  .nav nav { gap: 6px; align-items: center; }
+  .nav nav a.pill { padding: 7px 12px; font-size: 0.82rem; white-space: nowrap; }
+  nav .mode.tgl span { display: none; }
+  nav .mode.tgl { padding: 3px; }
+  .hero-status { top: 84px; }
+  .hero-title { left: 20px; right: 20px; top: 40%; font-size: clamp(2.7rem, 13.2vw, 3.6rem); letter-spacing: -0.035em; word-spacing: 0.06em; line-height: 1.02; }
+  .hero-title i.serif { letter-spacing: -0.01em; }
+  .hero-logo { bottom: 1%; font-size: 40vw; -webkit-text-stroke: 1px rgb(255 255 255 / 0.12); }
+  .hero-corner.bl { left: 20px; right: 20px; bottom: 22px; }
+  .hero-intro { max-width: none; font-size: 0.98rem; line-height: 1.55; padding: 14px 16px; border-radius: 16px; background: rgb(15 12 41 / 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / 0.08); }
+}
+@media (max-width: 600px) {
+  .hero-corner.bl { width: auto; max-width: none; }
+  .hero-logo .logo-word .i svg { display: none; }
+}
