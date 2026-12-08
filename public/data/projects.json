@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-07T13:35:56.819Z",
+  "syncedAt": "2026-12-08T04:26:08.022Z",
   "window": [
     "258404671",
     "256507675",
@@ -283,7 +283,8 @@
       "name": "Putumayo Records: Japan",
       "url": "https://www.behance.net/gallery/195032543/Putumayo-Records-Japan",
       "publishedOn": null,
-      "cover": "covers/195032543.webp"
+      "cover": "covers/195032543.webp",
+      "description": "A design project: Putumayo Records, from research and concept to final interface. See the full process on Behance."
     },
     {
       "id": "192151093",
