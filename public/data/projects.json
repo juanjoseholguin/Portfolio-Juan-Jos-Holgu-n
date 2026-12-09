@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-09T05:51:23.821Z",
+  "syncedAt": "2026-12-09T21:09:21.010Z",
   "window": [
     "258404671",
     "256507675",
@@ -307,7 +307,8 @@
       "name": "Infographic: red color according to Eva Heller",
       "url": "https://www.behance.net/gallery/195483745/Infographic-red-color-according-to-Eva-Heller",
       "publishedOn": null,
-      "cover": "covers/195483745.webp"
+      "cover": "covers/195483745.webp",
+      "description": "A design project: Infographic, from research and concept to final interface. See the full process on Behance."
     },
     {
       "id": "195829491",
