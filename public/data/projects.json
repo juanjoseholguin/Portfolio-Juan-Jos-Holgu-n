@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-09T21:09:21.010Z",
+  "syncedAt": "2026-12-10T09:43:23.589Z",
   "window": [
     "258404671",
     "256507675",
@@ -315,7 +315,8 @@
       "name": "self-portrait: colors of my personality",
       "url": "https://www.behance.net/gallery/195829491/self-portrait-colors-of-my-personality",
       "publishedOn": null,
-      "cover": "covers/195829491.webp"
+      "cover": "covers/195829491.webp",
+      "description": "A design project: self-portrait, from research and concept to final interface. See the full process on Behance."
     }
   ]
 }
