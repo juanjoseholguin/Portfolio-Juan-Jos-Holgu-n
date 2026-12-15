@@ -14,6 +14,9 @@ function noise(x, y) {
 }
 
 export function createTopo(canvas, { colors = ['#ffffff'], levels = 9, step = 16, alpha = 0.5, speed = 1, lineWidth = 1.4 } = {}) {
+  const small = matchMedia('(max-width: 860px)').matches;
+  if (small) { step = Math.round(step * 1.5); levels = Math.max(6, levels - 3); }
+  const gap = small ? 60 : 40;
   const ctx = canvas.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let w = 0, h = 0, cols = 0, rows = 0, field, dpr = 1, raf = 0, visible = false, last = 0;
@@ -21,7 +24,7 @@ export function createTopo(canvas, { colors = ['#ffffff'], levels = 9, step = 16
 
   const resize = () => {
     const r = canvas.getBoundingClientRect();
-    dpr = Math.min(2, devicePixelRatio || 1);
+    dpr = Math.min(1.5, devicePixelRatio || 1);
     w = Math.max(1, r.width); h = Math.max(1, r.height);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     cols = Math.ceil(w / step) + 1; rows = Math.ceil(h / step) + 1;
@@ -78,7 +81,7 @@ export function createTopo(canvas, { colors = ['#ffffff'], levels = 9, step = 16
   const loop = (t) => {
     raf = 0;
     if (!visible) return;
-    if (t - last > 33) { last = t; ptr.k *= 0.96; draw(t); }
+    if (!document.hidden && t - last > gap) { last = t; ptr.k *= 0.96; draw(t); }
     raf = requestAnimationFrame(loop);
   };
   const start = () => { if (!raf && !reduce) raf = requestAnimationFrame(loop); };

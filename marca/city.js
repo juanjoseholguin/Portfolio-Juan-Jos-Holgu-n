@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // Ciudad 3D: una avenida con edificios, vallas con los proyectos, gente caminando y carros.
 export function createCity(canvas, projects, label) {
   const small = innerWidth < 760;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

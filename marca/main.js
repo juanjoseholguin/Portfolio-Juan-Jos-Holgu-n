@@ -52,10 +52,11 @@ $$('.hero-name span').forEach((s, i) => s.style.setProperty('--i', i));
 // Posiciones guardadas (sin medir en cada cuadro)
 const hero = $('[data-hero]'), work = $('[data-tunnel]'), city = $('[data-city]');
 const lines = $$('.line');
+const sk = document.querySelector('[data-sketch]'), skPaths = sk ? [...sk.querySelectorAll('.d')] : [];
 let M = {};
 const top = (el) => el.getBoundingClientRect().top + scrollY;
 function measure() {
-  M = { vh: innerHeight, vw: innerWidth, hero: top(hero), heroH: hero.offsetHeight, work: top(work), workH: work.offsetHeight, city: top(city), cityH: city.offsetHeight, lines: lines.map((l) => top(l)) };
+  M = { vh: innerHeight, vw: innerWidth, hero: top(hero), heroH: hero.offsetHeight, work: top(work), workH: work.offsetHeight, city: top(city), cityH: city.offsetHeight, lines: lines.map((l) => top(l)), sk: sk ? top(sk) : 0, skH: sk ? sk.offsetHeight : 0 };
 }
 measure();
 addEventListener('resize', measure);
@@ -125,8 +126,12 @@ new IntersectionObserver(async ([e], o) => {
 let sy = scrollY, lastY = scrollY;
 const nav = $('.nav');
 const cityUi = $(".city-ui");
+let idle = 0;
 function frame(t) {
-  sy += (scrollY - sy) * (reduced ? 1 : 0.14);
+  const diff = scrollY - sy;
+  if (Math.abs(diff) < 0.4 && idle > 2) { requestAnimationFrame(frame); return; }
+  idle = Math.abs(diff) < 0.4 ? idle + 1 : 0;
+  sy += diff * (reduced ? 1 : 0.14);
   const y = sy, vh = M.vh;
   heroFrame(reduced ? 1 : clamp((y - M.hero) / (M.heroH - vh)));
   lines.forEach((l, i) => {
@@ -137,10 +142,9 @@ function frame(t) {
   cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 7)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
-  if (sk) { const r = sk.getBoundingClientRect(), k = clamp(-r.top / (r.height - vh)); skPaths.forEach((p, i) => (p.style.strokeDashoffset = (1400 * (1 - clamp((k - i * 0.07) / 0.45))).toFixed(1))); sk.classList.toggle('in', k > 0.82); }
+  if (sk && y + vh > M.sk && y < M.sk + M.skH) { const k = clamp((y - M.sk) / (M.skH - vh)); skPaths.forEach((p, i) => (p.style.strokeDashoffset = (1400 * (1 - clamp((k - i * 0.07) / 0.45))).toFixed(1))); sk.classList.toggle('in', k > 0.82); }
   requestAnimationFrame(frame);
 }
-const sk = $('[data-sketch]'), skPaths = sk ? $$('.d', sk) : [];
 requestAnimationFrame(frame);
 
 // Apariciones y contadores
@@ -161,7 +165,7 @@ $$('.tools span').forEach((s, i) => s.style.setProperty('--n', i));
 const cursor = $('.cursor');
 let mx = -100, my = -100, cx = -100, cy = -100;
 addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-(function cur() { cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22; cursor.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(cur); })();
+if (matchMedia('(hover: hover)').matches) (function cur() { if (Math.abs(mx - cx) + Math.abs(my - cy) > 0.3) { cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22; cursor.style.transform = `translate(${cx}px, ${cy}px)`; } requestAnimationFrame(cur); })();
 document.addEventListener('pointerover', (e) => cursor.classList.toggle('big', !!e.target.closest('a, [data-drag], .city-canvas.hot')));
 $$('[data-magnet]').forEach((el) => {
   el.addEventListener('pointermove', (e) => {
@@ -338,7 +342,10 @@ hello?.addEventListener('submit', async (e) => {
 const mf = $('[data-manifesto]');
 if (mf) {
   const ws = $$('.w', mf), stars = $$('.mf-star', mf);
+  let mfOn = false;
+  new IntersectionObserver(([e]) => { mfOn = e.isIntersecting; if (mfOn) tickM(); }).observe(mf);
   const tickM = () => {
+    if (!mfOn) return;
     const r = mf.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) {
       const p = clamp((-r.top + innerHeight * 0.35) / (r.height - innerHeight * 0.6));
@@ -348,7 +355,6 @@ if (mf) {
     }
     requestAnimationFrame(tickM);
   };
-  tickM();
 }
 
 // Hora local de Cali y barra de progreso de lectura
