@@ -17,6 +17,7 @@ const LINES = {
   city: 'Cali at night. Read the billboards.',
   awards: 'The hall of fame. Fancy, right?',
   manifesto: 'Read it slowly. He means it.',
+  ask: 'Ask me anything about Juan. I know it all.',
   contact: 'Your turn. Say hi to Juan!',
 };
 
@@ -111,7 +112,7 @@ export function createGhost() {
     const name = [...e.target.classList].find((c) => LINES[c]);
     if (!name || name === current) return;
     current = name; say(LINES[name]);
-    const next = ['about', 'sketch', 'awards'].includes(name) ? 'left' : 'right';
+    const next = ['about', 'sketch', 'awards', 'ask'].includes(name) ? 'left' : 'right';
     if (next !== side) { side = next; wrap.classList.toggle('left', side === 'left'); moveT = 1.1; facing = side === 'left' ? -1 : 1; }
   }), { rootMargin: '-48% 0px -48% 0px' });
   Object.keys(LINES).forEach((c) => document.querySelectorAll('section.' + c).forEach((s) => io.observe(s)));

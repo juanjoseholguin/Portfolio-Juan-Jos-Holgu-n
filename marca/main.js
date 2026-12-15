@@ -1,4 +1,6 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Primera frase real (no corta en 'LORE.' ni en abreviaturas cortas)
+const firstSentence = (t, max) => { t = String(t || 'Open the case study on Behance.').replace(/\s+/g, ' ').trim(); const m = /[.!?](\s|$)/g; let r; while ((r = m.exec(t))) { if (r.index >= 40) return t.slice(0, r.index + 1).slice(0, max); } return t.length > max ? t.slice(0, max - 1).trimEnd() + '…' : t; };
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 scrollTo(0, 0);
 const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
@@ -89,7 +91,7 @@ projectsReady.then((all) => {
     a.setAttribute('aria-label', `${p.name}, open on Behance`);
     tunnel.append(a);
     const [sx, sy] = spots[i % spots.length];
-    return { el: a, full: p.name, desc: (p.description || 'Open the case study on Behance.').split(/(?<=\.)\s/)[0].slice(0, 140), name: p.name.split(/[·|:.]/)[0].trim(), x: sx, y: sy, z: -i * GAP, r: (i % 2 ? 1 : -1) * (8 + (i % 3) * 5) };
+    return { el: a, full: p.name, desc: firstSentence(p.description, 160), name: p.name.split(/[·|:.]/)[0].trim(), x: sx, y: sy, z: -i * GAP, r: (i % 2 ? 1 : -1) * (8 + (i % 3) * 5) };
   });
   window.dispatchEvent(new CustomEvent('projects', { detail: all }));
 });
@@ -209,7 +211,7 @@ projectsReady.then((all) => {
   const list = all.slice(0, 12); if (!rl || !list.length) return;
   const n = list.length, STEP = 360 / n, wheel = $('.wheel', rl), stage = $('.rl-stage', rl), info = $('.rl-info', rl);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const short = (p) => String(p.description || 'Open the case study on Behance.').split(/(?<=[.])\s/)[0].slice(0, 150);
+  const short = (p) => firstSentence(p.description, 170);
   wheel.innerHTML = list.map((p, i) => `<div class="wcard" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.name)}"><img src="${p.cover}" alt="" loading="lazy" /></div>`).join('');
   const cards = $$('.wcard', wheel);
   let ang = 0, target = 0, last = -1, drag = null, moved = false, idle = 0, R = 760;
@@ -396,3 +398,7 @@ if (contactSec) {
   const curve = () => { const r = contactSec.getBoundingClientRect(); const k = clamp(r.top / innerHeight); contactSec.style.setProperty('--curve', `${(k * 18).toFixed(2)}vw`); };
   addEventListener('scroll', curve, { passive: true }); curve();
 }
+
+// Ask Glitch: chat con IA sobre la carrera de Juan
+const askSec = $('[data-ask]');
+if (askSec) import('./ask.js').then((m) => m.createAsk(askSec));
