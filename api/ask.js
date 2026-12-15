@@ -55,6 +55,7 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ answer: text.trim() });
   } catch (e) {
+    console.error('ask failed', e?.name, e?.statusCode, e?.message);
     return res.status(502).json({ error: 'ai_unavailable' });
   }
 }
