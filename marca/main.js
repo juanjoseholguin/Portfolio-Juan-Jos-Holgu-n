@@ -272,7 +272,7 @@ $$('.tcard').forEach((c) => {
 // Curvas de nivel (guiño a Wrapped 2026)
 import('./topo.js').then(({ createTopo }) => {
   const hero = $('.topo-hero'), hof = $('.topo-hof');
-  if (hero) createTopo(hero, { colors: ['#c9b5ff', '#7fd1ff', '#ff7ab6', '#d7ff3a'], alpha: 0.42, levels: 10 });
+  if (hero) createTopo(hero, { colors: ['#e9e3ff'], alpha: 0.22, levels: 9, lineWidth: 1.1, speed: 0.7 });
   if (hof) createTopo(hof, { colors: ['#ffd400', '#ff7a1a'], alpha: 0.3, levels: 8, speed: 0.6, step: 18 });
 });
 
