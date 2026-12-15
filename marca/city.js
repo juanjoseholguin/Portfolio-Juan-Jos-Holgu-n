@@ -93,10 +93,10 @@ export function createCity(canvas, projects, label) {
   const loader = new THREE.TextureLoader();
   const boards = [];
   const frameMat = std('#151413', { roughness: 0.5, metalness: 0.3 });
-  const MSG = [['COFFEE', 'powered designer', '#d7ff3a'], ['FIGMA', 'all day, every day', '#ff3db8'], ['2×', 'Premio Equinoccio', '#ffd400'], ['ASK', 'users first', '#7fd1ff'], ['n8n', 'bots on duty 24/7', '#ff7a45'], ['OPEN', 'to work →', '#c9b5ff'], ['SALSA', 'made in Cali', '#21c55e'], ['PIXELS', '& paper', '#ffffff']];
+  const MSG = [null, ['2×', 'Premio Equinoccio', '#ffd400'], null, ['96.7', 'SUS on Open Door', '#7fd1ff'], null, ['OPEN', 'to work →', '#c9b5ff'], null, ['n8n', 'bots I built', '#ff7a45']];
   const msgTex = ([a, b, bg]) => { const cv = document.createElement('canvas'); cv.width = 808; cv.height = 632; const x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 808, 632); x.fillStyle = '#111'; x.font = '900 190px Inter Tight, sans-serif'; x.textAlign = 'center'; x.fillText(a, 404, 340, 760); x.font = 'italic 110px Instrument Serif, serif'; x.fillText(b, 404, 480, 760); const t = new THREE.CanvasTexture(cv); return t; };
   const pro = projects.slice(0, 4);
-  const list = MSG.slice(0, 8).map((m, i) => (i % 2 === 0 && pro[i / 2] ? { cover: pro[i / 2].cover, url: pro[i / 2].url, name: pro[i / 2].name } : { msg: m, url: m[0] === 'OPEN' ? '#contact' : null, name: m[0] + ' ' + m[1] }));
+  const list = MSG.slice(0, 8).map((m, i) => (i % 2 === 0 ? (pro[i / 2] ? { cover: pro[i / 2].cover, url: pro[i / 2].url, name: pro[i / 2].name } : null) : { msg: m, url: m[0] === 'OPEN' ? '#contact' : m[0] === '2×' ? '#awards' : null, name: m[0] + ' ' + m[1] })).filter(Boolean);
   list.forEach((p, i) => {
     const s = i % 2 ? 1 : -1;
     const z = -14 - i * SPACING;
@@ -122,14 +122,16 @@ export function createCity(canvas, projects, label) {
   });
 
   // Valla gigante: Besos de Vino en stop motion
-  const stills = [1, 2, 3].map((n) => { const t = loader.load(`/stills/still${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; return t; });
-  const bigMat = new THREE.MeshBasicMaterial({ map: stills[0], toneMapped: false });
-  const big = new THREE.Mesh(new THREE.PlaneGeometry(26, 17), bigMat);
+  const bigVid = Object.assign(document.createElement('video'), { src: '/video/besos-de-vino.mp4', muted: true, loop: true, playsInline: true, preload: 'auto' });
+  bigVid.setAttribute('muted', ''); bigVid.setAttribute('playsinline', '');
+  const vtex = new THREE.VideoTexture(bigVid); vtex.colorSpace = THREE.SRGBColorSpace;
+  const bigMat = new THREE.MeshBasicMaterial({ map: vtex, toneMapped: false });
+  const big = new THREE.Mesh(new THREE.PlaneGeometry(26, 26 * 9 / 16), bigMat);
   big.position.set(0, 16, 16 - LENGTH - 34); scene.add(big);
-  scene.add(mesh(new THREE.BoxGeometry(27.5, 18.5, 0.6), frameMat, 0, 16, 16 - LENGTH - 34.4));
+  scene.add(mesh(new THREE.BoxGeometry(27.5, 26 * 9 / 16 + 1.5, 0.6), frameMat, 0, 16, 16 - LENGTH - 34.4));
   for (const px of [-8, 8]) scene.add(mesh(new THREE.BoxGeometry(0.6, 15, 0.6), frameMat, px, 7.5, 16 - LENGTH - 34.4));
   const bigGlow = new THREE.PointLight('#ff9ad5', 120, 60, 1.4); bigGlow.position.set(0, 16, 16 - LENGTH - 24); scene.add(bigGlow);
-  setInterval(() => { bigMat.map = stills[(stills.indexOf(bigMat.map) + 1) % 3]; }, 420);
+  new IntersectionObserver(([en]) => { if (en.isIntersecting) bigVid.play().catch(() => {}); else bigVid.pause(); }).observe(canvas);
 
   // Gente caminando
   const skin = ['#f1c9a5', '#d9a47a', '#a8734a', '#6b4429'].map((c) => std(c));

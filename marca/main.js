@@ -254,16 +254,22 @@ projectsReady.then((all) => {
 const popIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); popIo.unobserve(e.target); } }), { threshold: 0.25 });
 $$('.pops').forEach((p) => popIo.observe(p));
 
-// Salón de la fama: cuadros colgados que se balancean
-$$('.frame').forEach((f) => {
-  let a = (Math.random() - 0.5) * 10, v = 0, drag = null, moved = false;
-  f.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, a }; moved = false; f.setPointerCapture(e.pointerId); f.style.cursor = 'grabbing'; });
-  f.addEventListener('pointermove', (e) => { if (drag) { const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) moved = true; a = clamp(drag.a + dx * 0.25, -40, 40); v = 0; } else { v += (e.movementX || 0) * 0.02; } });
-  const up = () => { drag = null; f.style.cursor = ''; };
-  f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
-  f.addEventListener('click', (e) => { if (moved) e.preventDefault(); });
-  const sw = () => { if (!drag) { v += -a * 0.012; v *= 0.985; a += v; } f.style.transform = `rotate(${a.toFixed(2)}deg)`; requestAnimationFrame(sw); };
-  sw();
+// Salón de la fama: cartas coleccionables que se inclinan con el puntero
+$$('.tcard').forEach((c) => {
+  const move = (e) => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--rx', `${((0.5 - y) * 16).toFixed(2)}deg`); c.style.setProperty('--ry', `${((x - 0.5) * 20).toFixed(2)}deg`);
+    c.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`); c.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+  };
+  c.addEventListener('pointermove', move);
+  c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+});
+
+// Curvas de nivel (guiño a Wrapped 2026)
+import('./topo.js').then(({ createTopo }) => {
+  const hero = $('.topo-hero'), hof = $('.topo-hof');
+  if (hero) createTopo(hero, { colors: ['#c9b5ff', '#7fd1ff', '#ff7ab6', '#d7ff3a'], alpha: 0.42, levels: 10 });
+  if (hof) createTopo(hof, { colors: ['#ffd400', '#ff7a1a'], alpha: 0.3, levels: 8, speed: 0.6, step: 18 });
 });
 
 // Holgui, el personaje 3D
@@ -298,27 +304,16 @@ if (story) {
 // TV: se reproduce ahí mismo, perillas de escena y volumen
 const tv = $('[data-tv]');
 if (tv) {
-  const imgs = $$('.screen img', tv), osd = $('.osd', tv), rec = $('.rec', tv);
-  let i = 0, timer = null, vol = 2, ctx = null, master = null, osdT;
-  imgs[0].classList.add('show');
-  const show = (k) => { imgs.forEach((im, n) => im.classList.toggle('show', n === k)); };
+  const vid = $('.tv-video', tv), osd = $('.osd', tv), rec = $('.rec', tv);
+  let vol = 3, osdT;
+  vid.volume = vol / 4;
   const flashOsd = (t) => { osd.textContent = t; osd.classList.add('on'); clearTimeout(osdT); osdT = setTimeout(() => osd.classList.remove('on'), 1400); };
-  const sound = () => {
-    if (ctx) return;
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-    [220, 277.18, 329.63, 440].forEach((f, n) => { const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain(); o.type = n === 3 ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.value = 0.18; l.frequency.value = 0.15 + n * 0.07; lg.gain.value = 0.12; l.connect(lg).connect(g.gain); o.connect(g).connect(master); o.start(); l.start(); });
-  };
-  const setVol = () => { if (master) master.gain.setTargetAtTime(timer ? vol * 0.05 : 0, ctx.currentTime, 0.2); };
-  const toggle = () => {
-    sound();
-    if (timer) { clearInterval(timer); timer = null; tv.classList.remove('playing'); rec.textContent = '❚❚ PAUSED'; }
-    else { timer = setInterval(() => show((i = (i + 1) % imgs.length)), 380); tv.classList.add('playing'); rec.textContent = '● PLAYING · CH 03'; }
-    setVol();
-  };
-  $('.screen', tv).addEventListener('click', toggle);
-  $('.dial', tv).addEventListener('click', (e) => { e.currentTarget.style.rotate = `${(parseFloat(e.currentTarget.style.rotate) || 0) + 60}deg`; show((i = (i + 1) % imgs.length)); flashOsd(`SCENE ${i + 1}`); });
-  $('.dial.d2', tv).addEventListener('click', (e) => { vol = (vol + 1) % 5; e.currentTarget.style.rotate = `${vol * 60}deg`; sound(); setVol(); flashOsd('VOL ' + '▮'.repeat(vol) + '▯'.repeat(4 - vol)); });
+  const sync = () => { const on = !vid.paused && !vid.ended; tv.classList.toggle('playing', on); rec.textContent = on ? '● PLAYING · CH 03' : vid.ended ? '↺ PLAY AGAIN' : '❚❚ PAUSED'; };
+  ['play', 'pause', 'ended'].forEach((ev) => vid.addEventListener(ev, sync));
+  $('.screen', tv).addEventListener('click', () => { if (vid.paused || vid.ended) vid.play().catch(() => {}); else vid.pause(); });
+  $('.dial', tv).addEventListener('click', (e) => { e.currentTarget.style.rotate = `${(parseFloat(e.currentTarget.style.rotate) || 0) + 60}deg`; if (vid.duration) { vid.currentTime = (vid.currentTime + 10) % vid.duration; flashOsd(`+10 s · ${Math.floor(vid.currentTime)} s`); } });
+  $('.dial.d2', tv).addEventListener('click', (e) => { vol = (vol + 1) % 5; vid.volume = vol / 4; vid.muted = vol === 0; e.currentTarget.style.rotate = `${vol * 60}deg`; flashOsd('VOL ' + '▮'.repeat(vol) + '▯'.repeat(4 - vol)); });
+  new IntersectionObserver(([en]) => { if (!en.isIntersecting && !vid.paused) vid.pause(); }).observe(tv);
 }
 
 // Formulario de contacto: abre el correo ya escrito
@@ -364,7 +359,7 @@ const sp = $('.scroll-progress');
 if (sp) { const upd = () => sp.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
-const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.frame', 'Open'], ['.vend canvas, .coin-btn', 'Drop'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go']];
+const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.vend canvas, .coin-btn', 'Drop'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go']];
 const clabel = $('.cursor-label');
 document.addEventListener('pointerover', (e) => {
   const hit = LABELS.find(([sel]) => e.target.closest(sel));

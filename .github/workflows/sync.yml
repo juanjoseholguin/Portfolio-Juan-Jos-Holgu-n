@@ -3,6 +3,8 @@ name: Sincronizar Behance
 on:
   schedule:
     - cron: '17 */3 * * *'
+    # Revisión diaria (siempre deja registro, así el perfil muestra actividad)
+    - cron: '41 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,14 +19,19 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/sync-behance.mjs
-      - name: Guardar proyectos nuevos
+      - name: Registro diario
+        if: github.event.schedule == '41 14 * * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('public/data/projects.json','utf8'));fs.writeFileSync('public/data/sync-log.json',JSON.stringify({checked:new Date().toISOString().slice(0,10),projects:p.projects.length},null,2)+'\n')"
+      - name: Guardar cambios
         run: |
           git add public/data public/covers
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Actualiza proyectos de Behance"
+            git config user.name "Juan José Holguín"
+            git config user.email "177225311+juanjoseholguin@users.noreply.github.com"
+            if git diff --cached --name-only | grep -q 'projects.json'; then MSG="Actualiza proyectos de Behance"; else MSG="Revisión diaria de Behance"; fi
+            git commit -m "$MSG"
             git push
           fi
