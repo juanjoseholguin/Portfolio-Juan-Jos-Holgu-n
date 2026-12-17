@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-16T22:22:26.926Z",
+  "syncedAt": "2026-12-17T00:09:58.074Z",
   "window": [
     "258404671",
     "256507675",
@@ -16,6 +16,14 @@
     "213687773"
   ],
   "projects": [
+    {
+      "id": "260082853",
+      "name": "Atlas UI · A design system that themes itself",
+      "url": "https://www.behance.net/gallery/260082853/Atlas-UI-A-design-system-that-themes-itself",
+      "publishedOn": 1797465774,
+      "description": "Atlas UI is a design system for product teams: 11 accessible React components, documented tokens and a live theme builder. Change one hue and every component follows. If a color is too light to read, Atlas darkens it until it passes WCAG AA. Designed and built by me with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://atlas-ui-rosy-rho.vercel.app",
+      "cover": "covers/260082853.webp"
+    },
     {
       "id": "259286577",
       "name": "Open Door UI UX",
