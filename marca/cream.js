@@ -101,10 +101,10 @@ export async function createCream(canvas, button) {
 
   const k = Math.min((2 * asp * 0.88) / NW, (2 * 0.8) / 2.38) / 2, R = 0.128 * k * (small ? 1.05 : 1), hand = Math.max(R, small ? 0.045 : 0.036), cx = asp / 2 - (NW / 2) * k, cy = 0.5 - CY * k + (small ? 0.06 : 0.035);
   const strokes = NAME.map((d) => { const p = new THREE.Path(); d(p); const n = Math.max(10, Math.ceil(p.getLength() * 16)); return p.getSpacedPoints(n).map((q) => [cx + (q.x + q.y * 0.05) * k, cy + q.y * k + Math.sin(q.x * 1.9) * 0.022 * k]); });
-  const path = strokes.flatMap((s) => s.slice(1).map((q, i) => [...s[i], ...q])); let pen = path.length, start = 0, wipe = -1, front = 0, written = false, mx = 0, my = 0;
+  const path = strokes.flatMap((s) => s.slice(1).map((q, i) => [...s[i], ...q])); let touched = false, pen = path.length, start = 0, wipe = -1, front = 0, written = false, mx = 0, my = 0;
   const label = () => { if (button) button.textContent = written ? 'Smooth the cream' : 'Write holguín'; };
   const write = () => { written = true; label(); if (calm) { path.forEach((q) => finger(...q, R)); upload(); st.redraw(); } else { pen = 0; start = 0; } };
-  const smooth = () => { written = false; label(); pen = path.length; seed = Math.random() * 40; if (calm) { for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) fresh(i, j); touch(0, GH); upload(); st.redraw(); } else { wipe = 0; front = 0; knife.visible = true; } };
+  const smooth = () => { touched = true; written = false; label(); pen = path.length; seed = Math.random() * 40; if (calm) { for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) fresh(i, j); touch(0, GH); upload(); st.redraw(); } else { wipe = 0; front = 0; knife.visible = true; } };
 
   st.onResize = () => {};
   st.frame = (dt, t) => {
@@ -117,11 +117,13 @@ export async function createCream(canvas, button) {
     upload(); const T = mat.uniforms.uTilt.value; T.x += (mx - T.x) * 0.06; T.y += (my - T.y) * 0.06;
   };
   let last = null; const at = (e) => { const b = canvas.getBoundingClientRect(); return [((e.clientX - b.left) / b.width) * asp, 1 - (e.clientY - b.top) / b.height]; };
-  canvas.addEventListener('pointerdown', (e) => { if (wipe >= 0) return; last = at(e); canvas.setPointerCapture(e.pointerId); finger(...last, last[0] + 0.001, last[1], hand); if (!written) { written = true; label(); } if (calm) { upload(); st.redraw(); } });
+  canvas.addEventListener('pointerdown', (e) => { if (wipe >= 0) return; touched = true; last = at(e); canvas.setPointerCapture(e.pointerId); finger(...last, last[0] + 0.001, last[1], hand); if (!written) { written = true; label(); } if (calm) { upload(); st.redraw(); } });
   canvas.addEventListener('pointermove', (e) => { if (!last || wipe >= 0) return; const q = at(e); if (Math.hypot(q[0] - last[0], q[1] - last[1]) < 0.006) return; finger(...last, ...q, hand); last = q; if (calm) { upload(); st.redraw(); } });
   const end = () => { last = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = 1 - (e.clientY / innerHeight) * 2; }, { passive: true });
   button?.addEventListener('click', () => { if (wipe < 0) written ? smooth() : write(); });
   upload(); await st.start();
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); write(); } }, { threshold: 0.45 }).observe(canvas);
+  // Siempre vuelve a decir holguín: la primera vez se escribe a la vista; si alguien la raya o la alisa, se restaura al salir de pantalla
+  const restore = () => { wipe = -1; knife.visible = false; mat.uniforms.uKnife.value.set(-9, 0); last = null; for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) fresh(i, j); path.forEach((q) => finger(...q, R)); pen = path.length; touch(0, GH); upload(); written = true; touched = false; label(); };
+  let shown = false; new IntersectionObserver(([e]) => { if (!shown && e.intersectionRatio >= 0.45) { shown = true; write(); } else if (shown && !e.isIntersecting && touched) restore(); }, { threshold: [0, 0.45] }).observe(canvas);
 }
