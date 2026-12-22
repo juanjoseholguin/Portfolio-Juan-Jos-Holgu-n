@@ -1,3 +1,5 @@
+import { lite } from './stage.js';
+
 // Riel de ropa: cada herramienta es una prenda. Flechas, arrastre, rueda horizontal o clic en una vecina.
 const ITEMS = [
   ['figma', 'Figma', 'Interfaces and clickable prototypes.', 'Black leather bomber'],
@@ -20,7 +22,7 @@ export function createRail(root) {
   const els = [...stage.children], imgs = els.map((e) => e.firstChild);
   imgs.forEach((im, i) => { const fit = () => { els[i].style.marginLeft = `${-im.offsetWidth / 2}px`; }; im.addEventListener('load', fit); new ResizeObserver(fit).observe(im); });
   const bar = $('.rail-bar3d'), place = () => { bar.style.top = `${stage.offsetTop + 2}px`; }; place(); addEventListener('resize', place);
-  const light = innerWidth < 860;
+  const light = lite || innerWidth < 860;
   let pos = 0, target = 0, vel = 0, swing = 0, sv = 0, cur = -1, drag = null, moved = 0, on = false, last = 0, hx = 0;
   const wrap = (d) => ((d % n) + n * 1.5) % n - n / 2;
   const go = (d) => { target = Math.round(target) + d; };
