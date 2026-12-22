@@ -7,10 +7,10 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
 const LINES = {
   hero: "Yo! I'm Glitch. Let me show you around.",
-  about: 'This is Juan. Designer who codes.',
+  about: 'This is Juan. Pull his badge.',
   story: 'Story time. Watch the paper fly.',
   services: 'Here is what he can do for you.',
-  od: 'Knock knock. Scroll to open it.', gx: 'Go on, squeeze it.', xp: 'That is him. Pull the badge.', 'tools-rail': 'My outfit rotation. Try one on.',
+  od: 'Knock knock. Scroll to open it.', gx: 'Go on, squeeze it.', xp: 'Leave a stamp in his passport.', 'tools-rail': 'My outfit rotation. Try one on.',
   roulette: 'Spin it. Every card is a case study.',
   sketch: 'Watch it draw itself as you scroll.',
   toolbox: 'Drop a coin, get a tool.',
@@ -113,7 +113,7 @@ export function createGhost() {
     const name = [...e.target.classList].find((c) => LINES[c]);
     if (!name || name === current) return;
     current = name; say(LINES[name]); wrap.classList.toggle('tuck', name === 'services' || name === 'tools-rail' || name === 'xp');
-    const next = ['about', 'sketch', 'awards', 'ask'].includes(name) ? 'left' : 'right';
+    const next = ['sketch', 'awards', 'ask'].includes(name) ? 'left' : 'right';
     if (next !== side) { side = next; wrap.classList.toggle('left', side === 'left'); moveT = 1.1; facing = side === 'left' ? -1 : 1; }
   }), { rootMargin: '-48% 0px -48% 0px' });
   Object.keys(LINES).forEach((c) => document.querySelectorAll('section.' + c).forEach((s) => io.observe(s)));

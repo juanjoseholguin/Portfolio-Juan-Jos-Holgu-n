@@ -68,15 +68,9 @@ $$('.nav a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   if (!jacket) return;
   e.preventDefault(); jacket.open().then(() => $(a.getAttribute('href'))?.scrollIntoView());
 }));
-$('[data-rezip]')?.addEventListener('click', async (e) => {
-  if (reduced) { scrollTo(0, 0); return; }
-  e.target.disabled = true;
-  try { await zipUp(true); setTimeout(() => scrollTo({ top: 0, behavior: 'instant' }), 1700); } catch { scrollTo(0, 0); }
-  e.target.disabled = false;
-});
-// Logo inflado del pie: se construye cuando el usuario se acerca
+// Firma en crema del pie: se construye cuando el usuario se acerca
 const sign = $('[data-sign]');
-if (sign) new IntersectionObserver(([en], io) => { if (!en.isIntersecting) return; io.disconnect(); import('./neon.js').then((m) => m.createNeon(sign)).catch((e) => console.warn('sign', e)); }, { rootMargin: '900px' }).observe(sign);
+if (sign) new IntersectionObserver(([en], io) => { if (!en.isIntersecting) return; io.disconnect(); import('./cream.js').then((m) => m.createCream(sign, $('[data-cream]'))).catch((e) => console.warn('sign', e)); }, { rootMargin: '900px' }).observe(sign);
 if (reduced) { $('.loader').remove(); document.body.classList.remove('loading'); document.body.classList.add('ready'); }
 else requestAnimationFrame(loaderTick);
 $$('.hero-name span').forEach((s, i) => s.style.setProperty('--i', i));
@@ -145,7 +139,7 @@ function tunnelFrame(q) {
 }
 
 new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); (await import('./rail.js')).createRail($('[data-rail]')); }, { rootMargin: '100% 0px' }).observe($('[data-rail]'));
-for (const [sel, load] of [['[data-door]', async (e) => (await import('./door.js')).createDoor(e)], ['[data-badge]', async (e) => (await import('./badge.js')).createBadge(e)]]) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); load(e.target); }, { rootMargin: '120% 0px' }).observe($(sel));
+for (const [sel, load] of [['[data-door]', async (e) => (await import('./door.js')).createDoor(e)], ['[data-badge]', async (e) => (await import('./badge.js')).createBadge(e)], ['[data-passport]', async (e) => (await import('./passport.js')).createPassport(e)]]) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); load(e.target); }, { rootMargin: '120% 0px' }).observe($(sel));
 projectsReady.then(async (all) => { if (all.length) (await import('./tube.js')).createTube($('[data-squeeze]'), all); });
 
 // Ciudad 3D: se carga cuando está cerca
@@ -407,7 +401,7 @@ const sp = $('.scroll-progress');
 if (sp) { const upd = () => sp.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
-const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.tube', 'Squeeze'], ['.vinyl canvas', 'Scratch'], ['.xp-badge canvas', 'Pull'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.neon-sign', 'Switch']];
+const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.tube', 'Squeeze'], ['.vinyl canvas', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
 const clabel = $('.cursor-label');
 document.addEventListener('pointerover', (e) => {
   const hit = LABELS.find(([sel]) => e.target.closest(sel));
@@ -430,7 +424,7 @@ $$('h2.big:not([data-reveal]), .mf-pin .kicker').forEach((h) => {
 });
 
 // Fotos que se revelan con cortina
-$$('.me-cut img, .tv-copy img').forEach((im) => { im.classList.add('reveal-img'); maskIO.observe(im); });
+$$('.tv-copy img').forEach((im) => { im.classList.add('reveal-img'); maskIO.observe(im); });
 
 // Curva del contacto que se aplana al subir
 const contactSec = $('.contact');
