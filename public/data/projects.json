@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-22T02:42:25.592Z",
+  "syncedAt": "2026-12-22T10:20:15.123Z",
   "window": [
     "258404671",
     "256507675",
@@ -16,6 +16,38 @@
     "213687773"
   ],
   "projects": [
+    {
+      "id": "260312953",
+      "name": "Dayjob. Try a career for a day",
+      "url": "https://www.behance.net/gallery/260312953/Dayjob-Try-a-career-for-a-day",
+      "publishedOn": 1797927567,
+      "description": "A small 3D game for teenagers who have to pick a degree. You work one shift as a nurse, a digital designer or a chef, and leave with a card of what you liked and what you did not. Concept, game design, 3D and front-end by me. Play it at dayjob-game.vercel.app",
+      "cover": "covers/260312953.webp"
+    },
+    {
+      "id": "260312943",
+      "name": "Blok. Student rooms by what they really cost",
+      "url": "https://www.behance.net/gallery/260312943/Blok-Student-rooms-by-what-they-really-cost",
+      "publishedOn": 1797927557,
+      "description": "You say what you can spend a month and a 3D neighbourhood lights up the rooms that fit, with bills, internet and the trip to class already counted. Concept, UX, 3D and front-end by me, with sample homes and prices. Live at blok-rooms.vercel.app",
+      "cover": "covers/260312943.webp"
+    },
+    {
+      "id": "260312917",
+      "name": "Onfeet. A sneaker store that tells you your size",
+      "url": "https://www.behance.net/gallery/260312917/Onfeet-A-sneaker-store-that-tells-you-your-size",
+      "publishedOn": 1797927547,
+      "description": "A concept sneaker store. You say what you usually wear, Onfeet reads the reviews from people with feet like yours and picks the size. UX, interface and front-end by me. The shoes were generated with Gemini and the reviews are samples. Live at onfeet-store.vercel.app",
+      "cover": "covers/260312917.webp"
+    },
+    {
+      "id": "260312807",
+      "name": "Popstars. Cream pops you order in under a minute",
+      "url": "https://www.behance.net/gallery/260312807/Popstars-Cream-pops-you-order-in-under-a-minute",
+      "publishedOn": 1797927530,
+      "description": "Popstars is a concept brand for cream pops: the pops, the box, the street posters and a shop where you fill a box of six and send the order on WhatsApp. Modelled in Blender, designed and coded by me. Live at popstars-shop.vercel.app",
+      "cover": "covers/260312807.webp"
+    },
     {
       "id": "260083259",
       "name": "Rep ? A Strength Coach That Explains Every Set",
