@@ -27,7 +27,7 @@ export function createRail(root) {
 
   function show(i) {
     cur = i; const [, name, text, cloth] = ITEMS[i];
-    $('.rail-no').textContent = `No. ${i + 1} of ${n}`; $('.rail-bar i').style.scale = `${(i + 1) / n} 1`;
+    $('.rail-no').textContent = `${i + 1} of ${n}`; $('.rail-bar i').style.scale = `${(i + 1) / n} 1`;
     $('.tools-name').textContent = name; $('.tools-text').textContent = text; $('.rail-cloth').textContent = cloth;
     const info = $('.tools-info'); info.classList.remove('refresh'); void info.offsetWidth; info.classList.add('refresh');
     els.forEach((e, k) => e.classList.toggle('cur', k === i));
