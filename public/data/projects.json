@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-15T12:02:15.933Z",
+  "syncedAt": "2026-12-21T22:14:49.950Z",
   "window": [
     "258404671",
     "256507675",
@@ -16,6 +16,30 @@
     "213687773"
   ],
   "projects": [
+    {
+      "id": "260083259",
+      "name": "Rep ? A Strength Coach That Explains Every Set",
+      "url": "https://www.behance.net/gallery/260083259/Rep-A-Strength-Coach-That-Explains-Every-Set",
+      "publishedOn": 1797466986,
+      "description": "**Rep ? A Strength Coach That Explains Every Set**\n\nRep is a strength training app designed to make workouts smarter, more personalized, and easier to understand.\n\nUnlike traditional fitness apps that simply track sets and repetitions, Rep acts as an intelligent strength coach that adapts training recommendations based on performance and perceived effort.\n\nThe experience focuses on helping users understand not only what weight to lift next, but also why that recommendation makes sense. By combining workout tracking, adaptive load adjustments, and an interactive AI coach, Rep turns training data into meaningful guidance.\n\nThe goal is to make strength training more intuitive, transparent, and empowering, even when working out alone.\n\n**Explore the project:** https://rep-coach-eight.vercel.app/\n\n**Rep ? Train with purpose. Understand every rep.**",
+      "cover": "covers/260083259.webp"
+    },
+    {
+      "id": "260082991",
+      "name": "Penny · AI bookkeeping that asks before it guesses",
+      "url": "https://www.behance.net/gallery/260082991/Penny-AI-bookkeeping-that-asks-before-it-guesses",
+      "publishedOn": 1797466321,
+      "description": "Penny is an AI bookkeeping agent for freelancers. It sorts card charges, reads receipts and only files what it is sure about. Everything else goes to a review queue with its confidence and the reasons behind each guess. Correct it once and it turns that into a rule. Product design, design system and front-end by me, built with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://penny-ai-seven.vercel.app",
+      "cover": "covers/260082991.webp"
+    },
+    {
+      "id": "260082853",
+      "name": "Atlas UI · A design system that themes itself",
+      "url": "https://www.behance.net/gallery/260082853/Atlas-UI-A-design-system-that-themes-itself",
+      "publishedOn": 1797465774,
+      "description": "Atlas UI is a design system for product teams: 11 accessible React components, documented tokens and a live theme builder. Change one hue and every component follows. If a color is too light to read, Atlas darkens it until it passes WCAG AA. Designed and built by me with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://atlas-ui-rosy-rho.vercel.app",
+      "cover": "covers/260082853.webp"
+    },
     {
       "id": "259286577",
       "name": "Open Door UI UX",
