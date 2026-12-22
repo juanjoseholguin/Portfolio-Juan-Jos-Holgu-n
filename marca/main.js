@@ -146,7 +146,6 @@ function tunnelFrame(q) {
 
 new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); (await import('./rail.js')).createRail($('[data-rail]')); }, { rootMargin: '250% 0px' }).observe($('[data-rail]'));
 for (const [sel, load] of [['[data-door]', async (e) => (await import('./door.js')).createDoor(e)], ['[data-badge]', async (e) => (await import('./badge.js')).createBadge(e)], ['[data-passport]', async (e) => (await import('./passport.js')).createPassport(e)]]) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); queue(() => load(e.target)); }, { rootMargin: '220% 0px' }).observe($(sel));
-projectsReady.then(async (all) => { if (all.length) (await import('./tube.js')).createTube($('[data-squeeze]'), all); });
 
 // Ciudad 3D: se carga cuando está cerca
 let cityApi = null;
@@ -315,39 +314,6 @@ import('./topo.js').then(({ createTopo }) => {
 // Holgui, el personaje 3D
 addEventListener('load', () => setTimeout(() => import('./ghost.js').then((m) => m.createGhost()), 900));
 
-// Historia editorial: escenas con cortes mientras bajas
-const story = $('[data-story]');
-if (story) {
-  const scenes = $$('.scene', story), n = scenes.length, bars = $$('.st-bars i', story), pin = $('.st-pin', story), pauseBtn = $('.st-pause', story), LAST = 7000;
-  let cur = 0, f = 0, seen = false, held = false, paused = reduced, last = 0;
-  const show = (idx) => {
-    if (idx < 0 || idx >= n) return; f = 0; if (idx === cur) return;
-    if (!reduced) {
-      const paper = document.createElement('div'); paper.className = 'crumple'; paper.innerHTML = `<img src="${$('img', scenes[cur]).getAttribute('src')}" alt="" />`; $$('.crumple', pin).forEach((c) => c.remove()); pin.append(paper);
-      const disp = $('#crumple feDisplacementMap'), t0 = performance.now();
-      const warp = (now) => { const k = clamp((now - t0) / 700); disp?.setAttribute('scale', (Math.sin(k * Math.PI / 2) * 60).toFixed(1)); if (k < 1) requestAnimationFrame(warp); };
-      requestAnimationFrame(warp); setTimeout(() => paper.remove(), 1250);
-    }
-    cur = idx; scenes.forEach((s, i) => { s.classList.toggle('on', i === idx); s.inert = i !== idx; }); paint();
-  };
-  const paint = () => bars.forEach((b, i) => b.style.setProperty('--f', i < cur ? 1 : i === cur ? f.toFixed(3) : 0));
-  const label = () => { pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', String(paused)); };
-  const tick = (now) => {
-    if (!seen) return; const dt = Math.min(now - last, 60); last = now;
-    if (!paused && !held && f < 1) { f = Math.min(1, f + dt / LAST); if (f >= 1 && cur < n - 1) show(cur + 1); scenes[cur].style.setProperty('--k', f.toFixed(3)); paint(); }
-    requestAnimationFrame(tick);
-  };
-  new IntersectionObserver(([e]) => { const was = seen; seen = e.intersectionRatio > 0.55; if (seen && !was) { last = performance.now(); requestAnimationFrame(tick); } }, { threshold: [0, 0.55, 0.6] }).observe(pin);
-  // Un toque o un deslizamiento lateral pasa la página; mantener el dedo la detiene
-  let x0 = 0, swiped = false;
-  pin.addEventListener('pointerdown', (e) => { x0 = e.clientX; swiped = false; held = true; });
-  addEventListener('pointerup', (e) => { if (!held) return; held = false; const dx = e.clientX - x0; if (Math.abs(dx) > 40) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); } });
-  addEventListener('pointercancel', () => { held = false; });
-  $('.st-prev', story).addEventListener('click', () => { if (!swiped) show(cur - 1); }); $('.st-next', story).addEventListener('click', () => { if (!swiped) show(cur + 1); });
-  pauseBtn.addEventListener('click', () => { paused = !paused; label(); });
-  scenes.forEach((s, i) => { s.inert = i > 0; }); label(); paint();
-}
-
 // TV: se reproduce ahí mismo, perillas de escena y volumen
 const tv = $('[data-tv]');
 if (tv) {
@@ -381,25 +347,6 @@ hello?.addEventListener('submit', async (e) => {
   } finally { setTimeout(() => { btn.disabled = false; if (hello.classList.contains('sent')) btn.textContent = 'Send another ↗'; }, 2500); }
 });
 
-// Manifiesto: las palabras se encienden mientras bajas
-const mf = $('[data-manifesto]');
-if (mf) {
-  const ws = $$('.w', mf), stars = $$('.mf-star', mf);
-  let mfOn = false;
-  new IntersectionObserver(([e]) => { mfOn = e.isIntersecting; if (mfOn) tickM(); }).observe(mf);
-  const tickM = () => {
-    if (!mfOn) return;
-    const r = mf.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) {
-      const p = clamp((-r.top + innerHeight * 0.35) / (r.height - innerHeight * 0.6));
-      const n = Math.round(p * ws.length);
-      ws.forEach((w, i) => w.classList.toggle('on', i < n));
-      stars.forEach((s, i) => s.classList.toggle('on', p > 0.25 + i * 0.22));
-    }
-    requestAnimationFrame(tickM);
-  };
-}
-
 // Hora local de Cali y barra de progreso de lectura
 const clockEl = $('[data-clock]');
 const tickClock = () => { if (clockEl) clockEl.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' }).format(new Date()); };
@@ -408,7 +355,7 @@ const sp = $('.scroll-progress');
 if (sp) { let full = 1; const upd = () => sp.style.setProperty('--sp', (scrollY / full).toFixed(4)); new ResizeObserver(() => { full = Math.max(1, document.documentElement.scrollHeight - innerHeight); upd(); }).observe(document.body); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
-const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.tube', 'Squeeze'], ['.vinyl canvas', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
+const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.vinyl canvas', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
 const clabel = $('.cursor-label');
 document.addEventListener('pointerover', (e) => {
   const hit = LABELS.find(([sel]) => e.target.closest(sel));

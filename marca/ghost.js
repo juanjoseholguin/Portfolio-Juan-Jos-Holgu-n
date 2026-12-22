@@ -9,16 +9,14 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const LINES = {
   hero: "Yo! I'm Glitch. Let me show you around.",
   about: 'This is Juan. Pull his badge.',
-  story: 'Story time. Watch the paper fly.',
   services: 'Here is what he can do for you.',
-  od: 'Knock twice. Someone will open.', gx: 'Go on, squeeze it.', xp: 'Leave a stamp in his passport.', 'tools-rail': 'My outfit rotation. Try one on.',
+  od: 'Knock twice. Someone will open.', xp: 'Leave a stamp in his passport.', 'tools-rail': 'My outfit rotation. Try one on.',
   roulette: 'Spin it. Every card is a case study.',
   sketch: 'Watch it draw itself as you scroll.',
   toolbox: 'Drop a coin, get a tool.',
   'tv-sec': 'Award-winning stop motion. Press play.',
   city: 'Cali at night. Read the billboards.',
   awards: 'The hall of fame. Fancy, right?',
-  manifesto: 'Read it slowly. He means it.',
   ask: 'Ask me anything about Juan. I know it all.',
   contact: 'Your turn. Say hi to Juan!',
 };
@@ -108,16 +106,60 @@ export function createGhost() {
   const quips = ['Deal with it 😎', 'Boo! Did I scare you?', 'Waka waka.', 'Hire Juan, trust me.', 'Pixel perfect.'];
   canvas.addEventListener('click', () => { spin = 1; say(quips[(Math.random() * quips.length) | 0]); });
 
-  let side = 'right', current = '';
+  // Glitch busca siempre un hueco: mide el texto, los botones y las piezas que hay en pantalla y se va a la esquina más libre.
+  // Si no hay ninguna libre del todo, se asoma desde abajo en la que menos estorbe.
+  let current = '', spot = null;
+  const TEXT = 'h1,h2,h3,p,li,dt,dd,a,button,label,input,textarea,summary,time,b,small,figcaption', PIECE = '.cs-card img, .tcard, .garment.cur, .wcard.cur, .hello, .tv70, .cream-sign, [data-passport] canvas, .ask-box, form';
+  const range = document.createRange();
+  function busy() {
+    const out = [], root = document.querySelector('.rl-zoom:not([hidden])');
+    const scopes = root ? [root] : [...document.querySelectorAll('main > *, body > section, footer, .nav')].filter((s) => { const r = s.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.height; });
+    const push = (r) => { if (r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) out.push(r); };
+    for (const s of scopes) {
+      for (const el of s.querySelectorAll(TEXT)) {
+        const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight || !b.width || el.closest('[aria-hidden="true"]') || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (/^(A|BUTTON|INPUT|TEXTAREA)$/.test(el.tagName)) { push(b); continue; }
+        for (const n of el.childNodes) if (n.nodeType === 3 && n.data.trim()) { range.selectNodeContents(n); for (const r of range.getClientRects()) push(r); }
+          else if (n.nodeType === 1 && /^(SPAN|I|EM)$/.test(n.tagName)) { range.selectNodeContents(n); for (const r of range.getClientRects()) push(r); }
+      }
+      for (const el of s.querySelectorAll(PIECE)) push(el.getBoundingClientRect());
+    }
+    return out;
+  }
+  const hits = (a, list) => { let s = 0; for (const r of list) { const w = Math.min(a.right, r.right + 6) - Math.max(a.left, r.left - 6), h = Math.min(a.bottom, r.bottom + 6) - Math.max(a.top, r.top - 6); if (w > 0 && h > 0) s += w * h; } return s; };
+  const box = (l, t, w, h) => ({ left: l, top: t, right: l + w, bottom: t + h });
+  function place(force) {
+    if (document.body.classList.contains('zipped')) return;
+    const list = busy(), w = wrap.offsetWidth, h = wrap.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight, L = 8, R = W - w - 8, B = H - h - 4;
+    const body = (s) => box(s.x + w * 0.12, s.y + h * 0.14, w * 0.76, Math.min(h * 0.78, H - s.y - h * 0.14));
+    const ys = [B, H * 0.6 - h / 2, H * 0.4 - h / 2, Math.max(76, H * 0.12)], spots = [];
+    ys.forEach((y, i) => { spots.push({ x: R, y, c: i * 3 }, { x: L, y, c: i * 3 + 1 }); });
+    if (W > 1000) for (const f of [0.75, 0.5, 0.25]) spots.push({ x: W * f - w / 2, y: B, c: 6 });
+    for (const x of [R, L, W / 2 - w / 2]) spots.push({ x, y: H - h * 0.42, c: 40, peek: true });
+    const cost = (s) => hits(body(s), list) * (s.peek ? 1.5 : 1);
+    if (spot && !force && !spot.peek && Math.abs(spot.W - W) < 2 && Math.abs(spot.H - H) < 2 && cost(spot) < 1) return bubbleAt(list, w, h, W);
+    let best = null; for (const s of spots) { const v = cost(s) + s.c + (spot && Math.hypot(s.x - spot.x, s.y - spot.y) < 4 ? -2 : 0); if (!best || v < best.v) best = { ...s, v }; }
+    if (!spot || Math.hypot(best.x - spot.x, best.y - spot.y) > 4) { if (spot) { moveT = 0.9; facing = best.x < spot.x ? -1 : 1; } wrap.style.translate = `${Math.round(best.x)}px ${Math.round(best.y)}px`; }
+    spot = { ...best, W, H }; bubbleAt(list, w, h, W);
+  }
+  // El globo va arriba o al lado, donde no pise nada; si no cabe, Glitch se queda callado
+  function bubbleAt(list, w, h, W) {
+    const bw = bubble.offsetWidth, bh = bubble.offsetHeight, left = spot.x + w / 2 < W / 2, ax = left ? spot.x + w * 0.15 : spot.x + w * 0.85 - bw, sx = left ? spot.x + w * 0.92 : spot.x + w * 0.08 - bw;
+    const opts = [['up', box(ax, spot.y + h * 0.1 - bh, bw, bh)], ['side', box(sx, spot.y + h * 0.36, bw, bh)]].filter(([, b]) => b.left > 6 && b.right < W - 6 && b.top > 70 && b.bottom < innerHeight - 4).map(([k, b]) => [k, b, hits(b, list)]).sort((a, b) => a[2] - b[2]);
+    const o = opts[0]; bubble.classList.toggle('mute', !o || o[2] > 1); if (!o) return;
+    bubble.style.left = `${Math.round(o[1].left - spot.x)}px`; bubble.style.top = `${Math.round(o[1].top - spot.y)}px`; bubble.dataset.at = `${o[0]}-${left ? 'l' : 'r'}`;
+  }
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     const name = [...e.target.classList].find((c) => LINES[c]);
     if (!name || name === current) return;
-    current = name; say(LINES[name]); wrap.classList.toggle('tuck', name === 'services' || name === 'tools-rail' || name === 'xp');
-    const next = ['sketch', 'awards', 'ask'].includes(name) ? 'left' : 'right';
-    if (next !== side) { side = next; wrap.classList.toggle('left', side === 'left'); moveT = 1.1; facing = side === 'left' ? -1 : 1; }
+    current = name; say(LINES[name]); place();
   }), { rootMargin: '-48% 0px -48% 0px' });
   Object.keys(LINES).forEach((c) => document.querySelectorAll('section.' + c).forEach((s) => io.observe(s)));
+  // Mientras se baja revisa cada tanto; al parar, confirma. En reposo mira de vez en cuando por si algo cambió solo
+  let beat = 0, settle = 0; const check = () => { beat = performance.now(); place(); };
+  addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { check(); settle = setTimeout(check, 750); }, 160); if (performance.now() - beat > 420) check(); }, { passive: true });
+  addEventListener('resize', () => place(true)); setInterval(() => { if (!document.hidden && performance.now() - beat > 1400) check(); }, 1500); place(true);
   setTimeout(() => say(LINES.hero), 700);
 
   let odd = false; const clock = new THREE.Clock();

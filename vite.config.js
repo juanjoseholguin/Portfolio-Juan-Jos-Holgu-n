@@ -32,7 +32,7 @@ const editorApi = () => ({
 
 export default defineConfig({
   base: './',
-  build: { rollupOptions: { input: { main: 'index.html', marca: 'marca/index.html' } } },
+  build: { rollupOptions: { input: { main: 'index.html', marca: 'marca/index.html', caso: 'open-door/index.html' } } },
   plugins: [editorApi()],
   server: { watch: { ignored: ['**/public/data/**', '**/public/covers/**'] } },
 });
