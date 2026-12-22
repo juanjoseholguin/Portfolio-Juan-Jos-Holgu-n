@@ -3,7 +3,7 @@
 
 const FALLBACK = [
   [/best|mejor|hace|do\b|what does/i, 'Juan designs digital products and then builds them himself: research, UI in Figma, design systems and front-end. He also makes AI automations with n8n and motion pieces.'],
-  [/open door/i, 'Open Door is a community app for residential complexes, made with Promotora Esquema. After two rounds of tests with residents, its usability score went from 81.9 to 96.7.'],
+  [/open door/i, 'Open Door is a community app for residential complexes, made with Promotora Esquema. We tested it with residents and its usability score went from 59.6 to 96.7.'],
   [/autom|n8n|ai|ia\b/i, 'Yes! He built HireFast in n8n with Gemini: it screens applicants in about 11 seconds instead of 6 minutes. He also built Sintonía, a bot that books advising sessions.'],
   [/premio|award/i, 'Two Premio Equinoccio awards at Pixel Media, Icesi: Best Visual Design 2026 for Carrera a la Locura and Best Audiovisual Design 2025 for Besos de Vino.'],
   [/avail|dispon|start|empez/i, 'He takes freelance and part-time work all year, not full-time. He has more hours in December, January, July and August, when university is on break.'],

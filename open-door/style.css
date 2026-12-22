@@ -34,7 +34,7 @@ h1 { font-size: clamp(3.8rem, 10vw, 9.6rem); line-height: 0.88; letter-spacing: 
 
 .test { background: var(--wall); color: #fff; } .score { display: flex; flex-wrap: wrap; align-items: end; gap: 10px clamp(30px, 6vw, 100px); margin-top: 44px; }
 .score b { display: block; font: 800 clamp(4.4rem, 9vw, 8.5rem)/0.9 var(--disp); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; } .score .up b { font-size: clamp(6.4rem, 19vw, 18rem); } .score span { display: block; margin-top: 10px; font-weight: 500; }
-.test ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(22px, 4vw, 64px); margin-top: 56px; } .test li { padding-top: 18px; border-top: 2px solid #fff; }
+.test ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 4vw, 64px); margin-top: 56px; } .test li { padding-top: 18px; border-top: 2px solid #fff; }
 
 .end p { max-width: 46ch; margin-top: 22px; font-size: 1.25rem; } .end .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; max-width: none; margin-top: 40px; font-size: 1.1rem; font-weight: 600; } .links a { padding: 8px 0; text-underline-offset: 5px; } .links .main { padding: 16px 28px; border-radius: 99px; background: var(--door); color: #fff; text-decoration: none; } .links .main:hover { background: #12309f; }
 

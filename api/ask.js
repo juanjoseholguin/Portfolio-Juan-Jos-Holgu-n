@@ -6,7 +6,7 @@ Juan José Holguín Amaya, UI/UX designer and front-end developer from Cali, Col
 Education: B.A. Interactive Media Design at Universidad Icesi (2023 – expected 2028), on a Colgate-Palmolive scholarship. Student committee member of the program.
 Work: Teaching Assistant for Icesi's Master's in Design & Media (since July 2026). He built Sintonía, an n8n bot that books advising sessions.
 Client projects (Proyecto Integrador courses, academic projects with real clients):
-- Open Door with Promotora Esquema (Jul–Nov 2026): community app for residential complexes. User research, two rounds of usability tests with residents, UX/UI and front-end. SUS usability score went from 81.9 to 96.7.
+- Open Door with Promotora Esquema (Jul–Nov 2026): community app for residential complexes. User research, two rounds of usability tests with residents, UX/UI and front-end. SUS usability score went from 59.6 in the first test to 96.7 in the last one, with 81.9 in between.
 - Fundación Carvajal (Jan–Jun 2025): interviews, user flows and high-fidelity prototypes for a digital solution.
 Projects:
 - HireFast: AI recruiter in n8n + Google Gemini. Prompt-injection guard, 100-point rubric with validated JSON, Google Sheets CRM with live dashboard, personalized Gmail replies, daily report. Screening time from 6 minutes to about 11 seconds per candidate across 45 candidates, 100% response rate, 3 of 3 injection attacks blocked.
