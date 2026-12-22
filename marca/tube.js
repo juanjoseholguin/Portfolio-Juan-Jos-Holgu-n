@@ -13,7 +13,7 @@ export function createTube(root, list) {
     const x = rows[r]; rows[r] += w + gap; return { x, y: r * (h + 5) };
   }
   function squeeze() {
-    if (busy) return;
+    if (busy) return; root.classList.add('used');
     if (i >= items.length) { pile.replaceChildren(); rows = []; i = 0; }
     const p = items[i], a = document.createElement('a');
     a.className = 'gel'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; a.style.setProperty('--gel', GEL[i % GEL.length]); a.textContent = label(p); a.title = p.name;
@@ -36,7 +36,4 @@ export function createTube(root, list) {
     ], { duration: 1050, fill: 'backwards' });
   }
   tube.addEventListener('click', squeeze);
-  // Primeras gotas: solas al llegar, para que se entienda qué hace
-  if (calm) { for (let k = 0; k < items.length; k++) squeeze(); return; }
-  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); let n = 0; const t = setInterval(() => { if (n++ >= 5 || i > 6) return clearInterval(t); squeeze(); }, 560); }, { threshold: 0.45 }).observe(root);
 }

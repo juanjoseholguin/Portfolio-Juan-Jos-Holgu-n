@@ -63,22 +63,22 @@ export async function createJacket(root, { startOpen = false, onReveal, onOpen }
   // ---------- Letras ----------
   const drawLetters = (cw, ch, k) => (c) => {
     // k: píxeles por unidad. La cremallera pasa entre "holg|uín’s" y "port|folio".
-    const lines = [['holg', 'uín’s'], ['port', 'folio']], gap = (small ? 0.085 : 0.1) * k, side = view.w * (small ? 0.02 : 0.035) * k, avail = view.w * k / 2 - gap - side;
-    c.font = FONT(100); c.letterSpacing = '4px';
+    const lines = [['holg', 'uín’s'], ['port', 'folio']], gap = (small ? 0.12 : 0.1) * k, side = view.w * (small ? 0.045 : 0.035) * k, lead = small ? 34 : 8, avail = view.w * k / 2 - gap - side;
+    c.font = FONT(100); c.letterSpacing = small ? '9px' : '4px';
     const box = (t) => { const m = c.measureText(t); return { l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent }; };
     const m = lines.map((l) => l.map(box)), top = (view.h / 2 - (small ? 0.86 : 0.33)) * k, bot = (-view.h / 2 + (small ? 0.3 : 0.1)) * k;
     const maxW = Math.max(...m.flat().map((b) => b.w)) + 6;
-    const hs = m.map((l) => ({ a: Math.max(...l.map((b) => b.a)), d: Math.max(...l.map((b) => b.d)) })), total = hs.reduce((s, b) => s + b.a + b.d, 0) + 8;
-    const sx = Math.min(avail / maxW, (top - bot) / total * 1.12), sy = Math.min((top - bot) / total, sx * (small ? 2.7 : 1.7));
+    const hs = m.map((l) => ({ a: Math.max(...l.map((b) => b.a)), d: Math.max(...l.map((b) => b.d)) })), total = hs.reduce((s, b) => s + b.a + b.d, 0) + lead;
+    const sx = Math.min(avail / maxW, (top - bot) / total * 1.12), sy = Math.min((top - bot) / total, sx * (small ? 1.3 : 1.7));
     let y = ch / 2 - (top + bot) / 2 - total * sy / 2;
     lines.forEach((l, i) => {
       y += hs[i].a * sy;
       l.forEach((t, j) => {
-        const b = m[i][j], fit = Math.min(avail / (b.w + 6), sx * 1.22);
+        const b = m[i][j], fit = Math.min(avail / (b.w + 6), sx * (small ? 1.06 : 1.22));
         c.save(); c.translate(j ? cw / 2 + gap : cw / 2 - gap - b.w * fit, y); c.scale(fit, sy); c.translate(b.l + (j ? 3 : -3), 0);
         c.lineWidth = 1.5; c.fillText(t, 0, 0); c.strokeText(t, 0, 0); c.restore();
       });
-      y += (hs[i].d + 8) * sy;
+      y += (hs[i].d + lead) * sy;
     });
   };
 

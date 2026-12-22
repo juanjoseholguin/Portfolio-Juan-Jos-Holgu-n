@@ -43,7 +43,7 @@ const VINYL_F = `uniform vec3 uCol; uniform vec3 uC; uniform vec3 uAx; varying v
 export async function createTurntable(root, words) {
   const canvas = root.querySelector('canvas'), small = innerWidth < 860;
   const st = createStage(canvas, {
-    fov: 27, dpr: small ? 1.75 : 1.4, exposure: 1.12,
+    fov: 27, dpr: small ? 1.5 : 1.4, exposure: 1.12,
     strips: [['#fff4e4', -7, 14, -10, 16, 5, 7], ['#ff3db8', -16, 5, 5, 3, 13, 6], ['#2f6bff', 16, 7, -3, 4, 14, 8], ['#ffffff', 3, 16, 6, 9, 3, 4], ['#ff8a3d', 6, 3, 16, 14, 2, 3], ['#8a5cff', 0, 4, -18, 26, 3, 3]],
   });
   const { scene, camera, renderer } = st;
@@ -129,15 +129,20 @@ export async function createTurntable(root, words) {
   const ray = new THREE.Raycaster(), m2 = new THREE.Vector2(), c3 = new THREE.Vector3(), mouse = new THREE.Vector2(); let grab = null, rot = 0;
   const hit = (e, o) => { const b = canvas.getBoundingClientRect(); m2.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(m2, camera); return ray.intersectObject(o, true)[0]; };
   const angle = (e) => { const h = hit(e, disc); if (!h) return null; const l = plate.parent.worldToLocal(h.point.clone()); return Math.atan2(l.z - plate.position.z, l.x - plate.position.x); };
-  canvas.addEventListener('pointerdown', (e) => { const a = angle(e); if (a === null) { if (hit(e, sleeve)) q('.np-link').click(); return; } grab = { a, t: performance.now() }; speed = 0; canvas.setPointerCapture(e.pointerId); canvas.classList.add('grab'); });
+  canvas.addEventListener('pointerdown', (e) => { const a = angle(e); if (a === null) { if (hit(e, sleeve)) tap = [e.clientX, e.clientY]; return; } grab = { a, t: performance.now() }; speed = 0; canvas.setPointerCapture(e.pointerId); canvas.classList.add('grab'); });
   canvas.addEventListener('pointermove', (e) => {
     const b = canvas.getBoundingClientRect(); mouse.set(((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1);
     if (!grab) return; const a = angle(e); if (a === null) return; let d = a - grab.a; d = Math.atan2(Math.sin(d), Math.cos(d)); const now = performance.now(); rot -= d; speed = Math.max(-26, Math.min(26, d / Math.max((now - grab.t) / 1000, 0.008))); grab.a = a; grab.t = now;
   });
+  let tap = null; canvas.addEventListener('click', (e) => { if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 8) q('.np-link').click(); tap = null; });
   const free = () => { grab = null; canvas.classList.remove('grab'); }; canvas.addEventListener('pointerup', free); canvas.addEventListener('pointercancel', free);
 
   const camA = new THREE.Vector3(), camB = new THREE.Vector3(), lookA = new THREE.Vector3(), lookB = new THREE.Vector3(), look = new THREE.Vector3(); let dist = 1;
-  st.onResize = (w, h) => { const a = w / h; dist = a < 0.95 ? 1.28 * Math.pow(0.95 / a, 0.72) : 1.1; dist = small ? Math.max(dist, 1.26) : 1.1 * Math.max(1, 1.17 / a); };
+  // En celular el lienzo ocupa toda la pantalla y el plato en reposo se dibuja dentro de la franja central
+  let band = null;
+  st.onResize = (w, h) => {
+    if (small) { const y0 = 290, y1 = h - 206; band = { h: Math.max(180, y1 - y0), y: h / 2 - (y0 + y1) / 2 }; camera.fov = 2 * Math.atan(Math.tan(13.5 * Math.PI / 180) * h / band.h) * 180 / Math.PI; }
+    const a = small ? w / band.h : w / h; dist = a < 0.95 ? 1.28 * Math.pow(0.95 / a, 0.72) : 1.1; dist = small ? Math.max(dist, 1.26) : 1.1 * Math.max(1, 1.17 / a); };
   const damp = (a, b, k, dt) => a + (b - a) * (calm ? 1 : 1 - Math.exp(-dt * k));
   st.frame = (dt, t) => {
     if (armed || calm) intro = damp(intro, 1, 2.4, dt);
@@ -150,8 +155,8 @@ export async function createTurntable(root, words) {
     led.visible = Math.sin(t * 40) > -0.6;
     const e = p * p * (3 - 2 * p), k = 1 - intro;
     rig.rotation.set((mouse.y * 0.035) * (1 - e), -0.4 + mouse.x * 0.07 * (1 - e) - k * 1.7 + e * 0.4, 0); rig.position.y = Math.sin(t * 0.9) * 0.03 * (1 - e) + k * 2.2;
-    camA.set(0, 6.4, 7.3).multiplyScalar(1.12 * dist); lookA.set(0.05, small ? 0.42 : 0.05, -0.35); camB.set(CX, 2.05, 0.02); lookB.set(CX, 0.2, 0);
-    camera.position.lerpVectors(camA, camB, e); look.lerpVectors(lookA, lookB, Math.min(1, e * 1.25)); camera.lookAt(look);
+    camA.set(0, 6.4, 7.3).multiplyScalar(1.12 * dist); lookA.set(0.05, small ? 0.42 : 0.05, -0.35); camB.set(CX, small ? 4.3 : 2.05, 0.02); lookB.set(CX, 0.2, 0);
+    camera.position.lerpVectors(camA, camB, e); look.lerpVectors(lookA, lookB, Math.min(1, e * 1.25)); camera.lookAt(look); if (band) camera.setViewOffset(st.w, st.h, 0, band.y * (1 - e), st.w, st.h);
     disc.getWorldPosition(vinyl.uniforms.uC.value); vinyl.uniforms.uAx.value.set(0, 1, 0).transformDirection(disc.matrixWorld);
     if (moving) renderer.shadowMap.needsUpdate = true;
   };

@@ -18,7 +18,7 @@ Projects:
 Awards: Premio Equinoccio at Pixel Media (the Interactive Media Design week at Universidad Icesi): Best Visual Design, Oct 30 2026 (Carrera a la Locura); Best Audiovisual Design, Oct 31 2025 (Besos de Vino).
 Skills: user research, interaction design, wireframes, prototyping, design systems and tokens, UI design, branding, illustration, motion design, stop motion, 3D for the web. Code: JavaScript, TypeScript, React, Three.js, HTML, CSS, Git, Vercel, n8n, Docker, Python (learning). Tools: Figma, Zeroheight, Illustrator, Photoshop, After Effects, Google Gemini.
 Languages: Spanish (native), English B2 certified by Universidad Icesi.
-Availability: open to freelance, internships and remote roles. December and January: projects of about one month. From February he is back at university, so projects up to 1.5–2 months.
+Availability: freelance and part-time remote projects all year, never full-time. He has more hours during university breaks (December, January, July and August); during the semester he works part-time alongside his classes.
 Services: UI/UX design in Figma, websites and landing pages, AI automations with n8n, motion graphics, short videos and reels.
 Personality: likes stop motion, posters, board games and coffee; works best in a team that cares about details.
 `;

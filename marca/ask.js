@@ -6,7 +6,7 @@ const FALLBACK = [
   [/open door/i, 'Open Door is a community app for residential complexes, made with Promotora Esquema. After two rounds of tests with residents, its usability score went from 81.9 to 96.7.'],
   [/autom|n8n|ai|ia\b/i, 'Yes! He built HireFast in n8n with Gemini: it screens applicants in about 11 seconds instead of 6 minutes. He also built Sintonía, a bot that books advising sessions.'],
   [/premio|award/i, 'Two Premio Equinoccio awards at Pixel Media, Icesi: Best Visual Design 2026 for Carrera a la Locura and Best Audiovisual Design 2025 for Besos de Vino.'],
-  [/avail|dispon|start|empez/i, 'He is open to freelance and remote work. In December and January he takes projects of about a month; from February, up to 1.5–2 months.'],
+  [/avail|dispon|start|empez/i, 'He takes freelance and part-time work all year, not full-time. He has more hours in December, January, July and August, when university is on break.'],
 ];
 const fallback = (q) => (FALLBACK.find(([re]) => re.test(q)) || [null, "My connection flickered. Write to juanjoseholguindesign@gmail.com and Juan will answer that one himself."])[1];
 

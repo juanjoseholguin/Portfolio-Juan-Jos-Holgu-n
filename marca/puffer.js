@@ -216,34 +216,3 @@ export function makeRenderer(canvas, dpr = 2) {
 }
 
 // ---------- Letrero inflado (pie de página) ----------
-export async function createSign(canvas, { text, font }) {
-  await document.fonts.load(font(40), text);
-  const renderer = makeRenderer(canvas, 1.75), env = studio(renderer), scene = new THREE.Scene();
-  scene.environment = env.texture;
-  const light = new THREE.DirectionalLight('#fff4e2', 1.6); light.position.set(-1.5, 3, 3); scene.add(light);
-  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10); cam.position.z = 5;
-  let tex, mesh, wide = 0, raf = 0, seen = false, tx = 0, ty = 0, cx = 0, cy = 0;
-  const build = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || Math.abs(w - wide) < 2) return; wide = w;
-    renderer.setSize(w, h, false);
-    const size = new THREE.Vector2(2 * w / h, 2), iw = Math.min(1400, Math.round(w * 1.2)), ih = Math.round(iw * h / w);
-    const ink = inflate(iw, ih, (c) => {
-      c.font = font(100); let m = c.measureText(text);
-      const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-      const k = Math.min(iw * 0.93 / inkW, ih * 0.84 / inkH);
-      c.translate(iw / 2, ih / 2); c.scale(k, k); c.translate(-inkW / 2 + m.actualBoundingBoxLeft, m.actualBoundingBoxAscent - inkH / 2);
-      c.lineWidth = 1.5; c.fillText(text, 0, 0); c.strokeText(text, 0, 0);
-    });
-    tex?.dispose(); mesh?.material.dispose(); mesh?.geometry.dispose(); if (mesh) scene.remove(mesh);
-    tex = bake(renderer, { ink, size, texWidth: Math.min(2048, Math.round(w * renderer.getPixelRatio())), pitch: w < 700 ? 0.5 : 0.36, depth: 0.7 });
-    mesh = new THREE.Mesh(new THREE.PlaneGeometry(size.x, size.y), pufferMaterial(tex)); scene.add(mesh);
-    cam.left = -size.x / 2; cam.right = size.x / 2; cam.updateProjectionMatrix();
-  };
-  const draw = () => { raf = 0; cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; scene.environmentRotation.set(cy * 0.5, cx * 0.7, 0); renderer.render(scene, cam); if (seen && Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(draw); };
-  const kick = () => { if (!raf && seen) raf = requestAnimationFrame(draw); };
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; kick(); }).observe(canvas);
-  addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; kick(); }, { passive: true });
-  addEventListener('scroll', () => { ty = Math.sin(scrollY / 260); kick(); }, { passive: true });
-  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { build(); kick(); }, 200); }).observe(canvas);
-  build(); renderer.render(scene, cam);
-}

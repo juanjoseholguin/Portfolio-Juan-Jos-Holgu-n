@@ -20,6 +20,7 @@ export function createRail(root) {
   const els = [...stage.children], imgs = els.map((e) => e.firstChild);
   imgs.forEach((im, i) => { const fit = () => { els[i].style.marginLeft = `${-im.offsetWidth / 2}px`; }; im.addEventListener('load', fit); new ResizeObserver(fit).observe(im); });
   const bar = $('.rail-bar3d'), place = () => { bar.style.top = `${stage.offsetTop + 2}px`; }; place(); addEventListener('resize', place);
+  const light = innerWidth < 860;
   let pos = 0, target = 0, vel = 0, swing = 0, sv = 0, cur = -1, drag = null, moved = 0, on = false, last = 0, hx = 0;
   const wrap = (d) => ((d % n) + n * 1.5) % n - n / 2;
   const go = (d) => { target = Math.round(target) + d; };
@@ -41,7 +42,7 @@ export function createRail(root) {
       const x = s * (k * gap * 1.16 + Math.max(a - 1, 0) * gap * 0.62);
       e.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-k * 190 - Math.max(a - 1, 0) * 70).toFixed(1)}px) rotateY(${(-s * k * 52 - s * Math.max(a - 1, 0) * 7 + (1 - k) * hx * 14).toFixed(2)}deg) rotateZ(${(swing * (1 + a * 0.25)).toFixed(2)}deg)`;
       e.style.zIndex = 20 - Math.round(a * 4);
-      imgs[i].style.filter = a < 0.04 ? 'none' : `blur(${(Math.min(a, 2.5) * 1.5).toFixed(1)}px) brightness(${(1 - k * 0.1).toFixed(2)})`;
+      if (!light) imgs[i].style.filter = a < 0.04 ? 'none' : `blur(${(Math.min(a, 2.5) * 1.5).toFixed(1)}px) brightness(${(1 - k * 0.1).toFixed(2)})`;
     });
     const c = ((Math.round(pos) % n) + n) % n; if (c !== cur) show(c);
   }
@@ -49,7 +50,7 @@ export function createRail(root) {
     if (!on) return;
     const dt = Math.min((t - last) / 1000 || 0.016, 0.04); last = t;
     const before = pos;
-    pos += (target - pos) * (calm ? 1 : 1 - Math.exp(-dt * 7.5));
+    pos += (target - pos) * (calm ? 1 : 1 - Math.exp(-dt * 12));
     vel = (pos - before) / dt;
     // péndulo: el movimiento del riel mece la ropa
     sv += (-swing * 60 - sv * 4.2 + vel * 26) * dt; swing = calm ? 0 : Math.max(-13, Math.min(13, swing + sv * dt));
