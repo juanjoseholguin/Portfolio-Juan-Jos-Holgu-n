@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>holguín · Juan José Holguín, UI/UX designer who codes</title>
+<title>Holguín's Portfolio · Juan José Holguín, UI/UX designer who codes</title>
 <meta name="description" content="Juan José Holguín, UI/UX designer who codes. Research, interfaces, design systems, AI automation and motion, from Cali, Colombia." />
 <meta name="theme-color" content="#f3f1ec" />
 <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b0a10" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Pixelify+Sans:wght@500;700&family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,900;1,900&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Pixelify+Sans:wght@500;700&family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,900;1,900&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%2321c55e' d='M0.0%20-48.0L6.8%20-20.9L28.2%20-38.8L17.8%20-12.9L45.7%20-14.8L22.0%200.0L45.7%2014.8L17.8%2012.9L28.2%2038.8L6.8%2020.9L0.0%2048.0L-6.8%2020.9L-28.2%2038.8L-17.8%2012.9L-45.7%2014.8L-22.0%200.0L-45.7%20-14.8L-17.8%20-12.9L-28.2%20-38.8L-6.8%20-20.9L0.0%20-48.0Z'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./style.css" />
 </head>
@@ -58,6 +58,11 @@
   <div class="loader-count"><span id="count">000</span><small>Loading the portfolio</small></div>
 </div>
 
+<div class="jacket" data-jacket hidden>
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" aria-label="Unzip the jacket to open Holguín's Portfolio"></button>
+</div>
+
 <div class="cursor" aria-hidden="true"><span></span><b class="cursor-label"></b></div>
 <i class="film-grain" aria-hidden="true"></i>
 
@@ -73,10 +78,11 @@
   <section class="hero" data-hero>
     <div class="hero-pin">
       <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><canvas class="topo topo-hero" aria-hidden="true"></canvas>
-      <h1 class="hero-title"><span class="row"><span>I design</span></span><span class="row swap" aria-label="interfaces, brands, motion, posters, 3D"><span class="words"><b>interfaces</b><b>brands</b><b>motion</b><b>posters</b><b>3D worlds</b><b>interfaces</b></span></span><span class="row"><span><i class="serif">that people</i> feel.</span></span></h1>
-      <div class="mascot" data-drag aria-hidden="true"><svg viewBox="-60 -60 120 120"><use href="#star" fill="#21c55e" transform="scale(1.15)" /><g class="eyes"><ellipse cx="-13" cy="-4" rx="9" ry="12" fill="#fff" /><ellipse cx="13" cy="-4" rx="9" ry="12" fill="#fff" /><circle class="pupil" cx="-13" cy="-2" r="5" /><circle class="pupil" cx="13" cy="-2" r="5" /></g><path d="M-10 14q10 9 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" /></svg></div>
-      <div class="hero-logo" aria-hidden="true"><span class="logo-word">holg<span class="u">u</span><span class="i">ı<svg viewBox="-50 -50 100 100"><use href="#star" /></svg></span>n</span></div>
-      <div class="hero-status mono"><i></i><span>Available for work</span><span class="hs-time">Cali · <b data-clock>--:--</b></span></div><div class="hero-corner bl"><p class="hero-intro">I'm <b>Juan José Holguín</b>. I design apps and websites in Cali, then I build them myself. My last one, Open Door, went from a usability score of 81.9 to 96.7 after two rounds of tests with real residents.</p><span class="scroll-hint">Scroll to start the story <i>↓</i></span></div>
+      <h1 class="hero-title"><span class="row"><span>I design</span></span><span class="row swap" aria-label="interfaces, brands, motion, systems and 3D worlds"><span class="words"><b>interfaces</b><b>brands</b><b>motion</b><b>systems</b><b>3D worlds</b></span></span><span class="row"><span><i class="serif">that people</i> feel.</span></span></h1>
+      <div class="vinyl" data-deck><canvas aria-hidden="true"></canvas>
+        <div class="np"><button class="np-prev" type="button" aria-label="Previous record">←</button><a class="np-link" href="https://www.behance.net/gallery/259286577/Open-Door-UI-UX" target="_blank" rel="noopener"><b>Open Door</b><span>Community app, SUS 96.7</span></a><button class="np-next" type="button" aria-label="Next record">→</button></div>
+      </div>
+      <div class="hero-status mono"><i></i><span>Available for work</span><span class="hs-time">Cali · <b data-clock>--:--</b></span></div><div class="hero-corner bl"><p class="hero-intro">I'm <b>Juan José Holguín</b>. I design apps and websites in Cali, then I build them myself.<span class="hi-more"> My last one, Open Door, went from a usability score of 81.9 to 96.7 after two rounds of tests with real residents.</span></p><span class="scroll-hint">Scroll to start the story <i>↓</i></span></div>
     </div>
   </section>
 
@@ -125,15 +131,23 @@
     <p class="mono kicker">What I do</p>
     <h2 class="big svc-title"><span>Design, code</span><span><i class="serif">and stories.</i></span></h2>
     <ul class="svc">
-      <li><b>UX research</b><span>I talk to people first, so every decision is backed by real insights.</span></li>
-      <li><b>Design systems</b><span>Tokens, components and docs that keep products consistent as they grow.</span></li>
-      <li><b>AI automation</b><span>Workflows in n8n and Gemini that save hours, like an AI recruiter.</span></li>
-      <li><b>Brand &amp; games</b><span>Identities, packaging and board games with a digital layer.</span></li>
-      <li><b>Storytelling</b><span>I turn research and data into stories that teams and clients actually remember.</span></li>
-      <li><b>UI &amp; prototyping</b><span>High-fidelity interfaces and clickable prototypes in Figma, ready to test.</span></li>
-      <li><b>Web development</b><span>I build what I design with HTML, CSS, JavaScript, React and three.js.</span></li>
-      <li><b>Motion</b><span>Stop motion and After Effects pieces that give interfaces life.</span></li>
+      <li class="o-research"><img src="/obj/research.webp" alt="" loading="lazy" decoding="async" /><b>UX research</b><span>I talk to people first, so every decision is backed by real insights.</span></li>
+      <li class="o-systems"><img src="/obj/systems.webp" alt="" loading="lazy" decoding="async" /><b>Design systems</b><span>Tokens, components and docs that keep products consistent as they grow.</span></li>
+      <li class="o-robot"><img src="/obj/robot.webp" alt="" loading="lazy" decoding="async" /><b>AI automation</b><span>Workflows in n8n and Gemini that save hours, like an AI recruiter.</span></li>
+      <li class="o-games"><img src="/obj/games.webp" alt="" loading="lazy" decoding="async" /><b>Brand &amp; games</b><span>Identities, packaging and board games with a digital layer.</span></li>
+      <li class="o-book"><img src="/obj/book.webp" alt="" loading="lazy" decoding="async" /><b>Storytelling</b><span>I turn research and data into stories that teams and clients actually remember.</span></li>
+      <li class="o-phone"><img src="/obj/phone.webp" alt="" loading="lazy" decoding="async" /><b>UI &amp; prototyping</b><span>High-fidelity interfaces and clickable prototypes in Figma, ready to test.</span></li>
+      <li class="o-keycap"><img src="/obj/keycap.webp" alt="" loading="lazy" decoding="async" /><b>Web development</b><span>I build what I design with HTML, CSS, JavaScript, React and three.js.</span></li>
+      <li class="o-reel"><img src="/obj/reel.webp" alt="" loading="lazy" decoding="async" /><b>Motion</b><span>Stop motion and After Effects pieces that give interfaces life.</span></li>
     </ul>
+  </section>
+
+  <section class="od" id="open-door" data-door aria-label="Case study: Open Door">
+    <div class="od-pin"><canvas aria-hidden="true"></canvas>
+      <div class="od-step on"><h2 class="big"><span>Open Door</span></h2><p>A community app for residential complexes. I worked on it with Promotora Esquema in a class project, from the first interview to the front-end.</p></div>
+      <div class="od-step"><b class="od-num">81.9</b><p>Usability score (SUS) in the first test with real residents. They told us what to fix.</p></div>
+      <div class="od-step"><b class="od-num">96.7</b><p>Score after the second round of tests. Two rounds, one clearer app.</p><a href="https://www.behance.net/gallery/259286577/Open-Door-UI-UX" target="_blank" rel="noopener">Read the case study</a></div>
+    </div>
   </section>
 
   <div class="band" aria-hidden="true"><div><span>Brand</span>✱<span>UX research</span>✱<span>Posters</span>✱<span>Motion</span>✱<span>3D</span>✱<span>Interfaces</span>✱<span>Brand</span>✱<span>UX research</span>✱<span>Posters</span>✱<span>Motion</span>✱<span>3D</span>✱<span>Interfaces</span>✱</div></div>
@@ -143,6 +157,13 @@
     <div class="rl-info"><button class="rl-btn rl-prev" type="button" aria-label="Previous project">←</button><div><b></b><p></p></div><button class="rl-btn rl-next" type="button" aria-label="Next project">→</button></div>
   </section>
   <div class="rl-zoom" hidden><button class="rl-close" type="button" aria-label="Close">×</button><img alt="" /><div class="rl-zt"><span class="mono">Case study</span><b></b><p></p><a target="_blank" rel="noopener">Open on Behance ↗</a></div></div>
+
+  <section class="gx" id="more" data-squeeze aria-labelledby="gx-title">
+    <h2 class="big" id="gx-title"><span>Squeeze out</span><span><i class="serif">more work.</i></span></h2>
+    <button class="tube" type="button" aria-label="Squeeze the tube to get a project"><img src="/obj/tube.webp" width="322" height="900" alt="" draggable="false" loading="lazy" /><i class="nozzle" aria-hidden="true"></i></button>
+    <p class="tube-hint" role="status">Press the tube</p>
+    <div class="pile" aria-label="Projects"></div>
+  </section>
 
   <section class="sketch" data-sketch>
     <div class="sk-pin">
@@ -164,14 +185,17 @@
     </div>
   </section>
 
-  <section data-wipe class="toolbox" id="tools">
-    <div class="tb-copy"><p class="mono kicker light">Toolbox</p><h2 class="big"><span>Tools I</span><span><i class="serif">play with.</i></span></h2><p>Every tool I work with lives inside this machine. Drop a coin and see which one comes out, or tap a gumball to pick it yourself.</p>
-      <div class="gum-card" role="status"><small class="mono">You got</small><b></b><span></span><button class="gum-back" type="button">Put it back ↺</button></div></div>
-    <div class="vend">
-      <div class="vend-top"><span class="vend-logo">holguín<b>tools</b></span><span class="vend-price">1¢ per tool</span></div>
-      <div class="vend-glass"><canvas class="balls" aria-label="3D gumballs with the logos of my tools. Tap one to get it."></canvas><i class="glare"></i></div>
-      <div class="vend-panel"><button class="coin-btn" type="button" aria-label="Insert a coin"><span class="led" aria-hidden="true"><span>INSERT COIN</span></span><span class="slot" aria-hidden="true"><span class="coin">1</span></span></button><div class="knob" aria-hidden="true"><i></i></div></div>
-      <div class="vend-tray"><div class="gum" hidden title="Put it back"></div></div>
+  <section class="tools-rail" id="tools" data-rail aria-labelledby="rail-title">
+    <h2 class="big" id="rail-title"><span>Tools I wear</span><span><i class="serif">every day.</i></span></h2>
+    <i class="rail-bar3d" aria-hidden="true"></i>
+    <div class="rail-stage"></div>
+    <div class="tools-info">
+      <button class="rail-prev" type="button" aria-label="Previous tool">←</button>
+      <div aria-live="polite">
+        <p class="rail-count"><span class="rail-no"></span><span class="rail-bar" aria-hidden="true"><i></i></span></p>
+        <b class="tools-name"></b><p class="tools-text"></p><small class="rail-cloth"></small>
+      </div>
+      <button class="rail-next" type="button" aria-label="Next tool">→</button>
     </div>
   </section>
 
@@ -246,6 +270,28 @@
     </div>
   </section>
 
+  <section class="xp" id="path" aria-labelledby="xp-title">
+    <div class="xp-badge" data-badge><canvas aria-label="My ID badge hanging from a lanyard. Drag it to swing it." role="img"></canvas></div>
+    <div class="xp-copy">
+      <h2 class="big" id="xp-title"><span>Where I've</span><span><i class="serif">been so far.</i></span></h2>
+      <ol class="xp-list">
+        <li><time>2026 – now</time><div><b>Teaching Assistant</b><p>Master's in Design &amp; Media, Universidad Icesi. I built Sintonía, an n8n bot that books advising sessions.</p></div></li>
+        <li><time>Jul – Nov 2026</time><div><b>Open Door, with Promotora Esquema</b><p>Class project with a real client. Research, two rounds of usability tests, UI and front-end.</p></div></li>
+        <li><time>Oct 2026</time><div><b>Premio Equinoccio, Best Visual Design</b><p>For Carrera a la Locura, a board game with an NFC layer.</p></div></li>
+        <li><time>Oct 2025</time><div><b>Premio Equinoccio, Best Audiovisual Design</b><p>For Besos de Vino, a one-minute stop-motion poem.</p></div></li>
+        <li><time>Jan – Jun 2025</time><div><b>Fundación Carvajal</b><p>Class project with a real client. Interviews, user flows and high-fidelity prototypes.</p></div></li>
+        <li><time>2023 – 2028</time><div><b>Interactive Media Design, Universidad Icesi</b><p>On a Colgate-Palmolive scholarship.</p></div></li>
+      </ol>
+    </div>
+    <div class="xp-faq">
+      <h3>Before you write</h3>
+      <details><summary>When can you start?</summary><p>December and January, for projects of about a month. From February I'm back at university, so I take projects of up to two months.</p></details>
+      <details><summary>Do you design and build it?</summary><p>Yes. I research and design in Figma, then I write the front-end in React, TypeScript or plain JavaScript.</p></details>
+      <details><summary>Can you automate part of my work?</summary><p>I build n8n workflows with Gemini. HireFast reads and scores job applications in about 11 seconds each instead of 6 minutes.</p></details>
+      <details><summary>Which languages do you work in?</summary><p>Spanish is my first language and I have a B2 in English.</p></details>
+    </div>
+  </section>
+
   <section class="ask" id="ask" data-ask aria-labelledby="ask-title">
     <div class="ask-head">
       <p class="mono kicker light">Ask Glitch</p>
@@ -295,8 +341,8 @@
       </div>
     </div>
     <footer>
-      <span class="logo-word big-logo" aria-hidden="true">holg<span class="u">u</span><span class="i">ı<svg viewBox="-50 -50 100 100"><use href="#star" /></svg></span>n</span>
-      <div class="mono foot"><span>Juan José Holguín · Cali, Colombia</span><span>Designed &amp; coded by me</span><a class="to-top" href="#top">Back to top ↑</a></div>
+      <canvas class="puffer-sign" data-sign aria-hidden="true"></canvas>
+      <div class="mono foot"><span>Juan José Holguín · Cali, Colombia</span><span>Designed &amp; coded by me</span><button class="rezip" type="button" data-rezip>Zip it back up</button><a class="to-top" href="#top">Back to top ↑</a></div>
     </footer>
   </section>
 </main>

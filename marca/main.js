@@ -34,19 +34,49 @@ let loaded = 0;
 imgs.forEach((im) => (im.complete ? loaded++ : im.addEventListener('load', () => loaded++, { once: true })));
 const start = performance.now();
 function loaderTick(now) {
-  const time = clamp((now - start) / 1600);
+  const time = clamp((now - start) / 900);
   target.v = Math.min(time, (loaded + 1) / (imgs.length + 1) + 0.2) * 100;
   shown += (target.v - shown) * 0.12;
   count.textContent = String(Math.round(shown)).padStart(3, '0');
   if (shown < 99.5 && now - start < 6000) return requestAnimationFrame(loaderTick);
   count.textContent = '100';
-  setTimeout(() => {
-    $('.loader').classList.add('out');
-    document.body.classList.remove('loading');
-    document.body.classList.add('ready');
-    setTimeout(() => $('.loader').remove(), 1200);
-  }, 250);
+  finishLoading();
 }
+// La chaqueta tapa el sitio hasta que se jala el cierre. Si WebGL falla, se entra directo.
+const jacketEl = $('[data-jacket]');
+let jacket = null;
+const skipJacket = reduced || /#./.test(location.hash) || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+const jacketReady = skipJacket ? null : zipUp(false).catch((e) => { console.warn('jacket', e); jacketEl.hidden = true; document.body.classList.remove('zipped'); return null; });
+async function zipUp(startOpen) {
+  const { createJacket } = await import('./jacket.js');
+  jacket = await createJacket(jacketEl, {
+    startOpen,
+    onReveal: () => document.body.classList.add('ready'),
+    onOpen: () => { document.body.classList.remove('loading', 'zipped'); jacket = null; },
+  });
+  document.body.classList.add('loading', 'zipped');
+  return jacket;
+}
+async function finishLoading() {
+  const j = await jacketReady;
+  $('.loader').classList.add('out');
+  if (!j) { document.body.classList.remove('loading'); document.body.classList.add('ready'); }
+  setTimeout(() => $('.loader').remove(), 1200);
+}
+// El menú sigue activo con la chaqueta cerrada: se abre y lleva a la sección
+$$('.nav a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+  if (!jacket) return;
+  e.preventDefault(); jacket.open().then(() => $(a.getAttribute('href'))?.scrollIntoView());
+}));
+$('[data-rezip]')?.addEventListener('click', async (e) => {
+  if (reduced) { scrollTo(0, 0); return; }
+  e.target.disabled = true;
+  try { await zipUp(true); setTimeout(() => scrollTo({ top: 0, behavior: 'instant' }), 1700); } catch { scrollTo(0, 0); }
+  e.target.disabled = false;
+});
+// Logo inflado del pie: se construye cuando el usuario se acerca
+const sign = $('[data-sign]');
+if (sign) new IntersectionObserver(([en], io) => { if (!en.isIntersecting) return; io.disconnect(); import('./puffer.js').then((m) => m.createSign(sign, { text: 'holguín', font: (px) => `700 ${px}px Fredoka, "Arial Rounded MT Bold", sans-serif` })).catch((e) => console.warn('sign', e)); }, { rootMargin: '900px' }).observe(sign);
 if (reduced) { $('.loader').remove(); document.body.classList.remove('loading'); document.body.classList.add('ready'); }
 else requestAnimationFrame(loaderTick);
 $$('.hero-name span').forEach((s, i) => s.style.setProperty('--i', i));
@@ -66,7 +96,8 @@ new ResizeObserver(measure).observe(document.body);
 
 // Casco y lápiz: trayectoria con el scroll
 const heroPin = $('.hero-pin'), pupils = $$('.pupil');
-function heroFrame(p) { heroPin.style.setProperty('--p', ease(p).toFixed(3)); }
+let deck = null; import('./turntable.js').then((m) => m.createTurntable($('[data-deck]'), $('.swap .words'))).then((d) => { deck = d; });
+function heroFrame(p) { deck?.progress(reduced ? 0 : p); heroPin.style.setProperty('--p', ease(p).toFixed(3)); }
 addEventListener('pointermove', (e) => {
   const dx = clamp((e.clientX / innerWidth - 0.7) * 2, -1, 1), dy = clamp((e.clientY / innerHeight - 0.3) * 2, -1, 1);
   pupils.forEach((pp) => pp.setAttribute('transform', `translate(${dx * 4} ${dy * 5})`));
@@ -113,7 +144,9 @@ function tunnelFrame(q) {
   $('#work-i').textContent = String(clamp(Math.round((travel - 600) / GAP) + 1, 1, cards.length)).padStart(2, '0');
 }
 
-new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); (await import('./balls.js')).createBalls($('.balls')); }, { rootMargin: '100% 0px' }).observe($('.toolbox'));
+new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); (await import('./rail.js')).createRail($('[data-rail]')); }, { rootMargin: '100% 0px' }).observe($('[data-rail]'));
+for (const [sel, load] of [['[data-door]', async (e) => (await import('./door.js')).createDoor(e)], ['[data-badge]', async (e) => (await import('./badge.js')).createBadge(e)]]) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); load(e.target); }, { rootMargin: '120% 0px' }).observe($(sel));
+projectsReady.then(async (all) => { if (all.length) (await import('./tube.js')).createTube($('[data-squeeze]'), all); });
 
 // Ciudad 3D: se carga cuando está cerca
 let cityApi = null;
@@ -135,7 +168,7 @@ function frame(t) {
   idle = Math.abs(diff) < 0.4 ? idle + 1 : 0;
   sy += diff * (reduced ? 1 : 0.14);
   const y = sy, vh = M.vh;
-  heroFrame(reduced ? 1 : clamp((y - M.hero) / (M.heroH - vh)));
+  heroFrame(reduced ? 0 : clamp((y - M.hero) / (M.heroH - vh)));
   lines.forEach((l, i) => {
     const rel = clamp((y + vh - M.lines[i]) / (vh * 2));
     l.style.transform = `translateX(${(Number(l.dataset.speed) * (rel - 0.5) * 40) - (Number(l.dataset.speed) > 0 ? 30 : 10)}%)`;
@@ -367,7 +400,7 @@ const sp = $('.scroll-progress');
 if (sp) { const upd = () => sp.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
-const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.vend canvas, .coin-btn', 'Drop'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go']];
+const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.tube', 'Squeeze'], ['.vinyl canvas', 'Scratch'], ['.xp-badge canvas', 'Pull'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go']];
 const clabel = $('.cursor-label');
 document.addEventListener('pointerover', (e) => {
   const hit = LABELS.find(([sel]) => e.target.closest(sel));
@@ -390,7 +423,7 @@ $$('h2.big:not([data-reveal]), .mf-pin .kicker').forEach((h) => {
 });
 
 // Fotos que se revelan con cortina
-$$('.me-cut img, .svc img, .tv-copy img').forEach((im) => { im.classList.add('reveal-img'); maskIO.observe(im); });
+$$('.me-cut img, .tv-copy img').forEach((im) => { im.classList.add('reveal-img'); maskIO.observe(im); });
 
 // Curva del contacto que se aplana al subir
 const contactSec = $('.contact');
