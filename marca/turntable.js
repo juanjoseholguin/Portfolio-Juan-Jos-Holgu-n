@@ -9,7 +9,7 @@ const RECORDS = [
   ['Carrera a la Locura', 'Board game, Best Visual Design 2026', '/covers/256507675.webp', BE + '256507675/Carrera-a-la-Locura-Board-Game-Visual-Identity', '#ffc21a', '#123fb8'],
   ['Besos de Vino', 'Stop motion, Best Audiovisual Design 2025', '/covers/221578125.webp', BE + '221578125/StopMotion-%28Animation%29-Poema-Besos-de-Vino', '#f3e4d0', '#7a0f22'],
   ['LORE', 'Design system, 24 components', '/covers/258911583.webp', BE + '258911583/LORE-Design-System-A-story-worth-keeping', '#c9b5ff', '#101014'],
-  ['Night City', '3D portfolio in three.js', '/obj/city.webp', '/3d/', '#ff3db8', '#2a1a86'],
+  ['Night City', '3D portfolio in three.js', '/obj/city.webp', '/3d', '#ff3db8', '#2a1a86'],
 ];
 
 const VINYL_V = 'varying vec3 vW; varying vec3 vN; varying vec2 vP; void main(){ vP = position.xz; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }';
