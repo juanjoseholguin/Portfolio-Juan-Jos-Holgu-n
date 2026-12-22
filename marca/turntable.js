@@ -137,7 +137,7 @@ export async function createTurntable(root, words) {
   const free = () => { grab = null; canvas.classList.remove('grab'); }; canvas.addEventListener('pointerup', free); canvas.addEventListener('pointercancel', free);
 
   const camA = new THREE.Vector3(), camB = new THREE.Vector3(), lookA = new THREE.Vector3(), lookB = new THREE.Vector3(), look = new THREE.Vector3(); let dist = 1;
-  st.onResize = (w, h) => { const a = w / h; dist = a < 0.95 ? 1.28 * Math.pow(0.95 / a, 0.72) : 1.1; if (small) dist = Math.max(dist, 1.26); };
+  st.onResize = (w, h) => { const a = w / h; dist = a < 0.95 ? 1.28 * Math.pow(0.95 / a, 0.72) : 1.1; dist = small ? Math.max(dist, 1.26) : 1.1 * Math.max(1, 1.17 / a); };
   const damp = (a, b, k, dt) => a + (b - a) * (calm ? 1 : 1 - Math.exp(-dt * k));
   st.frame = (dt, t) => {
     if (armed || calm) intro = damp(intro, 1, 2.4, dt);
