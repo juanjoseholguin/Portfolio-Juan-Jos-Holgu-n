@@ -209,7 +209,7 @@ export function studio(renderer) {
 }
 
 export function makeRenderer(canvas, dpr = 2) {
-  const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); r.debug.checkShaderErrors = import.meta.env.DEV;
   r.setPixelRatio(Math.min(devicePixelRatio, dpr)); r.setClearColor(0, 0);
   r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1;
   return r;

@@ -35,8 +35,9 @@ imgs.forEach((im) => (im.complete ? loaded++ : im.addEventListener('load', () =>
 const start = performance.now();
 function loaderTick(now) {
   const time = clamp((now - start) / 900);
+  const step = Math.min(now - (loaderTick.t || now), 100); loaderTick.t = now;
   target.v = Math.min(time, (loaded + 1) / (imgs.length + 1) + 0.2) * 100;
-  shown += (target.v - shown) * 0.12;
+  shown += (target.v - shown) * (1 - Math.exp(-step * 0.0077));
   count.textContent = String(Math.round(shown)).padStart(3, '0');
   if (shown < 99.5 && now - start < 6000) return requestAnimationFrame(loaderTick);
   count.textContent = '100';
@@ -68,9 +69,14 @@ $$('.nav a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   if (!jacket) return;
   e.preventDefault(); jacket.open().then(() => $(a.getAttribute('href'))?.scrollIntoView());
 }));
+import('./stage.js').then((m) => document.documentElement.classList.toggle('lite', m.lite));
+
+// Las escenas 3D se arman de a una y en ratos libres, para que no se junten en un mismo tirón
+let line = Promise.resolve();
+function queue(fn) { return (line = line.then(() => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 600 }) : setTimeout(r, 60)))).then(fn).catch((e) => console.warn('3d', e))); }
 // Firma en crema del pie: se construye cuando el usuario se acerca
 const sign = $('[data-sign]');
-if (sign) new IntersectionObserver(([en], io) => { if (!en.isIntersecting) return; io.disconnect(); import('./cream.js').then((m) => m.createCream(sign, $('[data-cream]'))).catch((e) => console.warn('sign', e)); }, { rootMargin: '900px' }).observe(sign);
+if (sign) new IntersectionObserver(([en], io) => { if (!en.isIntersecting) return; io.disconnect(); queue(() => import('./cream.js').then((m) => m.createCream(sign, $('[data-cream]')))); }, { rootMargin: '200% 0px' }).observe(sign);
 if (reduced) { $('.loader').remove(); document.body.classList.remove('loading'); document.body.classList.add('ready'); }
 else requestAnimationFrame(loaderTick);
 $$('.hero-name span').forEach((s, i) => s.style.setProperty('--i', i));
@@ -90,8 +96,8 @@ new ResizeObserver(measure).observe(document.body);
 
 // Casco y lápiz: trayectoria con el scroll
 const heroPin = $('.hero-pin'), pupils = $$('.pupil');
-let deck = null; import('./turntable.js').then((m) => m.createTurntable($('[data-deck]'), $('.swap .words'))).then((d) => { deck = d; });
-function heroFrame(p) { deck?.progress(reduced ? 0 : p); heroPin.style.setProperty('--p', ease(p).toFixed(3)); }
+let deck = null; import('./turntable.js').then((m) => m.createTurntable($('[data-deck]'), $('.swap .words'))).then((d) => { deck = d; heroP = -1; });
+let heroP = -1; function heroFrame(p) { if (p === heroP) return; heroP = p; deck?.progress(reduced ? 0 : p); heroPin.style.setProperty('--p', ease(p).toFixed(3)); }
 addEventListener('pointermove', (e) => {
   const dx = clamp((e.clientX / innerWidth - 0.7) * 2, -1, 1), dy = clamp((e.clientY / innerHeight - 0.3) * 2, -1, 1);
   pupils.forEach((pp) => pp.setAttribute('transform', `translate(${dx * 4} ${dy * 5})`));
@@ -139,7 +145,7 @@ function tunnelFrame(q) {
 }
 
 new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); (await import('./rail.js')).createRail($('[data-rail]')); }, { rootMargin: '100% 0px' }).observe($('[data-rail]'));
-for (const [sel, load] of [['[data-door]', async (e) => (await import('./door.js')).createDoor(e)], ['[data-badge]', async (e) => (await import('./badge.js')).createBadge(e)], ['[data-passport]', async (e) => (await import('./passport.js')).createPassport(e)]]) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); load(e.target); }, { rootMargin: '120% 0px' }).observe($(sel));
+for (const [sel, load] of [['[data-door]', async (e) => (await import('./door.js')).createDoor(e)], ['[data-badge]', async (e) => (await import('./badge.js')).createBadge(e)], ['[data-passport]', async (e) => (await import('./passport.js')).createPassport(e)]]) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); queue(() => load(e.target)); }, { rootMargin: '220% 0px' }).observe($(sel));
 projectsReady.then(async (all) => { if (all.length) (await import('./tube.js')).createTube($('[data-squeeze]'), all); });
 
 // Ciudad 3D: se carga cuando está cerca
@@ -148,8 +154,8 @@ new IntersectionObserver(async ([e], o) => {
   if (!e.isIntersecting) return;
   o.disconnect();
   const [{ createCity }, list] = await Promise.all([import('./city.js'), projectsReady]);
-  cityApi = createCity($('.city-canvas'), list, $('.city-label'));
-}, { rootMargin: '150% 0px' }).observe(city);
+  queue(() => { cityApi = createCity($('.city-canvas'), list, $('.city-label')); return cityApi.ready; });
+}, { rootMargin: '250% 0px' }).observe(city);
 
 // Bucle principal con scroll suavizado
 let sy = scrollY, lastY = scrollY;
@@ -164,11 +170,12 @@ function frame(t) {
   const y = sy, vh = M.vh;
   heroFrame(reduced ? 0 : clamp((y - M.hero) / (M.heroH - vh)));
   lines.forEach((l, i) => {
+    if (y + vh < M.lines[i] - 200 || y > M.lines[i] + 400) return;
     const rel = clamp((y + vh - M.lines[i]) / (vh * 2));
     l.style.transform = `translateX(${(Number(l.dataset.speed) * (rel - 0.5) * 40) - (Number(l.dataset.speed) > 0 ? 30 : 10)}%)`;
   });
-  tunnelFrame(clamp((y - M.work) / (M.workH - vh)));
-  cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 7)).toFixed(3);
+  if (lastIdx < 0 || (y + vh > M.work - 200 && y < M.work + M.workH + 200)) tunnelFrame(clamp((y - M.work) / (M.workH - vh)));
+  if (y + vh > M.city && y < M.city + M.cityH) cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 7)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
   if (sk && y + vh > M.sk && y < M.sk + M.skH) { const k = clamp((y - M.sk) / (M.skH - vh)); skPaths.forEach((p, i) => (p.style.strokeDashoffset = (1400 * (1 - clamp((k - i * 0.07) / 0.45))).toFixed(1))); sk.classList.toggle('in', k > 0.82); }
@@ -398,10 +405,10 @@ const clockEl = $('[data-clock]');
 const tickClock = () => { if (clockEl) clockEl.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' }).format(new Date()); };
 tickClock(); setInterval(tickClock, 30000);
 const sp = $('.scroll-progress');
-if (sp) { const upd = () => sp.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)); addEventListener('scroll', upd, { passive: true }); upd(); }
+if (sp) { let full = 1; const upd = () => sp.style.setProperty('--sp', (scrollY / full).toFixed(4)); new ResizeObserver(() => { full = Math.max(1, document.documentElement.scrollHeight - innerHeight); upd(); }).observe(document.body); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
-const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.tube', 'Squeeze'], ['.vinyl canvas', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
+const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.tube', 'Squeeze'], ['.vinyl canvas', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
 const clabel = $('.cursor-label');
 document.addEventListener('pointerover', (e) => {
   const hit = LABELS.find(([sel]) => e.target.closest(sel));
@@ -429,9 +436,17 @@ $$('.tv-copy img').forEach((im) => { im.classList.add('reveal-img'); maskIO.obse
 // Curva del contacto que se aplana al subir
 const contactSec = $('.contact');
 if (contactSec) {
-  const curve = () => { const r = contactSec.getBoundingClientRect(); const k = clamp(r.top / innerHeight); contactSec.style.setProperty('--curve', `${(k * 18).toFixed(2)}vw`); };
-  addEventListener('scroll', curve, { passive: true }); curve();
+  let lastK = -1; const curve = () => { const r = contactSec.getBoundingClientRect(); const k = clamp(r.top / innerHeight); if (k !== lastK) contactSec.style.setProperty('--curve', `${((lastK = k) * 18).toFixed(2)}vw`); };
+  let near = false; new IntersectionObserver(([e]) => { near = e.isIntersecting; curve(); }, { rootMargin: '20% 0px' }).observe(contactSec);
+  addEventListener('scroll', () => { if (near) curve(); }, { passive: true }); curve();
 }
+
+// Las animaciones CSS solo corren en la sección que se está viendo
+const restIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('resting', !e.isIntersecting)), { rootMargin: '80px 0px' });
+$$('section, footer, .band').forEach((el) => restIO.observe(el));
+
+// Grano: una textura fija hecha una sola vez
+{ const c = Object.assign(document.createElement('canvas'), { width: 160, height: 160 }), x = c.getContext('2d'), im = x.createImageData(160, 160); for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.random() * 255; im.data[i + 3] = 255 * Math.random(); } x.putImageData(im, 0, 0); document.documentElement.style.setProperty('--grain', `url(${c.toDataURL()})`); }
 
 // Ask Glitch: chat con IA sobre la carrera de Juan
 const askSec = $('[data-ask]');

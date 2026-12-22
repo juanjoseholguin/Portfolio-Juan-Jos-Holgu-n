@@ -1,6 +1,7 @@
 // Entrada: chaqueta acolchada con cremallera. Se jala el cierre (o se hace scroll) y aparece el sitio.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { lite, fitRatio } from './stage.js';
 import { inflate, bake, pufferMaterial, studio, makeRenderer, PALETTE } from './puffer.js';
 
 const FONT = (px) => `700 ${px}px Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif`;
@@ -22,7 +23,7 @@ export async function createJacket(root, { startOpen = false, onReveal, onOpen }
   await Promise.race([document.fonts.load(FONT(40), 'holguín’s'), new Promise((r) => setTimeout(r, 2500))]);
   const canvas = root.querySelector('canvas'), btn = root.querySelector('button');
   const small = Math.min(innerWidth, innerHeight) < 600;
-  const renderer = makeRenderer(canvas, small ? 1.75 : 2);
+  const renderer = makeRenderer(canvas, small ? 1.75 : fitRatio(innerWidth, innerHeight, 2, lite ? 1.1e6 : 4.5e6));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const env = studio(renderer), scene = new THREE.Scene(); scene.environment = env.texture;
   const VH = small ? 3.3 : 2;

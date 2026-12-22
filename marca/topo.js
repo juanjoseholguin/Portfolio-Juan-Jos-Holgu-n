@@ -1,6 +1,8 @@
 // Líneas topográficas animadas (curvas de nivel) que reaccionan al puntero.
 // Marching squares sobre un campo de ruido suave. Se pausa fuera de pantalla.
 
+import { lite } from './stage.js';
+
 const hash = (x, y) => {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
   return s - Math.floor(s);
@@ -16,7 +18,7 @@ function noise(x, y) {
 export function createTopo(canvas, { colors = ['#ffffff'], levels = 9, step = 16, alpha = 0.5, speed = 1, lineWidth = 1.4 } = {}) {
   const small = matchMedia('(max-width: 860px)').matches;
   if (small) { step = Math.round(step * 1.5); levels = Math.max(6, levels - 3); }
-  const gap = small ? 60 : 40;
+  const gap = small ? 60 : lite ? 95 : 40;
   const ctx = canvas.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let w = 0, h = 0, cols = 0, rows = 0, field, dpr = 1, raf = 0, visible = false, last = 0;

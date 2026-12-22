@@ -1,3 +1,4 @@
+import { lite, fitRatio } from './stage.js';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -31,8 +32,9 @@ const WET = {
 // Ciudad 3D: una avenida con edificios, vallas con los proyectos, gente caminando y carros.
 export function createCity(canvas, projects, label) {
   const small = innerWidth < 760;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.35 : 1));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = import.meta.env.DEV;
+  const ratioFor = () => fitRatio(canvas.clientWidth, canvas.clientHeight, small ? 1.35 : 1, lite ? 0.62e6 : 2.2e6); let cut = 1;
+  renderer.setPixelRatio(ratioFor());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -103,7 +105,7 @@ export function createCity(canvas, projects, label) {
     const t = new THREE.DataTexture(px, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
   };
   let road;
-  { road = new Reflector(new THREE.PlaneGeometry(ROAD * 2, LENGTH + 80), { textureWidth: small ? 288 : 640, textureHeight: small ? 512 : 360, clipBias: 0.003, shader: WET, multisample: 0 }); road.material.uniforms.uNoise.value = noiseTex(); road.material.uniforms.fogColor.value = new THREE.Color('#1b1440'); }
+  { road = new Reflector(new THREE.PlaneGeometry(ROAD * 2, LENGTH + 80), { textureWidth: small ? 288 : lite ? 384 : 640, textureHeight: small ? 512 : lite ? 216 : 360, clipBias: 0.003, shader: WET, multisample: 0 }); road.material.uniforms.uNoise.value = noiseTex(); road.material.uniforms.fogColor.value = new THREE.Color('#1b1440'); }
   road.userData.live = true; road.rotation.x = -Math.PI / 2; road.position.set(0, 0, -LENGTH / 2 + 20); scene.add(road);
   for (const s of [-1, 1]) scene.add(mesh(new THREE.BoxGeometry(WALK, 0.25, LENGTH + 80), std('#6d6880', { roughness: 0.55 }), s * (ROAD + WALK / 2), 0.12, -LENGTH / 2 + 20, false));
   const zebra = new THREE.MeshBasicMaterial({ color: '#f4efe4' });
@@ -192,8 +194,12 @@ export function createCity(canvas, projects, label) {
   const frameMat = std('#22212b', { roughness: 0.35, metalness: 0.85 });
   const MSG = [null, ['2×', 'Premio Equinoccio', '#ffd400'], null, ['96.7', 'SUS on Open Door', '#7fd1ff'], null, ['OPEN', 'to work →', '#c9b5ff'], null, ['n8n', 'bots I built', '#ff7a45']];
   const msgTex = ([a, b, bg]) => { const cv = document.createElement('canvas'); cv.width = 808; cv.height = 632; const x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 808, 632); x.fillStyle = '#111'; x.font = '900 190px Inter Tight, sans-serif'; x.textAlign = 'center'; x.fillText(a, 404, 340, 760); x.font = 'italic 110px Instrument Serif, serif'; x.fillText(b, 404, 480, 760); const t = new THREE.CanvasTexture(cv); return t; };
-  const pro = projects.slice(0, 4);
-  const list = MSG.slice(0, 8).map((m, i) => (i % 2 === 0 ? (pro[i / 2] ? { cover: pro[i / 2].cover, url: pro[i / 2].url, name: pro[i / 2].name } : null) : { msg: m, url: m[0] === 'OPEN' ? '#contact' : m[0] === '2×' ? '#awards' : null, name: m[0] + ' ' + m[1] })).filter(Boolean);
+  // Cada visita muestra otros proyectos: nunca los más recientes ni los de la visita pasada
+  let seen = []; try { seen = JSON.parse(localStorage.getItem('city') || '[]'); } catch {}
+  const names = new Set(projects.slice(0, 8).map((p) => p.name.slice(0, 6))), pool = projects.slice(8).filter((p) => !names.has(p.name.slice(0, 6)));
+  const mix = pool.map((p) => [Math.random() + (seen.includes(p.id) ? 1 : 0), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), pro = mix.slice(0, 6);
+  try { localStorage.setItem('city', JSON.stringify(pro.map((p) => p.id))); } catch {}
+  const list = [0, 1, 'm1', 2, 3, 'm5', 4, 5].map((k) => { if (typeof k === 'number') { const p = pro[k]; return p && { cover: p.cover, url: p.url, name: p.name }; } const m = MSG[+k[1]]; return { msg: m, url: m[0] === 'OPEN' ? '#contact' : '#awards', name: m[0] + ' ' + m[1] }; }).filter(Boolean);
   list.forEach((p, i) => {
     const s = i % 2 ? 1 : -1;
     const z = -14 - i * SPACING;
@@ -301,13 +307,13 @@ export function createCity(canvas, projects, label) {
 
   // Resplandor de cine en escritorio; en celular se dibuja directo para cuidar la batería
   let composer = null;
-  if (!small) {
+  if (!small && !lite) {
     composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 }));
     composer.setPixelRatio(renderer.getPixelRatio()); composer.addPass(new RenderPass(scene, camera)); const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.55, 0.86), full = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => full(w / 2, h / 2); composer.addPass(bloom); composer.addPass(new OutputPass());
   }
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); composer?.setSize(w, h);
+    renderer.setPixelRatio(ratioFor() * cut); composer?.setPixelRatio(renderer.getPixelRatio()); renderer.setSize(w, h, false); composer?.setSize(w, h);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   resize();
@@ -352,17 +358,20 @@ export function createCity(canvas, projects, label) {
   }
   // Si el equipo no da, baja la resolución por pasos y luego apaga el resplandor
   let slow = 0, lastT = 0, step = 0, warm = 0, ready = false;
-  renderer.compileAsync(scene, camera).catch(() => {}).then(() => { ready = true; });
-  const ratios = small ? [1, 0.8] : [0.8, 0.65];
+  // el reflejo del piso usa otra versión de los shaders: se preparan las dos antes de mostrar
+  renderer.setRenderTarget(road.getRenderTarget()); const c1 = renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null);
+  const warmed = Promise.all([c1, renderer.compileAsync(scene, camera).catch(() => {})]).then(() => { ready = true; });
+  const ratios = [0.82, 0.68];
   function tune(now) {
     const ms = now - lastT; lastT = now; if (ms > 400 || warm++ < 15) return;
     slow += ((ms > 42 ? 1 : 0) - slow) * 0.1;
-    if (slow > 0.75 && step < ratios.length && document.hasFocus()) { renderer.setPixelRatio(Math.min(devicePixelRatio, ratios[step])); composer?.setPixelRatio(renderer.getPixelRatio()); resize(); step++; slow = 0; }
+    if (slow > 0.75 && step < ratios.length && document.hasFocus()) { cut = ratios[step]; resize(); step++; slow = 0; }
   }
-  { const reflect = road.onBeforeRender; let n = 0; road.onBeforeRender = (...a) => { if (n++ % (small ? 3 : 2) === 0) reflect.apply(road, a); }; }
-  renderer.setAnimationLoop((now) => { if (active && ready) { render(); tune(now); } });
+  { const reflect = road.onBeforeRender; let n = 0; road.onBeforeRender = (...a) => { if (n++ % (small || lite ? 3 : 2) === 0) reflect.apply(road, a); }; }
+  renderer.setAnimationLoop((now) => { if (active && ready && (!lite || now - lastT > 28)) { render(); tune(now); } });
 
   return {
+    ready: warmed,
     progress(p, visible) {
       q = p;
       if (visible && !active) clock.getDelta();

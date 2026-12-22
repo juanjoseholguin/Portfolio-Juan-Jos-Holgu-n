@@ -1,3 +1,4 @@
+import { lite } from './stage.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -10,7 +11,7 @@ const LINES = {
   about: 'This is Juan. Pull his badge.',
   story: 'Story time. Watch the paper fly.',
   services: 'Here is what he can do for you.',
-  od: 'Knock knock. Scroll to open it.', gx: 'Go on, squeeze it.', xp: 'Leave a stamp in his passport.', 'tools-rail': 'My outfit rotation. Try one on.',
+  od: 'Knock twice. Someone will open.', gx: 'Go on, squeeze it.', xp: 'Leave a stamp in his passport.', 'tools-rail': 'My outfit rotation. Try one on.',
   roulette: 'Spin it. Every card is a case study.',
   sketch: 'Watch it draw itself as you scroll.',
   toolbox: 'Drop a coin, get a tool.',
@@ -49,7 +50,7 @@ export function createGhost() {
   document.body.append(wrap);
   const canvas = wrap.querySelector('canvas'), bubble = wrap.querySelector('.buddy-say');
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.debug.checkShaderErrors = import.meta.env.DEV;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -119,9 +120,9 @@ export function createGhost() {
   Object.keys(LINES).forEach((c) => document.querySelectorAll('section.' + c).forEach((s) => io.observe(s)));
   setTimeout(() => say(LINES.hero), 700);
 
-  const clock = new THREE.Clock();
+  let odd = false; const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
-    if (document.body.classList.contains('zipped')) return;
+    if (document.body.classList.contains('zipped') || (lite && (odd = !odd))) return;
     const dt = Math.min(clock.getDelta(), 1 / 20);
     if (document.hidden) return;
     t += dt;

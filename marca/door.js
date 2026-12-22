@@ -1,7 +1,7 @@
 // Caso Open Door: una puerta de fachada que se abre con el scroll y deja ver el resultado
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { createStage, canvasTex, calm } from './stage.js';
+import { createStage, canvasTex, calm, lite } from './stage.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
 
@@ -68,14 +68,14 @@ export async function createDoor(root) {
   const AW = 2.05, AH = AW * 0.782; add(new RoundedBoxGeometry(AW + 0.1, AH + 0.1, 0.07, 5, 0.03), phys('#16130f', { roughness: 0.2, clearcoat: 1 }), 0, 0, 0, app); add(new THREE.PlaneGeometry(AW, AH), new THREE.MeshBasicMaterial({ map: cover, toneMapped: false }), 0, 0, 0.037, app);
   const floorIn = add(new THREE.PlaneGeometry(6, 5).rotateX(-Math.PI / 2), phys('#d99c5c', { roughness: 0.3, clearcoat: 0.6 }), 0, 0.005, -2.84); floorIn.castShadow = false;
 
-  const sun = new THREE.DirectionalLight('#ffe7c4', 4.2); sun.position.set(-5.2, 6.6, 6); sun.target.position.set(0, 1.1, 0); sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3; Object.assign(sun.shadow.camera, { left: -4.2, right: 4.2, top: 3.6, bottom: -3.2, near: 1, far: 18 }); scene.add(sun, sun.target);
+  const sun = new THREE.DirectionalLight('#ffe7c4', 4.2); sun.position.set(-5.2, 6.6, 6); sun.target.position.set(0, 1.1, 0); sun.castShadow = true; sun.shadow.mapSize.set(small || lite ? 1024 : 2048, small || lite ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3; Object.assign(sun.shadow.camera, { left: -4.2, right: 4.2, top: 3.6, bottom: -3.2, near: 1, far: 18 }); scene.add(sun, sun.target);
   const spill = new THREE.PointLight('#ffc070', 0, 7, 1.6); spill.position.set(0.1, 1.3, -0.9); scene.add(spill);
 
-  let p = 0, open = -1, portrait = false; const look = new THREE.Vector3();
+  let hit = 0, p = 0, open = -1, portrait = false; const look = new THREE.Vector3();
   st.onResize = (w, h) => { portrait = w / h < 0.95; };
   st.frame = (dt, t) => {
     const turn = seg(p, 0.12, 0.22), o = seg(p, 0.2, 0.6), walk = seg(p, 0.42, 0.86);
-    knob.rotation.z = -turn * 0.9 * (1 - seg(p, 0.3, 0.45)); hinge.rotation.y = o * 2.25; spill.intensity = 14 * o;
+    knob.rotation.z = -turn * 0.9 * (1 - seg(p, 0.3, 0.45)); hinge.rotation.y = o * 2.25 + (o < 0.01 ? hit * 0.035 * Math.abs(Math.sin(hit * 22)) : 0); hit = Math.max(0, hit - dt * 3.4); spill.intensity = 14 * o;
     if (Math.abs(o - open) > 0.0005) { open = o; renderer.shadowMap.needsUpdate = true; }
     if (portrait) {
       camera.position.set(0.25 * (1 - walk), 1.75 - walk * 0.4, 8.7 - 7.9 * walk); look.set(0.12 * (1 - walk), 1.92 - walk * 0.2, -3 * walk); app.scale.setScalar(0.72); app.position.x = 0;
@@ -86,8 +86,17 @@ export async function createDoor(root) {
     app.position.y = 1.3 + Math.sin(t * 1.1) * 0.02; app.position.z = portrait ? -4.7 : -3.5; app.rotation.y = -0.16 + Math.sin(t * 0.7) * 0.04;
     leaves.forEach(([l, ph]) => { l.rotation.z = Math.sin(t * 0.9 + ph) * 0.025; });
   };
-  const now = (v) => { p = v; const k = v < 0.34 ? 0 : v < 0.7 ? 1 : 2; steps.forEach((s, i) => s.classList.toggle('on', i === k)); root.classList.toggle('inside', v > 0.66); st.redraw(); };
-  const pull = () => { const b = root.getBoundingClientRect(); now(calm ? 0.95 : clamp(-b.top / (b.height - innerHeight))); };
+  const now = (v) => { p = v; const k = v < 0.34 ? 0 : v < 0.7 ? 1 : 2; steps.forEach((s, i) => s.classList.toggle('on', i === k)); root.classList.toggle('inside', v > 0.66); if (calm) st.redraw(); };
+  let was = -1; const pull = () => { const b = root.getBoundingClientRect(), v = calm ? 0.95 : clamp(-b.top / (b.height - innerHeight)); if (v !== was) now(was = v); };
   addEventListener('scroll', pull, { passive: true }); addEventListener('resize', pull); pull();
+  // Dos toques seguidos abren: suena la madera y la página avanza sola hasta entrar
+  let knocks = 0, lastKnock = 0, audio = null, ride = 0;
+  const thump = () => { try { audio ||= new AudioContext(); const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.09); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.18); } catch {} };
+  const stop = () => { cancelAnimationFrame(ride); ride = 0; };
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, stop, { passive: true });
+  const enter = () => { const b = root.getBoundingClientRect(), y0 = scrollY, y1 = y0 + b.top + (b.height - innerHeight) * 0.92, t0 = performance.now(); if (calm) return scrollTo({ top: y1, behavior: 'instant' });
+    const go = (n) => { const k = Math.min(1, Math.max(0, n - t0) / 3400), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo({ top: y0 + (y1 - y0) * e, behavior: 'instant' }); ride = k < 1 ? requestAnimationFrame(go) : 0; }; ride = requestAnimationFrame(go); };
+  const knock = () => { if (p > 0.2) return; const n = performance.now(); knocks = n - lastKnock < 1500 ? knocks + 1 : 1; lastKnock = n; hit = 1; thump(); if (knocks === 2) { knocks = 0; setTimeout(enter, 380); } };
+  canvas.addEventListener('click', knock); canvas.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) knock(); } });
   await st.start();
 }
