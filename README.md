@@ -1,28 +1,38 @@
-# Portafolio de Juan José Holguín
+# Juan José Holguín's portfolio
 
-Portafolio 3D interactivo que se recorre deslizando, con personajes, monedas, dado, bolas de habilidades con física y cuatro estilos visuales (3D, Pixel, Toon y Wireframe). Los proyectos llegan solos desde Behance.
+My portfolio, in two versions: a site that opens with a jacket zipper, and a 3D track you can play.
 
-## Empezar
+**Live:** [holguin.vercel.app](https://holguin.vercel.app) · [3D version](https://holguin.vercel.app/3d) · [Open Door case study](https://holguin.vercel.app/open-door/)
+
+![Cover of the 3D portfolio](https://raw.githubusercontent.com/juanjoseholguin/juanjoseholguin/main/assets/portfolio.webp)
+
+Built with JavaScript, Three.js and Vite. No framework.
+
+## What's inside
+
+| Folder | What it is |
+|---|---|
+| `marca/` | The home page |
+| `index.html` and `src/` | The 3D version, at `/3d` |
+| `open-door/` | The Open Door case study |
+| `api/` | Vercel functions for the site's questions, contact form and projects |
+| `public/data/profile.json` | Texts, awards, experience and links |
+
+In the 3D version, keys 1 to 4 switch between four looks (3D, Pixel, Toon and Wireframe) and R rolls the dice.
+
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Editar el contenido
+`npm run editar` opens an editor in the browser to change the content of `profile.json` without touching code.
 
-```bash
-npm run editar
-```
+## Projects come from Behance
 
-Abre un editor en el navegador para cambiar tu presentación, premios, experiencia, habilidades, enlaces y correo, y para ocultar proyectos. Al guardar se actualiza `public/data/profile.json`; después sube el cambio a GitHub para publicarlo.
+`npm run sync` reads my public Behance profile and saves the projects in `public/data/projects.json`. No keys needed. A GitHub Action runs it every few hours, and each change on `main` is published on Vercel. The editor decides which projects are hidden.
 
-## Proyectos de Behance
+## Contact
 
-El usuario se define en `behanceUsername`. `npm run sync` trae los proyectos más recientes desde el perfil público y el feed RSS, sin claves, y conserva los anteriores en `public/data/projects.json`.
-
-El flujo `.github/workflows/sync.yml` lo ejecuta una vez al día y guarda los cambios; cada cambio en `main` se publica en Vercel. Para ocultar un proyecto, desmárcalo en el editor. `featuredCount` y `featuredIds` en `profile.json` eligen cuáles salen en la pista 3D; todos aparecen en la cuadrícula.
-
-## Atajos
-
-Las teclas 1 a 4 cambian el estilo y R lanza el dado.
+[Behance](https://www.behance.net/juanjoseholguin) · [LinkedIn](https://www.linkedin.com/in/juan-jos%C3%A9-holgu%C3%ADn-b67062292/) · juanjoseholguindesign@gmail.com
