@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-23T10:11:54.903Z",
+  "syncedAt": "2026-12-23T19:02:39.066Z",
   "window": [
     "258404671",
     "256507675",
@@ -53,7 +53,7 @@
       "name": "Rep ? A Strength Coach That Explains Every Set",
       "url": "https://www.behance.net/gallery/260083259/Rep-A-Strength-Coach-That-Explains-Every-Set",
       "publishedOn": 1797466986,
-      "description": "**Rep ? A Strength Coach That Explains Every Set**\n\nRep is a strength training app designed to make workouts smarter, more personalized, and easier to understand.\n\nUnlike traditional fitness apps that simply track sets and repetitions, Rep acts as an intelligent strength coach that adapts training recommendations based on performance and perceived effort.\n\nThe experience focuses on helping users understand not only what weight to lift next, but also why that recommendation makes sense. By combining workout tracking, adaptive load adjustments, and an interactive AI coach, Rep turns training data into meaningful guidance.\n\nThe goal is to make strength training more intuitive, transparent, and empowering, even when working out alone.\n\n**Explore the project:** https://rep-coach-eight.vercel.app/\n\n**Rep ? Train with purpose. Understand every rep.**",
+      "description": "Rep is a strength training app that works like a coach who explains every set. Most fitness apps only log sets and reps. Rep adjusts your next weight based on how the last set went and how hard it felt, and tells you why that number makes sense.\n\nIt brings together workout tracking, adaptive load changes and an AI coach you can ask questions, so training alone feels less like guessing.\n\nLive demo: https://rep-coach-eight.vercel.app",
       "cover": "covers/260083259.webp"
     },
     {
@@ -85,7 +85,7 @@
       "name": "HireFast · AI Recruiter Built with n8n & Gemini",
       "url": "https://www.behance.net/gallery/259082025/HireFast-AI-Recruiter-Built-with-n8n-Gemini",
       "publishedOn": 1795709706,
-      "description": "HireFast is an AI recruiter for startups: it reads, scores and replies to every job applicant in seconds. Built in n8n with Google Gemini: a real form trigger, a prompt-injection guard, a 100-point rubric with validated JSON output, Switch routing, a Google Sheets CRM with live dashboard, personalized Gmail replies and a second AI agent that sends the founders a daily executive report. Results (45 candidates): 6 min to ~11 s per candidate, 100% response rate, 3/3 attacks blocked. Self-hosted on Docker. Team: Juan José Holguín, Francisco Madrid, Mariana Galvis, Pablo Tinoco · Universidad Icesi.",
+      "description": "HireFast is an AI recruiter for startups: it reads, scores and replies to every job applicant in seconds. Built in n8n with Google Gemini: a real form trigger, a prompt-injection guard, a 100-point rubric with validated JSON output, Switch routing, a Google Sheets CRM with live dashboard, personalized Gmail replies and a second AI agent that sends the founders a daily executive report. Results (48 test applicants): 6 min to ~11 s per candidate, 100% response rate, 3/3 attacks blocked. Self-hosted on Docker. Team: Juan José Holguín, Francisco Madrid, Mariana Galvis, Pablo Tinoco · Universidad Icesi.",
       "cover": "covers/259082025.webp"
     },
     {
