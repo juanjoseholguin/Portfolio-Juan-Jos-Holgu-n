@@ -97,6 +97,11 @@ export async function createDoor(root) {
   const enter = () => { const b = root.getBoundingClientRect(), y0 = scrollY, y1 = y0 + b.top + (b.height - innerHeight) * 0.92, t0 = performance.now(); if (calm) return scrollTo({ top: y1, behavior: 'instant' });
     const go = (n) => { const k = Math.min(1, Math.max(0, n - t0) / 3400), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo({ top: y0 + (y1 - y0) * e, behavior: 'instant' }); ride = k < 1 ? requestAnimationFrame(go) : 0; }; ride = requestAnimationFrame(go); };
   const knock = () => { if (p > 0.2) return; const n = performance.now(); knocks = n - lastKnock < 1500 ? knocks + 1 : 1; lastKnock = n; hit = 1; thump(); if (knocks === 2) { knocks = 0; setTimeout(enter, 380); } };
-  canvas.addEventListener('click', knock); canvas.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) knock(); } });
+  // Toque corto (dedo o mouse) = un golpe. Con pointerup en vez de click, iOS no se traga el segundo toque como zoom.
+  let down = null;
+  canvas.addEventListener('pointerdown', (e) => { if (e.button === 0 || e.pointerType !== 'mouse') down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; });
+  canvas.addEventListener('pointerup', (e) => { const d = down; down = null; if (d && e.pointerId === d.id && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 14 && performance.now() - d.t < 700) knock(); });
+  canvas.addEventListener('pointercancel', () => { down = null; });
+  canvas.addEventListener('dblclick', (e) => e.preventDefault()); canvas.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) knock(); } });
   await st.start();
 }

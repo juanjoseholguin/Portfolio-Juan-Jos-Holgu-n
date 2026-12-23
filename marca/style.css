@@ -1028,7 +1028,7 @@ body.zipped .buddy, body.zipped .film-grain { visibility: hidden; }
 .od-step { position: absolute; left: var(--gutter); top: 50%; width: min(38vw, 560px); translate: 0 -44%; color: #fff; opacity: 0; visibility: hidden; transition: opacity 0.4s, translate 0.7s var(--out), visibility 0s 0.4s; }
 .od-step.on { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity 0.5s 0.12s, translate 0.8s var(--out) 0.12s, visibility 0s; }
 .od-step h2 { margin: 0; font-size: clamp(3.4rem, 8.4vw, 8.4rem) !important; line-height: 0.92; color: #fff; } .od-step p { max-width: 36ch; margin: 18px 0 0; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.45; }
-.od-pin canvas { cursor: pointer; } .od-knock { opacity: 0.92; font-weight: 600; } .od-step { pointer-events: none; } .od-step a { pointer-events: auto; }
+.od-pin canvas { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .od-knock { opacity: 0.92; font-weight: 600; } .od-step { pointer-events: none; } .od-step a { pointer-events: auto; }
 .od-num { display: block; font: 800 clamp(5.6rem, 14vw, 14rem)/0.86 var(--disp); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .od.inside .od-step { color: #2a1405; } .od-step a { display: inline-block; margin-top: 24px; padding: 14px 24px; border-radius: 99px; background: #16130f; color: #fff; font-weight: 600; text-decoration: none; } .od-step a:hover { background: #1a3fd0; }
 @media (max-width: 860px) { .od { height: 320vh; } .od-step, .od-step.on { left: 20px; right: 20px; width: auto; top: 92px; translate: 0 0; } .od-step p { margin-top: 10px; max-width: 34ch; } .od-num { font-size: 6.4rem; } }
@@ -1117,7 +1117,7 @@ body.zipped .buddy, body.zipped .film-grain { visibility: hidden; }
 .xp { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
 .xp-pass { position: sticky; top: 0; height: min(100svh, 860px); margin-left: calc(var(--gutter) * -1); } .xp-pass canvas { display: block; width: 100%; height: 100%; cursor: pointer; } .xp-pass canvas:focus-visible { outline: 3px solid #ffc21a; outline-offset: -6px; } .xp-pass p { position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; text-align: center; font-size: 1.05rem; pointer-events: none; }
 /* Crema de fresa */
-.cream-sign { display: block; width: 100%; aspect-ratio: 2.6; border-radius: clamp(18px, 2.4vw, 36px); background: #f3a5ad; cursor: crosshair; touch-action: none; }
+.cream-sign { display: block; width: 100%; aspect-ratio: 2.2; border-radius: clamp(18px, 2.4vw, 36px); background: #f3a5ad; cursor: crosshair; touch-action: none; }
 .cream-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 16px 0 22px; } .cream-bar p { margin: 0; font-size: 1.05rem; } .cream-bar button { flex: none; min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: #b3081f; color: #fff; font: 600 1rem var(--grot); cursor: pointer; } .cream-bar button:hover { background: #8d0417; } .cream-bar button:focus-visible { outline: 3px solid #16130f; outline-offset: 3px; }
 @media (max-width: 860px) {
   .about-side { min-height: 0; } .me-badge { position: relative; left: auto; right: auto; margin: calc(clamp(90px, 10vw, 140px) * -1) calc(var(--gutter) * -1) 0; top: auto; height: 540px; } .me-badge canvas { width: 100%; } .about-side .toggles { position: relative; }

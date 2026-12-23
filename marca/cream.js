@@ -8,8 +8,12 @@ const C = 0.552;
 const ring = (x, r = 0.5) => (p) => { p.moveTo(x + 2 * r, r * 1.3); p.bezierCurveTo(x + 2 * r, r + r * C, x + r + r * C, 2 * r, x + r, 2 * r); p.bezierCurveTo(x + r - r * C, 2 * r, x, r + r * C, x, r); p.bezierCurveTo(x, r - r * C, x + r - r * C, 0, x + r, 0); p.bezierCurveTo(x + r + r * C, 0, x + 2 * r, r - r * C, x + 2 * r, r * 1.35); };
 const line = (x, a, y, b) => (p) => { p.moveTo(x, a); p.quadraticCurveTo((x + y) / 2 + 0.03, (a + b) / 2, y, b); };
 const arch = (x, s = 0.12) => (p) => { p.moveTo(x, s); p.bezierCurveTo(x + 0.02, 0.8, x + 0.2, 1.02, x + 0.45, 1); p.bezierCurveTo(x + 0.76, 0.98, x + 0.86, 0.78, x + 0.86, 0.5); p.lineTo(x + 0.9, 0); };
-const NAME = [line(0.02, 1.72, 0, 0), arch(0), ring(1.28), line(2.7, 1.72, 2.68, 0), ring(3.02), (p) => { p.moveTo(4.04, 1); p.lineTo(4.04, -0.1); p.bezierCurveTo(4.04, -0.5, 3.84, -0.64, 3.54, -0.64); p.bezierCurveTo(3.3, -0.64, 3.14, -0.54, 3.08, -0.38); }, (p) => { p.moveTo(4.42, 1); p.lineTo(4.42, 0.48); p.bezierCurveTo(4.42, 0.14, 4.6, 0, 4.86, 0); p.bezierCurveTo(5.14, 0, 5.3, 0.2, 5.3, 0.5); p.lineTo(5.3, 1); }, line(5.72, 1, 5.74, 0), line(5.7, 1.36, 5.98, 1.74), (p) => { p.moveTo(6.12, 1); p.lineTo(6.12, 0); }, arch(6.12)];
-const NW = 7.02, CY = 0.54;
+const NAME = [line(0.02, 1.72, 0, 0), line(0.92, 1.72, 0.9, 0), line(0.01, 0.9, 0.91, 0.88), ring(1.28), line(2.7, 1.72, 2.68, 0), ring(3.02), (p) => { p.moveTo(4.04, 1); p.lineTo(4.04, -0.1); p.bezierCurveTo(4.04, -0.5, 3.84, -0.64, 3.54, -0.64); p.bezierCurveTo(3.3, -0.64, 3.14, -0.54, 3.08, -0.38); }, (p) => { p.moveTo(4.42, 1); p.lineTo(4.42, 0.48); p.bezierCurveTo(4.42, 0.14, 4.6, 0, 4.86, 0); p.bezierCurveTo(5.14, 0, 5.3, 0.2, 5.3, 0.5); p.lineTo(5.3, 1); }, line(5.72, 1, 5.74, 0), line(5.7, 1.36, 5.98, 1.74), (p) => { p.moveTo(6.12, 1); p.lineTo(6.12, 0); }, arch(6.12)];
+// Carita sacando la lengua, escrita con el mismo dedo debajo del nombre
+const FX = 2.0, FR = 0.74, FY = -0.32 - FR, f = FR / 0.8;
+const FACE = [(p) => { p.moveTo(FX + FR, FY); p.absarc(FX, FY, FR, 0, Math.PI * 2 - 0.05, false); }, line(FX - 0.27 * f, FY + 0.33 * f, FX - 0.27 * f, FY + 0.25 * f), line(FX + 0.27 * f, FY + 0.33 * f, FX + 0.27 * f, FY + 0.25 * f),
+  (p) => { p.moveTo(FX - 0.45 * f, FY - 0.05 * f); p.quadraticCurveTo(FX, FY - 0.42 * f, FX + 0.45 * f, FY - 0.05 * f); }, (p) => { p.moveTo(FX + 0.04 * f, FY - 0.23 * f); p.bezierCurveTo(FX + 0.04 * f, FY - 0.6 * f, FX + 0.38 * f, FY - 0.6 * f, FX + 0.38 * f, FY - 0.17 * f); }];
+const NW = 7.02, TOP = 1.74, BOT = FY - FR, CY = (TOP + BOT) / 2;
 
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
@@ -99,10 +103,10 @@ export async function createCream(canvas, button) {
   const knife = new THREE.Group(), steel = new THREE.MeshPhysicalMaterial({ color: '#eef0f4', metalness: 0.5, roughness: 0.28 }); knife.visible = false; scene.add(knife);
   const blade = new THREE.Mesh(new RoundedBoxGeometry(0.3, 2.3, 0.02, 4, 0.01), steel); blade.rotation.y = -0.5; knife.add(blade); const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.8, 8, 20), new THREE.MeshPhysicalMaterial({ color: '#7a3d18', roughness: 0.35, clearcoat: 0.7 })); grip.position.set(0, -1.5, 0.12); knife.add(grip);
 
-  const k = Math.min((2 * asp * 0.88) / NW, (2 * 0.8) / 2.38) / 2, R = 0.128 * k * (small ? 1.05 : 1), hand = Math.max(R, small ? 0.045 : 0.036), cx = asp / 2 - (NW / 2) * k, cy = 0.5 - CY * k + (small ? 0.06 : 0.035);
-  const strokes = NAME.map((d) => { const p = new THREE.Path(); d(p); const n = Math.max(10, Math.ceil(p.getLength() * 16)); return p.getSpacedPoints(n).map((q) => [cx + (q.x + q.y * 0.05) * k, cy + q.y * k + Math.sin(q.x * 1.9) * 0.022 * k]); });
+  const k = Math.min((2 * asp * 0.88) / NW, (2 * 0.82) / (TOP - BOT)) / 2, R = 0.128 * k * (small ? 1.05 : 1), hand = Math.max(R, small ? 0.045 : 0.036), cx = asp / 2 - (NW / 2) * k, cy = 0.5 - CY * k + (small ? 0.035 : 0.01);
+  const strokes = [...NAME, ...FACE].map((d) => { const p = new THREE.Path(); d(p); const n = Math.max(10, Math.ceil(p.getLength() * 16)); return p.getSpacedPoints(n).map((q) => [cx + (q.x + q.y * 0.05) * k, cy + q.y * k + Math.sin(q.x * 1.9) * 0.022 * k]); });
   const path = strokes.flatMap((s) => s.slice(1).map((q, i) => [...s[i], ...q])); let touched = false, pen = path.length, start = 0, wipe = -1, front = 0, written = false, mx = 0, my = 0;
-  const label = () => { if (button) button.textContent = written ? 'Smooth the cream' : 'Write holguín'; };
+  const label = () => { if (button) button.textContent = written ? 'Smooth the cream' : 'Write Holguín'; };
   const write = () => { written = true; label(); if (calm) { path.forEach((q) => finger(...q, R)); upload(); st.redraw(); } else { pen = 0; start = 0; } };
   const smooth = () => { touched = true; written = false; label(); pen = path.length; seed = Math.random() * 40; if (calm) { for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) fresh(i, j); touch(0, GH); upload(); st.redraw(); } else { wipe = 0; front = 0; knife.visible = true; } };
 
