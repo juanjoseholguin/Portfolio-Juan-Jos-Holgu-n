@@ -35,4 +35,4 @@ npm run dev
 
 ## Contact
 
-[Behance](https://www.behance.net/juanjoseholguin) · [LinkedIn](https://www.linkedin.com/in/juan-jos%C3%A9-holgu%C3%ADn-b67062292/) · juanjoseholguindesign@gmail.com
+[Behance](https://www.behance.net/juanjoseholguin) · [LinkedIn](https://www.linkedin.com/in/juanjoseholguin/) · juanjoseholguindesign@gmail.com
