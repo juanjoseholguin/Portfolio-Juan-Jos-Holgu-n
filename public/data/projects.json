@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-25T01:23:01.721Z",
+  "syncedAt": "2026-12-25T10:40:05.106Z",
   "window": [
     "258404671",
     "256507675",
@@ -16,6 +16,22 @@
     "213687773"
   ],
   "projects": [
+    {
+      "id": "260453947",
+      "name": "Overprint, a 3D comic book game",
+      "url": "https://www.behance.net/gallery/260453947/Overprint-a-3D-comic-book-game",
+      "publishedOn": 1798186228,
+      "description": "A 3D superhero adventure where every power is a way of drawing. Change the style and the whole city turns from halftone print to pencil, poster or ink. Ten missions, three villains and an open city, playable in the browser. Story, design and code by Juan José Holguín. Play it: overprint-game.vercel.app",
+      "cover": "covers/260453947.webp"
+    },
+    {
+      "id": "260448797",
+      "name": "Meeting Point: a game to practise emergencies",
+      "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
+      "publishedOn": 1798171820,
+      "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.",
+      "cover": "covers/260448797.webp"
+    },
     {
       "id": "260312953",
       "name": "Dayjob. Try a career for a day",
