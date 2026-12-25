@@ -70,7 +70,7 @@
 <header class="nav glass">
   <a class="logo" href="#top" aria-label="holguín, home"><span class="logo-word">holg<span class="u">u</span><span class="i">ı<svg viewBox="-50 -50 100 100"><use href="#star" /></svg></span>n</span><sup>®</sup></a>
   <nav aria-label="Sections">
-    <a href="#open-door">Work</a><a href="#awards">Awards</a><a class="nav-3d" href="/3d">3D<span class="long"> Portfolio</span> ↗</a><button class="mode tgl" type="button" role="switch" aria-checked="false" aria-label="Lights off"><i></i><span class="mono">Night</span></button><a class="pill" href="#contact">Let's talk</a>
+    <a href="#overprint">Work</a><a href="#awards">Awards</a><a class="nav-3d" href="/3d">3D<span class="long"> Portfolio</span> ↗</a><button class="mode tgl" type="button" role="switch" aria-checked="false" aria-label="Lights off"><i></i><span class="mono">Night</span></button><a class="pill" href="#contact">Let's talk</a>
   </nav>
 </header>
 
@@ -127,6 +127,22 @@
       <li class="o-keycap"><img src="/obj/keycap.webp" alt="" loading="lazy" decoding="async" /><b>Web development</b><span>I build what I design with HTML, CSS, JavaScript, React and three.js.</span></li>
       <li class="o-reel"><img src="/obj/reel.webp" alt="" loading="lazy" decoding="async" /><b>Motion</b><span>Stop motion and After Effects pieces that give interfaces life.</span></li>
     </ul>
+  </section>
+
+  <section class="op" id="overprint" data-overprint data-look="0" aria-labelledby="op-title">
+    <div class="op-head">
+      <h2 id="op-title">Overprint</h2>
+      <div><p>A 3D superhero game I designed and coded. Every power is a way of drawing, so the whole city changes with Nico. Try a small piece of it here.</p>
+      <p class="op-links"><a href="https://overprint-game.vercel.app" target="_blank" rel="noopener">Play the full game</a><a href="https://www.behance.net/gallery/260453947/Overprint-a-3D-comic-book-game" target="_blank" rel="noopener">See the case study</a></p></div>
+    </div>
+    <div class="op-game">
+      <canvas tabindex="0" role="application" aria-label="Small Overprint game. Press Space to jump, 1 to 4 to change the drawing style."></canvas>
+      <p class="op-score">Neighbours painted <b data-score>0</b></p>
+    </div>
+    <div class="op-foot">
+      <div class="op-styles" role="group" aria-label="Drawing style"><button type="button" data-style aria-pressed="true">Print</button><button type="button" data-style aria-pressed="false">Pencil</button><button type="button" data-style aria-pressed="false">Poster</button><button type="button" data-style aria-pressed="false">Ink</button></div>
+      <p class="op-hint">Tap the game or press Space to jump.</p>
+    </div>
   </section>
 
   <section class="od" id="open-door" data-door aria-label="Case study: Open Door">

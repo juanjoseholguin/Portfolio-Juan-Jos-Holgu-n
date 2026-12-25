@@ -10,6 +10,7 @@ const LINES = {
   hero: "Yo! I'm Glitch. Let me show you around.",
   about: 'This is Juan. Pull his badge.',
   services: 'Here is what he can do for you.',
+  op: 'Help Nico give them their colour back.',
   od: 'Knock twice. Someone will open.', xp: 'Leave a stamp in his passport.', 'tools-rail': 'My outfit rotation. Try one on.',
   roulette: 'Spin it. Every card is a case study.',
   sketch: 'Watch it draw itself as you scroll.',
@@ -109,7 +110,7 @@ export function createGhost() {
   // Glitch busca siempre un hueco: mide el texto, los botones y las piezas que hay en pantalla y se va a la esquina más libre.
   // Si no hay ninguna libre del todo, se asoma desde abajo en la que menos estorbe.
   let current = '', spot = null;
-  const TEXT = 'h1,h2,h3,p,li,dt,dd,a,button,label,input,textarea,summary,time,b,small,figcaption', PIECE = '.cs-card img, .tcard, .garment.cur, .wcard.cur, .hello, .tv70, .cream-sign, [data-passport] canvas, .ask-box, form';
+  const TEXT = 'h1,h2,h3,p,li,dt,dd,a,button,label,input,textarea,summary,time,b,small,figcaption', PIECE = '.cs-card img, .tcard, .garment.cur, .wcard.cur, .hello, .tv70, .op-game, .cream-sign, [data-passport] canvas, .ask-box, form';
   const range = document.createRange();
   function busy() {
     const out = [], root = document.querySelector('.rl-zoom:not([hidden])');
