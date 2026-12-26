@@ -1178,3 +1178,10 @@ html.dark .contact { color: #fbf3e6; }
 @media (max-width: 860px) { .wcard { left: -140px; top: -110px; width: 280px; height: 220px; transform-origin: 140px 110px; } .rl-stage { height: 330px; } }
 html:not(.dark) .lines .line.serif { color: #5a3fc0; }
 .me-flat { display: block; width: min(300px, 70%); margin: 0 auto; border-radius: 22px; }
+/* Franja de donde cuelga el carnet: tela translúcida con una ranura por la que sale la cinta */
+.has-sky .lines { position: relative; margin-top: clamp(70px, 9vw, 140px); padding: clamp(40px, 5vw, 76px) 0 clamp(46px, 5.4vw, 84px); background: linear-gradient(rgb(10 9 32 / 0.4), rgb(10 9 32 / 0.66)) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 -1px 0 rgb(255 255 255 / 0.2), 0 16px 34px -16px rgb(6 5 24 / 0.6); }
+html:not(.dark) .has-sky .lines, html.has-sky:not(.dark) .lines { background: linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.62)) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(40 40 90 / 0.16), 0 16px 34px -18px rgb(40 40 90 / 0.4); }
+.has-sky .me-badge { top: calc(clamp(90px, 9vw, 140px) * -1); height: calc(100% + clamp(90px, 9vw, 140px)); }
+.has-sky .me-badge::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 0; width: 84px; height: 11px; translate: -50% -70%; border-radius: 6px; background: #08071a; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgb(255 255 255 / 0.3); pointer-events: none; }
+@media (max-width: 860px) { .has-sky .me-badge { top: auto; height: 540px; margin-top: calc(clamp(90px, 9vw, 140px) * -1); } .has-sky .me-badge::before { width: 62px; height: 9px; } }
+.has-sky .hero-pin::before { -webkit-mask: linear-gradient(0deg, transparent, #000 30%); mask: linear-gradient(0deg, transparent, #000 30%); }
