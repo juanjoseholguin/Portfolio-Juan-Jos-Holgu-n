@@ -107,7 +107,7 @@ function render(profile, projects, featured) {
     <section class="chapter about" id="sobre-mi" data-pose>
       <div class="pin"><div class="copy fade">
         <div class="about-head">
-          <figure class="portrait"><img src="${import.meta.env.BASE_URL}juan-2026-11.webp" alt="Portrait of Juan José Holguín" width="560" height="700" loading="lazy" /></figure>
+          <figure class="portrait"><img src="${import.meta.env.BASE_URL}juan-2026-12.webp" alt="Portrait of Juan José Holguín" width="560" height="700" loading="lazy" /></figure>
           <h2 class="section-title">About me</h2>
         </div>
         <p class="about-text">${esc(profile.about)}</p>

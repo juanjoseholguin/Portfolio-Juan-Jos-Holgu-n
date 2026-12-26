@@ -24,6 +24,8 @@ async function loadProjects() {
 }
 const projectsReady = loadProjects().catch(() => []);
 
+import('./sky.js').then((m) => m.createSky()).catch((e) => console.warn('sky', e));
+
 // Carga con contador
 const count = $('#count');
 document.body.classList.add('loading');
@@ -250,8 +252,8 @@ projectsReady.then((all) => {
   const short = (p) => firstSentence(p.description, 170);
   wheel.innerHTML = list.map((p, i) => `<div class="wcard" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.name)}"><img src="${p.cover}" alt="" loading="lazy" /></div>`).join('');
   const cards = $$('.wcard', wheel);
-  let ang = 0, target = 0, last = -1, drag = null, moved = false, idle = 0, R = 760;
-  const layout = () => { const m = innerWidth < 860; R = m ? 520 : 760; wheel.style.top = `${(m ? 165 : 200) + R}px`; };
+  let ang = 0, target = 0, last = -1, drag = null, moved = false, idle = 0, R = 960;
+  const layout = () => { const m = innerWidth < 860; R = m ? 620 : 960; wheel.style.top = `${(m ? 130 : 190) + R}px`; };
   layout(); addEventListener('resize', layout);
   const idxOf = (a) => ((Math.round(-a / STEP) % n) + n) % n;
   const go = (d) => { target = Math.round(target / STEP) * STEP - d * STEP; idle = 0; };
@@ -307,12 +309,6 @@ $$('.tcard').forEach((c) => {
   c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
 });
 
-// Curvas de nivel (guiño a Wrapped 2026)
-import('./topo.js').then(({ createTopo }) => {
-  const hero = $('.topo-hero'), hof = $('.topo-hof');
-  if (hero) createTopo(hero, { colors: ['#e9e3ff'], alpha: 0.22, levels: 9, lineWidth: 1.1, speed: 0.7 });
-  if (hof) createTopo(hof, { colors: ['#ffd400', '#ff7a1a'], alpha: 0.3, levels: 8, speed: 0.6, step: 18 });
-});
 
 // Holgui, el personaje 3D
 addEventListener('load', () => setTimeout(() => import('./ghost.js').then((m) => m.createGhost()), 900));

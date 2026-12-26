@@ -5,9 +5,9 @@ import { createStage, canvasTex, calm } from './stage.js';
 
 export async function createBadge(root) {
   const canvas = root.querySelector('canvas');
-  const st = createStage(canvas, { fov: 26, dpr: 1.5, shadows: false, exposure: 1.05, strips: [['#ffffff', -8, 10, 8, 12, 5, 6], ['#9fc0ff', 14, 2, 6, 4, 14, 4], ['#ff9ad8', -14, -4, 6, 3, 12, 3], ['#ffffff', 0, 0, 20, 2, 16, 2]] });
+  let st; try { st = createStage(canvas, { fov: 26, dpr: 1.5, shadows: false, exposure: 1.05, strips: [['#ffffff', -8, 10, 8, 12, 5, 6], ['#9fc0ff', 14, 2, 6, 4, 14, 4], ['#ff9ad8', -14, -4, 6, 3, 12, 3], ['#ffffff', 0, 0, 20, 2, 16, 2]] }); } catch { canvas.remove(); root.innerHTML = '<img class="me-flat" src="/juan-2026-12.webp" alt="Portrait of Juan José Holguín" />'; return; }
   const { scene, camera } = st; camera.position.set(0, 0, 13);
-  const photo = new Image(); photo.src = '/juan-2026-11.webp'; await Promise.all([photo.decode().catch(() => {}), document.fonts?.ready]);
+  const photo = new Image(); photo.src = '/juan-2026-12.webp'; await Promise.all([photo.decode().catch(() => {}), document.fonts?.ready]);
   const front = canvasTex(900, 1300, (x, W, H) => {
     x.fillStyle = '#f5f1e8'; x.fillRect(0, 0, W, H); x.fillStyle = '#ff5a1f'; x.fillRect(0, 0, W, 210);
     x.fillStyle = '#16130f'; x.font = '800 104px "Bricolage Grotesque", sans-serif'; x.fillText('holguín', 56, 166);

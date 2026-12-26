@@ -1159,3 +1159,22 @@ body.zipped .buddy, body.zipped .film-grain { visibility: hidden; }
 .op a:focus-visible, .op button:focus-visible, .op canvas:focus-visible { outline: 4px solid #00c8f0; outline-offset: 5px; } .op canvas:focus-visible { outline-offset: -8px; }
 @media (max-width: 860px) { .op { display: flex; flex-direction: column; } .op-head, .op-head > div { display: contents; } .op-head h2 { font-size: 16.4vw; } .op-head p { margin: 14px 0 20px; } .op-head .op-links { order: 3; margin: 22px 0 0; } .op-game { margin: 0 calc(var(--gutter) * -0.5); box-shadow: none; } .op-game canvas { height: 50svh; max-height: 480px; min-height: 320px; } .op-foot { margin-top: 18px; } .op-styles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; } .op-styles button { min-width: 0; padding: 4px 2px; border-width: 3px; font-size: 1.15rem !important; } .op-links a { flex: 1 1 auto; text-align: center; padding: 13px 14px; } }
 @media (prefers-reduced-motion: reduce) { .op, .op * { transition: none !important; } }
+
+/* Cielo: las secciones sin escena propia flotan sobre la misma noche (sky.js) */
+.sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; background: linear-gradient(#1a2a5c, #5b4470 60%, #a8615c); }
+html:not(.dark) .sky { background: linear-gradient(#8cbaed, #d4e0f7 60%, #ffdec9); }
+.has-sky .lines, .has-sky .about, .has-sky .services, .has-sky .cs, .has-sky .contact { background: none !important; }
+.has-sky.dark .roulette, .has-sky.dark .awards, .has-sky.dark .ask { background: none !important; }
+html:not(.dark) .lines, html:not(.dark) .services, html:not(.dark) .contact { color: var(--ink) !important; }
+html.dark .contact { color: #fbf3e6; }
+.has-sky .lines { padding: clamp(110px, 15vw, 220px) 0; }
+.has-sky .about, .has-sky .services, .has-sky .cs, .has-sky .ask, .has-sky .contact { padding-top: clamp(90px, 9vw, 140px); padding-bottom: clamp(90px, 9vw, 140px); }
+.has-sky .contact { padding-bottom: 0; }
+.has-sky .hero-pin { background: none; }
+.has-sky .hero-pin::before { background: linear-gradient(90deg, rgb(12 14 42 / 0.55), rgb(12 14 42 / 0) 62%); }
+.has-sky .vinyl canvas { -webkit-mask: linear-gradient(90deg, transparent, #000 26%), linear-gradient(0deg, transparent, #000 14%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 26%), linear-gradient(0deg, transparent, #000 14%); mask-composite: intersect; }
+@media (max-width: 860px) { .has-sky .vinyl canvas { -webkit-mask: linear-gradient(0deg, transparent, #000 22%); mask: linear-gradient(0deg, transparent, #000 22%); } }
+.wcard { left: -212px; top: -166px; width: 424px; height: 332px; transform-origin: 212px 166px; border: 0; } /* misma proporción que las portadas: nada se recorta */
+@media (max-width: 860px) { .wcard { left: -140px; top: -110px; width: 280px; height: 220px; transform-origin: 140px 110px; } .rl-stage { height: 330px; } }
+html:not(.dark) .lines .line.serif { color: #5a3fc0; }
+.me-flat { display: block; width: min(300px, 70%); margin: 0 auto; border-radius: 22px; }
