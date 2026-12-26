@@ -9,6 +9,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // Proyectos: los mismos datos en vivo que usa el portafolio 3D (se actualizan solos desde Behance).
+let wheelIds = [];
 async function loadProjects() {
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   const [data, profile] = await Promise.all([
@@ -16,6 +17,7 @@ async function loadProjects() {
     get('/data/profile.json').catch(() => ({})),
   ]);
   const hidden = new Set((profile.hiddenProjects || []).map(String));
+  wheelIds = (profile.wheelIds || []).map(String);
   return (data.projects || [])
     .filter((p) => !hidden.has(String(p.id)))
     .map((p) => ({ ...p, ...profile.projectCopy?.[p.id] }))
@@ -243,19 +245,24 @@ modeBtn.addEventListener('click', () => { const on = document.documentElement.cl
 // Toggles
 $$('.toggles .tgl').forEach((t) => t.addEventListener('click', () => { const on = t.classList.toggle('on'); t.setAttribute('aria-checked', on); }));
 
-// Ruleta de proyectos: se gira arrastrando o con flechas, la página baja normal
+// Ruleta de proyectos: se gira arrastrando o con flechas, la página baja normal.
+// Hay 12 puestos y pasan todos los proyectos: los de atrás, que no se ven, se van cambiando. El orden sale de wheelIds (profile.json)
 const rl = $('[data-roulette]');
 projectsReady.then((all) => {
-  const list = all.slice(0, 12); if (!rl || !list.length) return;
-  const n = list.length, STEP = 360 / n, wheel = $('.wheel', rl), stage = $('.rl-stage', rl), info = $('.rl-info', rl);
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  if (!rl || !all.length) return;
+  const rank = (p) => { const i = wheelIds.indexOf(String(p.id)); return i < 0 ? 999 : i; }, list = [...all].sort((a, b) => rank(a) - rank(b));
+  const N = list.length, n = 12, STEP = 360 / n, mod = (a, b) => ((a % b) + b) % b, wheel = $('.wheel', rl), stage = $('.rl-stage', rl), info = $('.rl-info', rl);
   const short = (p) => firstSentence(p.description, 170);
-  wheel.innerHTML = list.map((p, i) => `<div class="wcard" data-i="${i}" role="button" tabindex="0" aria-label="${esc(p.name)}"><img src="${p.cover}" alt="" loading="lazy" /></div>`).join('');
+  wheel.innerHTML = '<div class="wcard" role="button"><img alt="" /></div>'.repeat(n);
   const cards = $$('.wcard', wheel);
-  let ang = 0, target = 0, last = -1, drag = null, moved = false, idle = 0, R = 960;
+  let ang = 0, target = 0, last = null, drag = null, moved = false, idle = 0, R = 960;
   const layout = () => { const m = innerWidth < 860; R = m ? 620 : 960; wheel.style.top = `${(m ? 130 : 190) + R}px`; };
   layout(); addEventListener('resize', layout);
-  const idxOf = (a) => ((Math.round(-a / STEP) % n) + n) % n;
+  const at = (a) => Math.round(-a / STEP), put = [];
+  const place = (cur) => cards.forEach((c, s) => {
+    const v = cur + mod(s - cur + n / 2, n) - n / 2, off = Math.abs(v - cur); c.tabIndex = off < 2 ? 0 : -1; if (put[s] === v || off > 4) return;
+    put[s] = v; const p = list[mod(v, N)]; c.firstChild.src = p.cover; c.setAttribute('aria-label', p.name);
+  });
   const go = (d) => { target = Math.round(target / STEP) * STEP - d * STEP; idle = 0; };
   $('.rl-prev', rl).addEventListener('click', () => go(-1));
   $('.rl-next', rl).addEventListener('click', () => go(1));
@@ -268,12 +275,10 @@ projectsReady.then((all) => {
   $('.rl-close', zoom).addEventListener('click', closeZoom);
   zoom.addEventListener('click', (e) => { if (e.target === zoom) closeZoom(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeZoom(); });
-  cards.forEach((c) => {
+  cards.forEach((c, s) => {
     const act = () => {
       if (moved) return;
-      const i = +c.dataset.i, cur = idxOf(target);
-      if (i === cur) return openZoom(list[i]);
-      let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n; go(d);
+      const cur = at(target), d = mod(s - cur + n / 2, n) - n / 2; if (!d) return openZoom(list[mod(cur, N)]); go(d);
     };
     c.addEventListener('click', act);
     c.addEventListener('keydown', (e) => { if (e.key === 'Enter') act(); });
@@ -286,8 +291,8 @@ projectsReady.then((all) => {
       if (!drag && idle > 4) { go(1); idle = 0; }
       ang += (target - ang) * 0.09;
       cards.forEach((c, i) => { const a = i * STEP + ang; c.style.transform = `rotate(${a}deg) translateY(${-R}px)`; });
-      const idx = idxOf(ang);
-      if (idx !== last) { last = idx; cards.forEach((c, i) => c.classList.toggle('cur', i === idx)); $('b', info).textContent = list[idx].name; $('p', info).textContent = short(list[idx]); }
+      const v = at(ang);
+      if (v !== last) { last = v; place(v); const k = mod(v, N); cards.forEach((c, i) => c.classList.toggle('cur', i === mod(v, n))); $('b', info).textContent = list[k].name; $('p', info).textContent = short(list[k]); $('.rl-count', info).textContent = `${k + 1} of ${N}`; }
     }
     requestAnimationFrame(tick);
   };

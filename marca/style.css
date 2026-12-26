@@ -1185,3 +1185,30 @@ html:not(.dark) .has-sky .lines, html.has-sky:not(.dark) .lines { background: li
 .has-sky .me-badge::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 0; width: 84px; height: 11px; translate: -50% -70%; border-radius: 6px; background: #08071a; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgb(255 255 255 / 0.3); pointer-events: none; }
 @media (max-width: 860px) { .has-sky .me-badge { top: auto; height: 540px; margin-top: calc(clamp(90px, 9vw, 140px) * -1); } .has-sky .me-badge::before { width: 62px; height: 9px; } }
 .has-sky .hero-pin::before { -webkit-mask: linear-gradient(0deg, transparent, #000 30%); mask: linear-gradient(0deg, transparent, #000 30%); }
+/* Sin fondo propio, la entrada en rectángulo cortaba letras y tarjetas */
+.has-sky [data-wipe], .has-sky [data-wipe].in { clip-path: none; }
+/* De día estas secciones también dejan ver el cielo */
+.has-sky .roulette, .has-sky .awards, .has-sky .ask { background: none !important; }
+html.has-sky:not(.dark) :is(.roulette, .awards, .ask) { color: var(--ink); }
+html.has-sky:not(.dark) .ask-lead { color: #33304a; }
+html.has-sky:not(.dark) .rl-btn { border-color: #16131f; color: #16131f; }
+html.has-sky:not(.dark) .rl-btn:hover { background: #16131f; color: #fff; }
+html.has-sky:not(.dark) .rl-pointer { fill: #5a3fc0; }
+.rl-count { display: block; margin-bottom: 6px; opacity: 0.75; font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Las escenas con color propio son láminas redondeadas sobre el cielo, no cortes de lado a lado */
+.has-sky :is(.op, .od, .sketch, .tools-rail, .tv-sec, .city, .xp) { margin: clamp(12px, 1.2vw, 20px) clamp(8px, 1.2vw, 20px); border-radius: clamp(28px, 3.6vw, 60px); overflow: clip; }
+.has-sky .op-head h2 { font-size: clamp(2.4rem, 7.8vw, 8rem); } @media (max-width: 860px) { .has-sky .op-head h2 { font-size: 15.2vw; } }
+/* Las tarjetas laterales se desvanecen por abajo en vez de cortarse */
+.has-sky .rl-stage { box-sizing: content-box; padding-bottom: 150px; margin-bottom: -150px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(0deg, transparent, #000 230px); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(0deg, transparent, #000 230px); mask-composite: intersect; }
+.has-sky .rl-info { z-index: 4; width: min(560px, 88vw); }
+@media (max-width: 860px) { .has-sky .rl-stage { padding-bottom: 40px; margin-bottom: -40px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(0deg, transparent, #000 100px); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(0deg, transparent, #000 100px); } }
+/* Portada y textos pequeños de día: tinta sobre cielo claro */
+html.has-sky:not(.dark) .hero-pin { color: var(--ink); } html.has-sky:not(.dark) .hero-pin::before { display: none; }
+html.has-sky:not(.dark) .hero-title, html.has-sky:not(.dark) .hero-intro { color: var(--ink); text-shadow: none; }
+html.has-sky:not(.dark) .hero-intro b { color: #4a2fb4; }
+html.has-sky:not(.dark) .hero-status { background: rgb(255 255 255 / 0.6); border-color: rgb(22 19 31 / 0.2); color: var(--ink); }
+html.has-sky:not(.dark) .scroll-hint { color: var(--ink); opacity: 0.75; }
+html.has-sky:not(.dark) .hof-hint { color: #33304a; opacity: 1; }
+html.has-sky:not(.dark) .wcard:not(.cur) { filter: brightness(0.86) saturate(0.85); }
+@media (max-width: 860px) { html.has-sky:not(.dark) .hero-intro { background: rgb(255 255 255 / 0.62); } html.has-sky:not(.dark) .np, html.has-sky:not(.dark) .np-link { color: var(--ink); } }
+html.has-sky:not(.dark) .hero-title .words b { color: #4a2fb4 !important; -webkit-text-fill-color: #4a2fb4; background: none; }
