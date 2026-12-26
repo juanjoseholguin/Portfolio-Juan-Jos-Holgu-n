@@ -331,6 +331,7 @@ if (tv) {
   $('.dial', tv).addEventListener('click', (e) => { e.currentTarget.style.rotate = `${(parseFloat(e.currentTarget.style.rotate) || 0) + 60}deg`; if (vid.duration) { vid.currentTime = (vid.currentTime + 10) % vid.duration; flashOsd(`+10 s · ${Math.floor(vid.currentTime)} s`); } });
   $('.dial.d2', tv).addEventListener('click', (e) => { vol = (vol + 1) % 5; vid.volume = vol / 4; vid.muted = vol === 0; e.currentTarget.style.rotate = `${vol * 60}deg`; flashOsd('VOL ' + '▮'.repeat(vol) + '▯'.repeat(4 - vol)); });
   new IntersectionObserver(([en]) => { if (!en.isIntersecting && !vid.paused) vid.pause(); }).observe(tv);
+  const near = new IntersectionObserver(([en]) => { if (en.isIntersecting) { vid.preload = 'metadata'; near.disconnect(); } }, { rootMargin: '900px' }); near.observe(tv);
 }
 
 // Formulario de contacto: abre el correo ya escrito
