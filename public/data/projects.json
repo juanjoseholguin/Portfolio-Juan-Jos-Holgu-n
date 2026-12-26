@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-26T01:14:27.267Z",
+  "syncedAt": "2026-12-26T10:07:41.551Z",
   "window": [
     "258404671",
     "256507675",
@@ -23,6 +23,38 @@
       "publishedOn": 1798186228,
       "description": "A 3D superhero adventure where every power is a way of drawing. Change the style and the whole city turns from halftone print to pencil, poster or ink. Ten missions, three villains and an open city, playable in the browser. Story, design and code by Juan José Holguín. Play it: overprint-game.vercel.app",
       "cover": "covers/260453947.webp"
+    },
+    {
+      "id": "260486039",
+      "name": "Wet Ink, an animated short by Juan José Holguín",
+      "url": "https://www.behance.net/gallery/260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin",
+      "publishedOn": 1798263106,
+      "description": "A misprint and a paper cutter fight on a rooftop in the rain. Every cut costs him a layer of ink, and the film loses its colour with him. A five minute animated short set in Puerto Tinta, the city of my game Overprint. Story, animation, sound and code by Juan José Holguín. Play the game: https://overprint-game.vercel.app",
+      "cover": "covers/260486039.webp"
+    },
+    {
+      "id": "260484991",
+      "name": "Second Sky, a superhero game with analog horror",
+      "url": "https://www.behance.net/gallery/260484991/Second-Sky-a-superhero-game-with-analog-horror",
+      "publishedOn": 1798259796,
+      "description": "An original superhero game for the browser. Another city hangs over yours, its people wear your neighbours' clothes, and three heroes have six nights to push it back. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://second-sky-game.vercel.app",
+      "cover": "covers/260484991.webp"
+    },
+    {
+      "id": "260484921",
+      "name": "Baluarte, an open world game in a walled city",
+      "url": "https://www.behance.net/gallery/260484921/Baluarte-an-open-world-game-in-a-walled-city",
+      "publishedOn": 1798259581,
+      "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app",
+      "cover": "covers/260484921.webp"
+    },
+    {
+      "id": "260484853",
+      "name": "Ossara, a dark fantasy game in the browser",
+      "url": "https://www.behance.net/gallery/260484853/Ossara-a-dark-fantasy-game-in-the-browser",
+      "publishedOn": 1798259384,
+      "description": "An original dark fantasy game you play in the browser: three heroes, six chapters, two bosses and a serpent you ride. Design, 3D, code and sound by Juan José Holguín. Play it at ossara-game.vercel.app",
+      "cover": "covers/260484853.webp"
     },
     {
       "id": "260448797",
