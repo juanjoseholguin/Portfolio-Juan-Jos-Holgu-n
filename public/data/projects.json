@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-29T07:14:38.694Z",
+  "syncedAt": "2026-12-29T17:18:48.142Z",
   "window": [
     "258404671",
     "256507675",
@@ -25,6 +25,22 @@
       "cover": "covers/260453947.webp"
     },
     {
+      "id": "259286577",
+      "name": "Open Door UI UX",
+      "url": "https://www.behance.net/gallery/259286577/Open-Door-UI-UX",
+      "publishedOn": 1796139419,
+      "description": "A UI/UX case study: Open Door, from research and concept to final interface. See the full process on Behance.",
+      "cover": "covers/259286577.webp"
+    },
+    {
+      "id": "260448797",
+      "name": "Meeting Point: a game to practise emergencies",
+      "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
+      "publishedOn": 1798171820,
+      "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260448797.webp"
+    },
+    {
       "id": "260486039",
       "name": "Wet Ink, an animated short by Juan José Holguín",
       "url": "https://www.behance.net/gallery/260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin",
@@ -33,20 +49,46 @@
       "cover": "covers/260486039.webp"
     },
     {
-      "id": "260484991",
-      "name": "Second Sky, a superhero game with analog horror",
-      "url": "https://www.behance.net/gallery/260484991/Second-Sky-a-superhero-game-with-analog-horror",
-      "publishedOn": 1798259796,
-      "description": "An original superhero game for the browser. Another city hangs over yours, its people wear your neighbours' clothes, and three heroes have six nights to push it back. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://second-sky-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260484991.webp"
+      "id": "258911583",
+      "name": "LORE. Design System. A story worth keeping",
+      "url": "https://www.behance.net/gallery/258911583/LORE-Design-System-A-story-worth-keeping",
+      "publishedOn": 1795448948,
+      "description": "LORE. is a design system for an app that turns shared memories into a curated, editorial book. Not everything. Just what mattered. The project includes a published Foundations Library (color variables, semantic tokens, typography, spacing, grid, effects and brand stickers), a Components Library with 24 reusable components with variants, properties and states, documentation in Zeroheight and Figma, and a fully navigable prototype for desktop and mobile (88 screens each). Live case study: lore-design-system.vercel.app · Documentation (Zeroheight): zeroheight.com/4ae49e34f · Foundations Library (Figma Community): figma.com/community/file/1702745948478079515 · Components Library (Figma Community): figma.com/community/file/1702746960043696673 · Prototype: figma.com/proto/8Ob3jND79257cva1kPmCnW",
+      "cover": "covers/258911583.webp"
     },
     {
-      "id": "260484921",
-      "name": "Baluarte, an open world game in a walled city",
-      "url": "https://www.behance.net/gallery/260484921/Baluarte-an-open-world-game-in-a-walled-city",
-      "publishedOn": 1798259581,
-      "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260484921.webp"
+      "id": "260633019",
+      "name": "Dispensa, an app to find your medicine",
+      "url": "https://www.behance.net/gallery/260633019/Dispensa-an-app-to-find-your-medicine",
+      "publishedOn": 1798543931,
+      "description": "Dispensa shows where your medicine was last seen in stock and what to do when your health insurer does not deliver it. One snapped tablet is the logo, the stock status and the clock. Working prototype for Colombia, with sample data. Concept, identity, interface and code by Juan José Holguín, with the help of AI tools. Try it: https://dispensa-co.vercel.app",
+      "cover": "covers/260633019.webp"
+    },
+    {
+      "id": "260082853",
+      "name": "Atlas UI · A design system that themes itself",
+      "url": "https://www.behance.net/gallery/260082853/Atlas-UI-A-design-system-that-themes-itself",
+      "publishedOn": 1797465774,
+      "description": "Atlas UI is a design system for product teams: 11 accessible React components, documented tokens and a live theme builder. Change one hue and every component follows. If a color is too light to read, Atlas darkens it until it passes WCAG AA. Designed and built by me with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://atlas-ui-rosy-rho.vercel.app",
+      "cover": "covers/260082853.webp"
+    },
+    {
+      "id": "260633055",
+      "name": "Dorsal: A first job app where your number is your work",
+      "url": "https://www.behance.net/gallery/260633055/Dorsal-A-first-job-app-where-your-number-is-your-work",
+      "publishedOn": 1798544133,
+      "description": "Dorsal helps young people without work experience get their first proof of work. Teams of 3 or 4 solve paid problems for small businesses, and everyone starts with a 0 on their shirt that goes up with each problem solved. Working prototype with sample data: https://dorsal-app.vercel.app - Research, product design, custom lettering and a React app, made with the help of AI tools.",
+      "cover": "covers/260633055.webp"
+    },
+    {
+      "id": "256507675",
+      "name": "Carrera a la Locura | Board Game & Visual Identity",
+      "url": "https://www.behance.net/gallery/256507675/Carrera-a-la-Locura-Board-Game-Visual-Identity",
+      "publishedOn": 1790849037,
+      "description": "Best Visual Design winner at Equinnocio Pixel Media 2026, Universidad Icesi. In Carrera a la Locura, everyday objects become racers with distinct personalities and abilities. Two to six players compete across three tracks where shortcuts, obstacles and surprise events can change the lead. Our team combined a physical board game with digital interaction and drew on 1980s arcade graphics to connect the characters, cards, tiles and packaging through bold shapes and vivid colors.",
+      "views": 94,
+      "appreciations": 6,
+      "cover": "covers/256507675.webp"
     },
     {
       "id": "260484853",
@@ -57,12 +99,28 @@
       "cover": "covers/260484853.webp"
     },
     {
-      "id": "260448797",
-      "name": "Meeting Point: a game to practise emergencies",
-      "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
-      "publishedOn": 1798171820,
-      "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260448797.webp"
+      "id": "260633735",
+      "name": "Blip, phone theft alerts between neighbors",
+      "url": "https://www.behance.net/gallery/260633735/Blip-phone-theft-alerts-between-neighbors",
+      "publishedOn": 1798544735,
+      "description": "A design project: Blip, phone theft alerts between neighbors, from research and concept to final interface. See the full process on Behance.",
+      "cover": "covers/260633735.webp"
+    },
+    {
+      "id": "260484921",
+      "name": "Baluarte, an open world game in a walled city",
+      "url": "https://www.behance.net/gallery/260484921/Baluarte-an-open-world-game-in-a-walled-city",
+      "publishedOn": 1798259581,
+      "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260484921.webp"
+    },
+    {
+      "id": "260484991",
+      "name": "Second Sky, a superhero game with analog horror",
+      "url": "https://www.behance.net/gallery/260484991/Second-Sky-a-superhero-game-with-analog-horror",
+      "publishedOn": 1798259796,
+      "description": "An original superhero game for the browser. Another city hangs over yours, its people wear your neighbours' clothes, and three heroes have six nights to push it back. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://second-sky-game.vercel.app\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260484991.webp"
     },
     {
       "id": "260312953",
@@ -113,36 +171,12 @@
       "cover": "covers/260082991.webp"
     },
     {
-      "id": "260082853",
-      "name": "Atlas UI · A design system that themes itself",
-      "url": "https://www.behance.net/gallery/260082853/Atlas-UI-A-design-system-that-themes-itself",
-      "publishedOn": 1797465774,
-      "description": "Atlas UI is a design system for product teams: 11 accessible React components, documented tokens and a live theme builder. Change one hue and every component follows. If a color is too light to read, Atlas darkens it until it passes WCAG AA. Designed and built by me with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://atlas-ui-rosy-rho.vercel.app",
-      "cover": "covers/260082853.webp"
-    },
-    {
-      "id": "259286577",
-      "name": "Open Door UI UX",
-      "url": "https://www.behance.net/gallery/259286577/Open-Door-UI-UX",
-      "publishedOn": 1796139419,
-      "description": "A UI/UX case study: Open Door, from research and concept to final interface. See the full process on Behance.",
-      "cover": "covers/259286577.webp"
-    },
-    {
       "id": "259082025",
       "name": "HireFast · AI Recruiter Built with n8n & Gemini",
       "url": "https://www.behance.net/gallery/259082025/HireFast-AI-Recruiter-Built-with-n8n-Gemini",
       "publishedOn": 1795709706,
       "description": "HireFast is an AI recruiter for startups: it reads, scores and replies to every job applicant in seconds. Built in n8n with Google Gemini: a real form trigger, a prompt-injection guard, a 100-point rubric with validated JSON output, Switch routing, a Google Sheets CRM with live dashboard, personalized Gmail replies and a second AI agent that sends the founders a daily executive report. Results (48 test applicants): 6 min to ~11 s per candidate, 100% response rate, 3/3 attacks blocked. Self-hosted on Docker. Team: Juan José Holguín, Francisco Madrid, Mariana Galvis, Pablo Tinoco · Universidad Icesi.",
       "cover": "covers/259082025.webp"
-    },
-    {
-      "id": "258911583",
-      "name": "LORE. Design System. A story worth keeping",
-      "url": "https://www.behance.net/gallery/258911583/LORE-Design-System-A-story-worth-keeping",
-      "publishedOn": 1795448948,
-      "description": "LORE. is a design system for an app that turns shared memories into a curated, editorial book. Not everything. Just what mattered. The project includes a published Foundations Library (color variables, semantic tokens, typography, spacing, grid, effects and brand stickers), a Components Library with 24 reusable components with variants, properties and states, documentation in Zeroheight and Figma, and a fully navigable prototype for desktop and mobile (88 screens each). Live case study: lore-design-system.vercel.app · Documentation (Zeroheight): zeroheight.com/4ae49e34f · Foundations Library (Figma Community): figma.com/community/file/1702745948478079515 · Components Library (Figma Community): figma.com/community/file/1702746960043696673 · Prototype: figma.com/proto/8Ob3jND79257cva1kPmCnW",
-      "cover": "covers/258911583.webp"
     },
     {
       "id": "258404671",
@@ -153,16 +187,6 @@
       "views": 13,
       "appreciations": 4,
       "cover": "covers/258404671.webp"
-    },
-    {
-      "id": "256507675",
-      "name": "Carrera a la Locura | Board Game & Visual Identity",
-      "url": "https://www.behance.net/gallery/256507675/Carrera-a-la-Locura-Board-Game-Visual-Identity",
-      "publishedOn": 1790849037,
-      "description": "Best Visual Design winner at Equinnocio Pixel Media 2026, Universidad Icesi. In Carrera a la Locura, everyday objects become racers with distinct personalities and abilities. Two to six players compete across three tracks where shortcuts, obstacles and surprise events can change the lead. Our team combined a physical board game with digital interaction and drew on 1980s arcade graphics to connect the characters, cards, tiles and packaging through bold shapes and vivid colors.",
-      "views": 94,
-      "appreciations": 6,
-      "cover": "covers/256507675.webp"
     },
     {
       "id": "252246803",
