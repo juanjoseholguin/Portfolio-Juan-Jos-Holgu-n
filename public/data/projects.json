@@ -1,16 +1,7 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-31T17:15:31.740Z",
+  "syncedAt": "2026-12-31T21:04:14.441Z",
   "projects": [
-    {
-      "id": "260730263",
-      "name": "Doomtoll - Dark Fantasy Action Game",
-      "url": "https://www.behance.net/gallery/260730263/Doomtoll-Dark-Fantasy-Action-Game",
-      "publishedOn": 1798708662,
-      "description": "An original first-person dark fantasy game for the browser. King Hush stole the tongue out of every bell so morning would never come. He missed one. You swing it as a mace, with a talking candle as your only light. Identity, lettering, key art, trailer, music, five places and four bosses, playable on computer and phone. Made with the help of artificial intelligence.",
-      "coverKey": "e452fc260730263.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
-      "cover": "covers/260730263.webp"
-    },
     {
       "id": "260453947",
       "name": "Overprint, a 3D comic book game",
@@ -30,31 +21,13 @@
       "coverKey": "42804b259286577.Y3JvcCwyNjE0LDIwNDQsNTgsMA.png"
     },
     {
-      "id": "260448797",
-      "name": "Meeting Point: a game to practise emergencies",
-      "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
-      "publishedOn": 1798171820,
-      "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260448797.webp",
-      "coverKey": "413a0f260448797.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
-    },
-    {
-      "id": "260486039",
-      "name": "Wet Ink, an animated short by Juan José Holguín",
-      "url": "https://www.behance.net/gallery/260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin",
-      "publishedOn": 1798263106,
-      "description": "A misprint and a paper cutter fight on a rooftop in the rain. Every cut costs him a layer of ink, and the film loses its colour with him. A five minute animated short set in Puerto Tinta, the city of my game Overprint. Story, animation, sound and code by Juan José Holguín. Play the game: https://overprint-game.vercel.app",
-      "cover": "covers/260486039.webp",
-      "coverKey": "2c24eb260486039.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
-    },
-    {
       "id": "258911583",
       "name": "LORE. Design System. A story worth keeping",
       "url": "https://www.behance.net/gallery/258911583/LORE-Design-System-A-story-worth-keeping",
       "publishedOn": 1795448948,
       "description": "LORE. is a design system for an app that turns shared memories into a curated, editorial book. Not everything. Just what mattered. The project includes a published Foundations Library (color variables, semantic tokens, typography, spacing, grid, effects and brand stickers), a Components Library with 24 reusable components with variants, properties and states, documentation in Zeroheight and Figma, and a fully navigable prototype for desktop and mobile (88 screens each). Live case study: lore-design-system.vercel.app · Documentation (Zeroheight): zeroheight.com/4ae49e34f · Foundations Library (Figma Community): figma.com/community/file/1702745948478079515 · Components Library (Figma Community): figma.com/community/file/1702746960043696673 · Prototype: figma.com/proto/8Ob3jND79257cva1kPmCnW",
       "cover": "covers/258911583.webp",
-      "coverKey": "016c08258911583.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+      "coverKey": "432e59258911583.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260633019",
@@ -66,6 +39,24 @@
       "coverKey": "7fc5f5260633019.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
+      "id": "260749275",
+      "name": "Sabrosura: a salsa game for people who can't dance",
+      "url": "https://www.behance.net/gallery/260749275/Sabrosura-a-salsa-game-for-people-who-cant-dance",
+      "publishedOn": 1798740928,
+      "description": "A browser game that teaches the basic step of salsa caleña and then lets you dance to your own songs, on a made-up block, in an 80s salsa club or at the December street fair in Cali. Most salsa rests on the 4 and the 8. In Cali those counts get a small kick, and the whole game is built around it.",
+      "coverKey": "d0e196260749275.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "cover": "covers/260749275.webp"
+    },
+    {
+      "id": "260486039",
+      "name": "Wet Ink, an animated short by Juan José Holguín",
+      "url": "https://www.behance.net/gallery/260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin",
+      "publishedOn": 1798263106,
+      "description": "A misprint and a paper cutter fight on a rooftop in the rain. Every cut costs him a layer of ink, and the film loses its colour with him. A five minute animated short set in Puerto Tinta, the city of my game Overprint. Story, animation, sound and code by Juan José Holguín. Play the game: https://overprint-game.vercel.app",
+      "cover": "covers/260486039.webp",
+      "coverKey": "2c24eb260486039.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
       "id": "260082853",
       "name": "Atlas UI · A design system that themes itself",
       "url": "https://www.behance.net/gallery/260082853/Atlas-UI-A-design-system-that-themes-itself",
@@ -75,13 +66,13 @@
       "coverKey": "f59942260082853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
-      "id": "260633055",
-      "name": "Dorsal: A first job app where your number is your work",
-      "url": "https://www.behance.net/gallery/260633055/Dorsal-A-first-job-app-where-your-number-is-your-work",
-      "publishedOn": 1798544133,
-      "description": "Dorsal helps young people without work experience get their first proof of work. Teams of 3 or 4 solve paid problems for small businesses, and everyone starts with a 0 on their shirt that goes up with each problem solved. Working prototype with sample data: https://dorsal-app.vercel.app - Research, product design, custom lettering and a React app, made with the help of AI tools.",
-      "cover": "covers/260633055.webp",
-      "coverKey": "df8474260633055.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+      "id": "260448797",
+      "name": "Meeting Point: a game to practise emergencies",
+      "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
+      "publishedOn": 1798171820,
+      "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260448797.webp",
+      "coverKey": "413a0f260448797.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "256507675",
@@ -93,33 +84,6 @@
       "appreciations": 6,
       "cover": "covers/256507675.webp",
       "coverKey": "591383256507675.Y3JvcCw0NTcxLDM1NzYsNTA5LDA.jpg"
-    },
-    {
-      "id": "260484853",
-      "name": "Ossara, a dark fantasy game in the browser",
-      "url": "https://www.behance.net/gallery/260484853/Ossara-a-dark-fantasy-game-in-the-browser",
-      "publishedOn": 1798259384,
-      "description": "An original dark fantasy game you play in the browser: three heroes, six chapters, two bosses and a serpent you ride. Design, 3D, code and sound by Juan José Holguín. Play it at ossara-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260484853.webp",
-      "coverKey": "08893f260484853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
-    },
-    {
-      "id": "260633735",
-      "name": "Blip, phone theft alerts between neighbors",
-      "url": "https://www.behance.net/gallery/260633735/Blip-phone-theft-alerts-between-neighbors",
-      "publishedOn": 1798544735,
-      "description": "A design project: Blip, phone theft alerts between neighbors, from research and concept to final interface. See the full process on Behance.",
-      "cover": "covers/260633735.webp",
-      "coverKey": "6bac01260633735.Y3JvcCwyNjg0LDIxMDAsNTksMA.jpg"
-    },
-    {
-      "id": "260484921",
-      "name": "Baluarte, an open world game in a walled city",
-      "url": "https://www.behance.net/gallery/260484921/Baluarte-an-open-world-game-in-a-walled-city",
-      "publishedOn": 1798259581,
-      "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260484921.webp",
-      "coverKey": "f62d8b260484921.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "258404671",
@@ -140,6 +104,51 @@
       "description": "Rep is a strength training app that works like a coach who explains every set. Most fitness apps only log sets and reps. Rep adjusts your next weight based on how the last set went and how hard it felt, and tells you why that number makes sense.\n\nIt brings together workout tracking, adaptive load changes and an AI coach you can ask questions, so training alone feels less like guessing.\n\nLive demo: https://rep-coach-eight.vercel.app",
       "cover": "covers/260083259.webp",
       "coverKey": "58c962260083259.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "260633735",
+      "name": "Blip, phone theft alerts between neighbors",
+      "url": "https://www.behance.net/gallery/260633735/Blip-phone-theft-alerts-between-neighbors",
+      "publishedOn": 1798544735,
+      "description": "A design project: Blip, phone theft alerts between neighbors, from research and concept to final interface. See the full process on Behance.",
+      "cover": "covers/260633735.webp",
+      "coverKey": "6bac01260633735.Y3JvcCwyNjg0LDIxMDAsNTksMA.jpg"
+    },
+    {
+      "id": "260730263",
+      "name": "Doomtoll - Dark Fantasy Action Game",
+      "url": "https://www.behance.net/gallery/260730263/Doomtoll-Dark-Fantasy-Action-Game",
+      "publishedOn": 1798708662,
+      "description": "An original first-person dark fantasy game for the browser. King Hush stole the tongue out of every bell so morning would never come. He missed one. You swing it as a mace, with a talking candle as your only light. Identity, lettering, key art, trailer, music, five places and four bosses, playable on computer and phone. Made with the help of artificial intelligence.",
+      "coverKey": "e452fc260730263.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "cover": "covers/260730263.webp"
+    },
+    {
+      "id": "260633055",
+      "name": "Dorsal: A first job app where your number is your work",
+      "url": "https://www.behance.net/gallery/260633055/Dorsal-A-first-job-app-where-your-number-is-your-work",
+      "publishedOn": 1798544133,
+      "description": "Dorsal helps young people without work experience get their first proof of work. Teams of 3 or 4 solve paid problems for small businesses, and everyone starts with a 0 on their shirt that goes up with each problem solved. Working prototype with sample data: https://dorsal-app.vercel.app - Research, product design, custom lettering and a React app, made with the help of AI tools.",
+      "cover": "covers/260633055.webp",
+      "coverKey": "df8474260633055.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "260484853",
+      "name": "Ossara, a dark fantasy game in the browser",
+      "url": "https://www.behance.net/gallery/260484853/Ossara-a-dark-fantasy-game-in-the-browser",
+      "publishedOn": 1798259384,
+      "description": "An original dark fantasy game you play in the browser: three heroes, six chapters, two bosses and a serpent you ride. Design, 3D, code and sound by Juan José Holguín. Play it at ossara-game.vercel.app\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260484853.webp",
+      "coverKey": "08893f260484853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "260484921",
+      "name": "Baluarte, an open world game in a walled city",
+      "url": "https://www.behance.net/gallery/260484921/Baluarte-an-open-world-game-in-a-walled-city",
+      "publishedOn": 1798259581,
+      "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260484921.webp",
+      "coverKey": "f62d8b260484921.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "259082025",
