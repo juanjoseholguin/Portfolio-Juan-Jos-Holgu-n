@@ -1,7 +1,16 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-31T06:30:58.941Z",
+  "syncedAt": "2026-12-31T17:15:31.740Z",
   "projects": [
+    {
+      "id": "260730263",
+      "name": "Doomtoll - Dark Fantasy Action Game",
+      "url": "https://www.behance.net/gallery/260730263/Doomtoll-Dark-Fantasy-Action-Game",
+      "publishedOn": 1798708662,
+      "description": "An original first-person dark fantasy game for the browser. King Hush stole the tongue out of every bell so morning would never come. He missed one. You swing it as a mace, with a talking candle as your only light. Identity, lettering, key art, trailer, music, five places and four bosses, playable on computer and phone. Made with the help of artificial intelligence.",
+      "coverKey": "e452fc260730263.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "cover": "covers/260730263.webp"
+    },
     {
       "id": "260453947",
       "name": "Overprint, a 3D comic book game",
