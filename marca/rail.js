@@ -1,3 +1,5 @@
+import { wake, play } from './sfx.js';
+
 // Riel de ropa: cada herramienta es una prenda. Flechas, arrastre, rueda horizontal o clic en una vecina.
 const ITEMS = [
   ['figma', 'Figma', 'Interfaces and clickable prototypes.', 'Black leather bomber'],
@@ -21,9 +23,11 @@ export function createRail(root) {
   imgs.forEach((im, i) => { const fit = () => { els[i].style.marginLeft = `${-im.offsetWidth / 2}px`; }; im.addEventListener('load', fit); new ResizeObserver(fit).observe(im); });
   let pos = 0, target = 0, vel = 0, swing = 0, sv = 0, cur = -1, drag = null, moved = 0, on = false, last = 0, hx = 0, ox = 0;
   const wrap = (d) => ((d % n) + n * 1.5) % n - n / 2;
-  const go = (d) => { target = Math.round(target) + d; };
+  let touched = -1e4; const touch = () => { touched = performance.now(); wake(); };
+  const go = (d) => { touch(); target = Math.round(target) + d; };
 
   function show(i) {
+    if (performance.now() - touched < 1500) play('hanger', { gap: 110 });
     cur = i; const [, name, text, cloth] = ITEMS[i];
     $('.rail-no').textContent = `${i + 1} of ${n}`; $('.rail-bar i').style.scale = `${(i + 1) / n} 1`;
     $('.tools-name').textContent = name; $('.tools-text').textContent = text; $('.rail-cloth').textContent = cloth;
@@ -59,14 +63,14 @@ export function createRail(root) {
   $('.rail-prev').addEventListener('click', () => go(-1));
   $('.rail-next').addEventListener('click', () => go(1));
   root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
-  stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, t: target }; moved = 0; });
+  stage.addEventListener('pointerdown', (e) => { touch(); drag = { x: e.clientX, t: target }; moved = 0; });
   addEventListener('pointermove', (e) => {
     const r = stage.getBoundingClientRect(); hx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
-    if (!drag) return; const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); target = drag.t - dx / (stage.clientWidth < 700 ? 190 : 330);
+    if (!drag) return; touched = performance.now(); const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); target = drag.t - dx / (stage.clientWidth < 700 ? 190 : 330);
   }, { passive: true });
   const end = () => { if (drag) { target = Math.round(target); drag = null; } };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
-  stage.addEventListener('click', (e) => { const g = e.target.closest('.garment'); if (!g || moved > 6) return; const d = Math.round(wrap(+g.dataset.i - target)); if (d) go(d); else sv += 90; });
-  stage.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); target += e.deltaX / 420; clearTimeout(stage._t); stage._t = setTimeout(() => (target = Math.round(target)), 140); }, { passive: false });
+  stage.addEventListener('click', (e) => { const g = e.target.closest('.garment'); if (!g || moved > 6) return; const d = Math.round(wrap(+g.dataset.i - target)); if (d) go(d); else { sv += 90; play('hanger', { gain: 0.7 }); } });
+  stage.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); touched = performance.now(); target += e.deltaX / 420; clearTimeout(stage._t); stage._t = setTimeout(() => (target = Math.round(target)), 140); }, { passive: false });
   draw();
 }

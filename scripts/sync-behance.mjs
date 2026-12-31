@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadProjects, fillDescriptions, coverKey } from '../lib/behance.mjs';
+import { loadProjects, fillDescriptions, coverKey, coverFromEmbed } from '../lib/behance.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'public/data');
@@ -39,6 +39,8 @@ async function main() {
     .catch(() => []);
   const merged = await loadProjects(username, saved, profile.behanceOrder);
   await fillDescriptions(merged);
+  // El feed solo trae las portadas de los 12 primeros; las demás se consultan una por una
+  await Promise.all(merged.map(async (p) => { p.coverUrl ||= await coverFromEmbed(p.id); }));
   const now = new Set(merged.map((p) => p.id));
   const removed = saved.filter((p) => !now.has(p.id));
   if (removed.length) console.log(`Ya no son públicos en Behance: ${removed.map((p) => p.id).join(', ')}`);

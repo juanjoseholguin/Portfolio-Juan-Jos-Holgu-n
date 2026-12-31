@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createStage, canvasTex, wood, calm } from './stage.js';
+import { wake, play } from './sfx.js';
 
 const W = 1024, H = 720, PW = 2.5, PD = PW * H / W, F = (w, s) => `${w} ${s}px "Bricolage Grotesque", sans-serif`;
 const arc = (x, text, r, mid, dir = 1) => {
@@ -80,7 +81,7 @@ export async function createPassport(root) {
       const k = (t - t0) / D, m = sm(0, 0.5, k); tool.position.lerpVectors(from, to, m);
       const up = Math.sin(Math.min(1, k / 0.6) * Math.PI) * 0.55; tool.position.y = Math.max(to.y * m + from.y * (1 - m), 0) + (k < 0.6 ? up : sm(0.72, 1, k) * 0.42);
       tool.rotation.y = rf + (-job[4] - rf) * m; tool.scale.y = k > 0.58 && k < 0.74 ? 0.84 : 0.88;
-      if (k >= 0.62 && !job.hit) { job.hit = true; ink(job); }
+      if (k >= 0.62 && !job.hit) { job.hit = true; ink(job); if (job[0] === 'you') play('stamp'); }
       if (k >= 1) { job = null; done = t; }
     } else if (tool.position.distanceTo(REST) > 0.004) { const e = 1 - Math.exp(-dt * 5); tool.position.lerp(REST, e); tool.rotation.y += (0.35 - tool.rotation.y) * e; }
     if (!calm) { book.rotation.y += (0.1 + mx * 0.08 - book.rotation.y) * 0.05; book.rotation.x += (my * 0.03 - book.rotation.x) * 0.05; }
@@ -90,9 +91,10 @@ export async function createPassport(root) {
   addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
   const leave = (page, px, py) => {
+    wake();
     const s = ['you', page, Math.max(150, Math.min(W - 150, px)), Math.max(80, Math.min(H - 80, py)), (Math.random() - 0.5) * 0.5]; yours.push(s);
     if (yours.length > 6) { yours.splice(0, 6); tex.forEach((x, i) => { x.image.getContext('2d').drawImage(base[i], 0, 0); x.needsUpdate = true; }); PLAN.forEach(ink); }
-    if (calm) { ink(s); st.redraw(); } else if (queue.length < 8) queue.push(s);
+    if (calm) { ink(s); play('stamp'); st.redraw(); } else if (queue.length < 8) queue.push(s);
   };
   canvas.addEventListener('click', (e) => { const b = canvas.getBoundingClientRect(); v2.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); ray.setFromCamera(v2, camera); const h = ray.intersectObjects(pages)[0]; if (h) leave(h.object.userData.page, h.uv.x * W, (1 - h.uv.y) * H); });
   canvas.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); leave(Math.random() > 0.5 ? 1 : 0, Math.random() * W, Math.random() * H); } });

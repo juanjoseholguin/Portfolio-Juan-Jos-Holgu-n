@@ -2,14 +2,21 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createStage, canvasTex, wood, calm } from './stage.js';
+import { scratch } from './sfx.js';
 
 const BE = 'https://www.behance.net/gallery/';
+// Van de a cinco, en el mismo orden de las palabras del título: interfaces, brands, motion, systems, 3D worlds
 const RECORDS = [
   ['Open Door', 'Community app, SUS 96.7', '/covers/259286577.webp', BE + '259286577/Open-Door-UI-UX', '#ff5a36', '#101014'],
   ['Carrera a la Locura', 'Board game, Best Visual Design 2026', '/covers/256507675.webp', BE + '256507675/Carrera-a-la-Locura-Board-Game-Visual-Identity', '#ffc21a', '#123fb8'],
-  ['Besos de Vino', 'Stop motion, Best Audiovisual Design 2025', '/covers/221578125.webp', BE + '221578125/StopMotion-%28Animation%29-Poema-Besos-de-Vino', '#f3e4d0', '#7a0f22'],
+  ['Besos de Vino', 'Stop motion, Best Audiovisual Design 2025', '/obj/besos-de-vino.webp', BE + '221578125/StopMotion-%28Animation%29-Poema-Besos-de-Vino', '#f3e4d0', '#7a0f22'],
   ['LORE', 'Design system, 24 components', '/covers/258911583.webp', BE + '258911583/LORE-Design-System-A-story-worth-keeping', '#c9b5ff', '#101014'],
   ['Night City', '3D portfolio in three.js', '/obj/city.webp', '/3d', '#ff3db8', '#2a1a86'],
+  ['Dispensa', 'App to find your medicine', '/covers/260633019.webp', BE + '260633019/Dispensa-an-app-to-find-your-medicine', '#ff5c86', '#5a0f2a'],
+  ['Dorsal', 'First job app, shown through a jersey', '/covers/260633055.webp', BE + '260633055/Dorsal-A-first-job-app-where-your-number-is-your-work', '#ffc21a', '#b3231a'],
+  ['Wet Ink', 'Animated short, five minutes', '/covers/260486039.webp', BE + '260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin', '#ff3db8', '#101a5c'],
+  ['Atlas UI', 'Design system that themes itself', '/covers/260082853.webp', BE + '260082853/Atlas-UI-A-design-system-that-themes-itself', '#a9b4ff', '#101014'],
+  ['Overprint', '3D comic book game', '/covers/260453947.webp', BE + '260453947/Overprint-a-3D-comic-book-game', '#ffd400', '#c4126d'],
 ];
 
 const VINYL_V = 'varying vec3 vW; varying vec3 vN; varying vec2 vP; void main(){ vP = position.xz; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }';
@@ -77,14 +84,14 @@ export async function createTurntable(root, words) {
   const labelMat = phys('#ffffff', { roughness: 0.55, clearcoat: 0.25 }), label = add(new THREE.CircleGeometry(0.5, 72).rotateX(-Math.PI / 2), labelMat, 0, 0.0365, 0, disc, false);
   add(cyl(0.028, 0.034, 0.16, 20), chrome, 0, 0.32, 0, plate);
   await document.fonts?.ready;
-  const labels = RECORDS.map(([name, sub, , , c], i) => canvasTex(640, 640, (x, W) => {
+  const labels = [], labelOf = (i) => labels[i] ??= (([name, sub, , , c]) => canvasTex(640, 640, (x, W) => {
     const R = W / 2; x.fillStyle = c; x.fillRect(0, 0, W, W); x.fillStyle = x.strokeStyle = '#141210'; x.textAlign = 'center';
     x.lineWidth = 3; x.beginPath(); x.arc(R, R, R - 16, 0, 7); x.stroke(); x.beginPath(); x.arc(R, R, 74, 0, 7); x.stroke();
     x.font = '800 96px "Bricolage Grotesque", sans-serif'; x.fillText('holguín', R, 178);
     let fs = 64; do { x.font = `italic 400 ${fs}px "Instrument Serif", serif`; fs -= 4; } while (x.measureText(name).width > 470); x.fillText(name, R, 480);
     x.font = '500 25px "Inter Tight", sans-serif'; x.fillText(sub.split(',')[0], R, 526); x.fillText('Cali', R, 566);
-    x.textAlign = 'left'; x.font = '700 32px "Inter Tight", sans-serif'; x.fillText(`Side ${'ABCDE'[i]}`, 74, R + 10); x.textAlign = 'right'; x.fillText('33 rpm', W - 66, R + 10);
-  }));
+    x.textAlign = 'left'; x.font = '700 32px "Inter Tight", sans-serif'; x.fillText(`Side ${'AB'[i % 2]}`, 74, R + 10); x.textAlign = 'right'; x.fillText('33 rpm', W - 66, R + 10);
+  }))(RECORDS[i]);
 
   // Brazo en S, contrapeso, cápsula y base
   const PX = 1.62, PZ = -1.12, arm = new THREE.Group(), tilt = new THREE.Group(); arm.position.set(PX, 0, PZ); arm.add(tilt); deck.add(arm);
@@ -107,7 +114,7 @@ export async function createTurntable(root, words) {
   const sleeve = new THREE.Group(); sleeve.position.set(0.35, 0.92, -2.35); sleeve.rotation.x = -0.24; deck.add(sleeve);
   const art = phys('#6a6a72', { emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 }), card = std('#efe9dd', { roughness: 0.9 });
   add(new THREE.BoxGeometry(3.1, 3.1, 0.05), [card, card, card, card, art, card], 0, 0, 0, sleeve);
-  const loader = new THREE.TextureLoader(), covers = RECORDS.map(([, , src]) => { const t = loader.load(src, () => { const a = t.image.width / t.image.height; t.repeat.set(a > 1 ? 1 / a : 1, a > 1 ? 1 : a); t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2); st.redraw(); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+  const loader = new THREE.TextureLoader(), covers = [], coverOf = (i) => covers[i] ??= (([, , src]) => { const t = loader.load(src, () => { const a = t.image.width / t.image.height; t.repeat.set(a > 1 ? 1 / a : 1, a > 1 ? 1 : a); t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2); st.redraw(); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })(RECORDS[i]);
 
   const key = new THREE.DirectionalLight('#fff1de', 2.6); key.position.set(-3.4, 7, -2.2); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 }); rig.add(key, key.target);
   const p1 = new THREE.PointLight('#ff3db8', 26, 14); p1.position.set(-4.5, 1.8, 2.6); const p2 = new THREE.PointLight('#2f6bff', 34, 14); p2.position.set(4.6, 2.2, 0.6); rig.add(p1, p2);
@@ -118,8 +125,8 @@ export async function createTurntable(root, words) {
   const REST = 1.02, IN = 0.585, OUT = 0.3; let cur = 0, busy = false, speed = 0, want = 0, th = REST, thT = REST, up = 1, upT = 1, played = 0, flip = 0, flipT = 0, p = 0, intro = 0, drop = 0, dropT = 0, armed = false, stopAuto = false;
   const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
   const q = (s) => root.querySelector(s);
-  function dress(i) { labelMat.map = labels[i]; labelMat.needsUpdate = true; vinyl.uniforms.uCol.value.set(RECORDS[i][5]); art.map = art.emissiveMap = covers[i]; art.needsUpdate = true; }
-  function say(i) { const [name, sub, , url] = RECORDS[i], a = q('.np-link'); q('.np-link b').textContent = name; q('.np-link span').textContent = sub; a.href = url; a.target = url[0] === '/' ? '' : '_blank'; if (words) words.style.transform = `translateY(${(-i * 1.12).toFixed(2)}em)`; }
+  function dress(i) { coverOf((i + 1) % RECORDS.length); labelMat.map = labelOf(i); labelMat.needsUpdate = true; vinyl.uniforms.uCol.value.set(RECORDS[i][5]); art.map = art.emissiveMap = coverOf(i); art.needsUpdate = true; }
+  function say(i) { const [name, sub, , url] = RECORDS[i], a = q('.np-link'); q('.np-link b').textContent = name; q('.np-link span').textContent = sub; a.href = url; a.target = url[0] === '/' ? '' : '_blank'; if (words) words.style.transform = `translateY(${(-(i % 5) * 1.12).toFixed(2)}em)`; }
   async function play(i, first) {
     if (busy) return; busy = true; const n = RECORDS.length; cur = (i + n) % n;
     if (!first) { upT = 1; await wait(260); thT = REST; await wait(520); dropT = 1; flipT += 1; await wait(330); }
@@ -131,13 +138,13 @@ export async function createTurntable(root, words) {
   const ray = new THREE.Raycaster(), m2 = new THREE.Vector2(), c3 = new THREE.Vector3(), mouse = new THREE.Vector2(); let grab = null, rot = 0;
   const hit = (e, o) => { const b = canvas.getBoundingClientRect(); m2.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(m2, camera); return ray.intersectObject(o, true)[0]; };
   const angle = (e) => { const h = hit(e, disc); if (!h) return null; const l = plate.parent.worldToLocal(h.point.clone()); return Math.atan2(l.z - plate.position.z, l.x - plate.position.x); };
-  pad.addEventListener('pointerdown', (e) => { const a = angle(e); if (a === null) { if (hit(e, sleeve)) tap = [e.clientX, e.clientY]; return; } grab = { a, t: performance.now() }; speed = 0; pad.setPointerCapture(e.pointerId); pad.classList.add('grab'); });
+  pad.addEventListener('pointerdown', (e) => { const a = angle(e); if (a === null) { if (hit(e, sleeve)) tap = [e.clientX, e.clientY]; return; } grab = { a, t: performance.now() }; speed = 0; scratch.start(); pad.setPointerCapture(e.pointerId); pad.classList.add('grab'); });
   pad.addEventListener('pointermove', (e) => {
     const b = canvas.getBoundingClientRect(); mouse.set(((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1);
-    if (!grab) return; const a = angle(e); if (a === null) return; let d = a - grab.a; d = Math.atan2(Math.sin(d), Math.cos(d)); const now = performance.now(); rot -= d; speed = Math.max(-26, Math.min(26, d / Math.max((now - grab.t) / 1000, 0.008))); grab.a = a; grab.t = now;
+    if (!grab) return; const a = angle(e); if (a === null) return; let d = a - grab.a; d = Math.atan2(Math.sin(d), Math.cos(d)); const now = performance.now(); rot -= d; speed = Math.max(-26, Math.min(26, d / Math.max((now - grab.t) / 1000, 0.008))); grab.a = a; grab.t = now; scratch.move(speed);
   });
   let tap = null; pad.addEventListener('click', (e) => { if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 8) q('.np-link').click(); tap = null; });
-  const free = () => { grab = null; pad.classList.remove('grab'); }; pad.addEventListener('pointerup', free); pad.addEventListener('pointercancel', free);
+  const free = () => { grab = null; scratch.stop(); pad.classList.remove('grab'); }; pad.addEventListener('pointerup', free); pad.addEventListener('pointercancel', free);
 
   const camA = new THREE.Vector3(), camB = new THREE.Vector3(), lookA = new THREE.Vector3(), lookB = new THREE.Vector3(), look = new THREE.Vector3(); let dist = 1;
   // En celular el lienzo ocupa toda la pantalla y el plato en reposo se dibuja dentro de la franja central

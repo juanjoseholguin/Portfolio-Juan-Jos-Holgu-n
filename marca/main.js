@@ -3,6 +3,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const firstSentence = (t, max) => { t = String(t || 'Open the case study on Behance.').replace(/\s+/g, ' ').trim(); const m = /[.!?](\s|$)/g; let r; while ((r = m.exec(t))) { if (r.index >= 40) return t.slice(0, r.index + 1).slice(0, max); } return t.length > max ? t.slice(0, max - 1).trimEnd() + '…' : t; };
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 scrollTo(0, 0);
+import { wake, play, muted, setMuted, onMute } from './sfx.js';
 const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 const $ = (s, el = document) => el.querySelector(s);
@@ -19,7 +20,7 @@ async function loadProjects() {
   return (data.projects || [])
     .filter((p) => !hidden.has(String(p.id)))
     .map((p) => ({ ...p, ...profile.projectCopy?.[p.id] }))
-    .map((p) => ({ ...p, name: String(p.name).replace(/\s\?\s/g, ' · '), cover: '/' + String(p.cover).replace(/^\//, '') }))
+    .map((p) => ({ ...p, name: String(p.name).replace(/\s\?\s/g, ' · '), cover: '/' + String(p.cover).replace(/^\//, '') + (p.coverKey && !/\?/.test(p.cover) ? `?v=${p.coverKey.slice(0, 6)}` : '') }))
     .map((p) => ({ ...p, description: p.description || `${p.name.split(/[·|:]/)[0].trim()}: a design project from first concept to final visuals. See the full process on Behance.` }));
 }
 const projectsReady = loadProjects().catch(() => []);
@@ -89,12 +90,14 @@ $$('.hero-name span').forEach((s, i) => s.style.setProperty('--i', i));
 
 // Posiciones guardadas (sin medir en cada cuadro)
 const hero = $('[data-hero]'), work = $('[data-tunnel]'), city = $('[data-city]');
-const lines = $$('.line');
-const sk = document.querySelector('[data-sketch]'), skPaths = sk ? [...sk.querySelectorAll('.d')] : [];
+// Frases que corren solas: cada una se repite para que la vuelta no se note
+$$('.line').forEach((l) => { const g = l.innerHTML; l.innerHTML = [0, 1, 2, 3].map((i) => `<div${i ? ' aria-hidden="true"' : ''}>${g}</div>`).join(''); });
+const sk = document.querySelector('[data-sketch]'); let desk = null;
+if (sk) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); import('./sketch.js').then((m) => { desk = m.createSketch(sk); desk.progress(clamp((scrollY - M.sk) / (M.skH - M.vh))); }).catch((err) => console.warn('sketch', err)); }, { rootMargin: '150% 0px' }).observe(sk);
 let M = {};
 const top = (el) => el.getBoundingClientRect().top + scrollY;
 function measure() {
-  M = { vh: innerHeight, vw: innerWidth, hero: top(hero), heroH: hero.offsetHeight, work: top(work), workH: work.offsetHeight, city: top(city), cityH: city.offsetHeight, lines: lines.map((l) => top(l)), sk: sk ? top(sk) : 0, skH: sk ? sk.offsetHeight : 0 };
+  M = { vh: innerHeight, vw: innerWidth, hero: top(hero), heroH: hero.offsetHeight, work: top(work), workH: work.offsetHeight, city: top(city), cityH: city.offsetHeight, sk: sk ? top(sk) : 0, skH: sk ? sk.offsetHeight : 0 };
 }
 measure();
 addEventListener('resize', measure);
@@ -185,16 +188,11 @@ function frame(t) {
   sy += diff * (reduced ? 1 : 0.14);
   const y = sy, vh = M.vh;
   heroFrame(reduced ? 0 : clamp((y - M.hero) / (M.heroH - vh)));
-  lines.forEach((l, i) => {
-    if (y + vh < M.lines[i] - 200 || y > M.lines[i] + 400) return;
-    const rel = clamp((y + vh - M.lines[i]) / (vh * 2));
-    l.style.transform = `translateX(${(Number(l.dataset.speed) * (rel - 0.5) * 40) - (Number(l.dataset.speed) > 0 ? 30 : 10)}%)`;
-  });
   if (lastIdx < 0 || (y + vh > M.work - 200 && y < M.work + M.workH + 200)) tunnelFrame(clamp((y - M.work) / (M.workH - vh)));
   if (cityApi && y + vh > M.city && y < M.city + M.cityH) cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 13)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
-  if (sk && y + vh > M.sk && y < M.sk + M.skH) { const k = clamp((y - M.sk) / (M.skH - vh)); skPaths.forEach((p, i) => (p.style.strokeDashoffset = (1400 * (1 - clamp((k - i * 0.07) / 0.45))).toFixed(1))); sk.classList.toggle('in', k > 0.82); }
+  if (desk && y + vh > M.sk && y < M.sk + M.skH) desk.progress(clamp((y - M.sk) / (M.skH - vh)));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -250,6 +248,11 @@ const syncMode = () => { const on = document.documentElement.classList.contains(
 syncMode();
 modeBtn.addEventListener('click', () => { const on = document.documentElement.classList.toggle('dark'); syncMode(); try { localStorage.setItem('dark', on ? '1' : '0'); } catch {} });
 
+// Sonido: un solo botón apaga los efectos y el televisor
+const soundBtn = $('.sound');
+onMute((m) => { soundBtn.setAttribute('aria-checked', !m); soundBtn.title = m ? 'Sound off' : 'Sound on'; });
+soundBtn.addEventListener('click', () => setMuted(!muted()));
+
 // Lista de servicios: imagen que sigue al cursor
 
 // Toggles
@@ -275,11 +278,12 @@ projectsReady.then((all) => {
     const v = cur + mod(s - cur + n / 2, n) - n / 2, off = Math.abs(v - cur); c.tabIndex = off < 2 ? 0 : -1; if (put[s] === v || off > 4) return;
     put[s] = v; const p = list[mod(v, N)]; c.firstChild.src = p.cover; c.setAttribute('aria-label', p.name);
   });
+  let touched = -1e4; const touch = () => { touched = performance.now(); wake(); }; // al girar sola no suena
   const go = (d) => { target = Math.round(target / STEP) * STEP - d * STEP; idle = 0; };
-  $('.rl-prev', rl).addEventListener('click', () => go(-1));
-  $('.rl-next', rl).addEventListener('click', () => go(1));
-  stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, t: target }; moved = false; idle = 0; });
-  addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; target = drag.t + dx * 0.12; });
+  $('.rl-prev', rl).addEventListener('click', () => { touch(); go(-1); });
+  $('.rl-next', rl).addEventListener('click', () => { touch(); go(1); });
+  stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, t: target }; moved = false; idle = 0; touch(); });
+  addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; touched = performance.now(); target = drag.t + dx * 0.12; });
   addEventListener('pointerup', () => { if (drag) { target = Math.round(target / STEP) * STEP; drag = null; } });
   const zoom = $('.rl-zoom');
   const openZoom = (p) => { $('img', zoom).src = p.cover; $('b', zoom).textContent = p.name; $('p', zoom).textContent = p.description || ''; $('a', zoom).href = p.url; zoom.hidden = false; $('.rl-close', zoom).focus(); };
@@ -290,7 +294,7 @@ projectsReady.then((all) => {
   cards.forEach((c, s) => {
     const act = () => {
       if (moved) return;
-      const cur = at(target), d = mod(s - cur + n / 2, n) - n / 2; if (!d) return openZoom(list[mod(cur, N)]); go(d);
+      const cur = at(target), d = mod(s - cur + n / 2, n) - n / 2; if (!d) return openZoom(list[mod(cur, N)]); touch(); go(d);
     };
     c.addEventListener('click', act);
     c.addEventListener('keydown', (e) => { if (e.key === 'Enter') act(); });
@@ -304,7 +308,7 @@ projectsReady.then((all) => {
       ang += (target - ang) * 0.09;
       cards.forEach((c, i) => { const a = i * STEP + ang; c.style.transform = `rotate(${a}deg) translateY(${-R}px)`; });
       const v = at(ang);
-      if (v !== last) { last = v; place(v); const k = mod(v, N); cards.forEach((c, i) => c.classList.toggle('cur', i === mod(v, n))); $('b', info).textContent = list[k].name; $('p', info).textContent = short(list[k]); $('.rl-count', info).textContent = `${k + 1} of ${N}`; }
+      if (v !== last) { if (last !== null && performance.now() - touched < 1500) play('tick'); last = v; place(v); const k = mod(v, N); cards.forEach((c, i) => c.classList.toggle('cur', i === mod(v, n))); $('b', info).textContent = list[k].name; $('p', info).textContent = short(list[k]); $('.rl-count', info).textContent = `${k + 1} of ${N}`; }
     }
     requestAnimationFrame(tick);
   };
@@ -335,13 +339,13 @@ const tv = $('[data-tv]');
 if (tv) {
   const vid = $('.tv-video', tv), osd = $('.osd', tv), rec = $('.rec', tv);
   let vol = 3, osdT;
-  vid.volume = vol / 4;
+  vid.volume = vol / 4; onMute((m) => { vid.muted = m || vol === 0; });
   const flashOsd = (t) => { osd.textContent = t; osd.classList.add('on'); clearTimeout(osdT); osdT = setTimeout(() => osd.classList.remove('on'), 1400); };
   const sync = () => { const on = !vid.paused && !vid.ended; tv.classList.toggle('playing', on); rec.textContent = on ? '● PLAYING · CH 03' : vid.ended ? '↺ PLAY AGAIN' : '❚❚ PAUSED'; };
   ['play', 'pause', 'ended'].forEach((ev) => vid.addEventListener(ev, sync));
   $('.screen', tv).addEventListener('click', () => { if (vid.paused || vid.ended) vid.play().catch(() => {}); else vid.pause(); });
   $('.dial', tv).addEventListener('click', (e) => { e.currentTarget.style.rotate = `${(parseFloat(e.currentTarget.style.rotate) || 0) + 60}deg`; if (vid.duration) { vid.currentTime = (vid.currentTime + 10) % vid.duration; flashOsd(`+10 s · ${Math.floor(vid.currentTime)} s`); } });
-  $('.dial.d2', tv).addEventListener('click', (e) => { vol = (vol + 1) % 5; vid.volume = vol / 4; vid.muted = vol === 0; e.currentTarget.style.rotate = `${vol * 60}deg`; flashOsd('VOL ' + '▮'.repeat(vol) + '▯'.repeat(4 - vol)); });
+  $('.dial.d2', tv).addEventListener('click', (e) => { vol = (vol + 1) % 5; vid.volume = vol / 4; vid.muted = vol === 0 || muted(); e.currentTarget.style.rotate = `${vol * 60}deg`; flashOsd('VOL ' + '▮'.repeat(vol) + '▯'.repeat(4 - vol)); });
   new IntersectionObserver(([en]) => { if (!en.isIntersecting && !vid.paused) vid.pause(); }).observe(tv);
   const near = new IntersectionObserver(([en]) => { if (en.isIntersecting) { vid.preload = 'metadata'; near.disconnect(); } }, { rootMargin: '900px' }); near.observe(tv);
 }
@@ -372,7 +376,7 @@ const sp = $('.scroll-progress');
 if (sp && !CSS.supports('animation-timeline: scroll()')) { let full = 1; const upd = () => sp.style.setProperty('--sp', (scrollY / full).toFixed(4)); new ResizeObserver(() => { full = Math.max(1, document.documentElement.scrollHeight - innerHeight); upd(); }).observe(document.body); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
-const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.vinyl canvas, .vinyl-pad', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
+const LABELS = [['.sk-tools, .sk-play', ''], ['.sk-pin', 'Draw'], ['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.vinyl canvas, .vinyl-pad', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
 const clabel = $('.cursor-label');
 document.addEventListener('pointerover', (e) => {
   const hit = LABELS.find(([sel]) => e.target.closest(sel));
