@@ -700,8 +700,8 @@ nav .mode.tgl { padding: 3px 10px 3px 3px; font-size: 0.7rem; }
 .mail { font-size: clamp(1.2rem, 3.2vw, 2.6rem) !important; }
 .big-logo { background: linear-gradient(90deg, currentColor 0 50%, #ff7a1a 50%) 100% 0 / 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; }
 .big-logo .i svg { fill: #ff7a1a !important; }
-@media (max-width: 860px) { .tv-sec { grid-template-columns: 1fr; } .hello { grid-template-columns: 1fr; } .city { height: 300vh !important; } }
-.city { height: 360vh; }
+@media (max-width: 860px) { .tv-sec { grid-template-columns: 1fr; } .hello { grid-template-columns: 1fr; } .city { height: 360vh !important; } }
+.city { height: 440vh; }
 .about { min-height: auto; padding-top: clamp(90px, 10vw, 140px); padding-bottom: clamp(90px, 10vw, 140px); }
 .about-side { grid-column: 1; grid-row: 1; justify-self: center; } .about-copy { grid-column: 2; grid-row: 1; position: relative; z-index: 2; }
 .st-text h2 { font-size: clamp(2.2rem, 5.8vw, 5.8rem); }
@@ -1196,8 +1196,8 @@ html.has-sky:not(.dark) .rl-btn { border-color: #16131f; color: #16131f; }
 html.has-sky:not(.dark) .rl-btn:hover { background: #16131f; color: #fff; }
 html.has-sky:not(.dark) .rl-pointer { fill: #5a3fc0; }
 .rl-count { display: block; margin-bottom: 6px; opacity: 0.75; font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-/* Las escenas con color propio son láminas redondeadas sobre el cielo, no cortes de lado a lado */
-.has-sky :is(.op, .od, .sketch, .tools-rail, .tv-sec, .city, .xp) { margin: clamp(12px, 1.2vw, 20px) clamp(8px, 1.2vw, 20px); border-radius: clamp(28px, 3.6vw, 60px); overflow: clip; }
+/* Las escenas con color propio van de lado a lado, sin dejar ver el cielo en los bordes */
+.has-sky :is(.op, .od, .sketch, .tools-rail, .tv-sec, .city, .xp) { margin: 0; border-radius: 0; overflow: clip; }
 .has-sky .op-head h2 { font-size: clamp(2.4rem, 7.8vw, 8rem); } @media (max-width: 860px) { .has-sky .op-head h2 { font-size: 15.2vw; } }
 /* Las tarjetas laterales se desvanecen por abajo en vez de cortarse */
 .has-sky .rl-stage { box-sizing: content-box; padding-bottom: 150px; margin-bottom: -150px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(0deg, transparent, #000 230px); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(0deg, transparent, #000 230px); mask-composite: intersect; }
@@ -1213,3 +1213,17 @@ html.has-sky:not(.dark) .hof-hint { color: #33304a; opacity: 1; }
 html.has-sky:not(.dark) .wcard:not(.cur) { filter: brightness(0.86) saturate(0.85); }
 @media (max-width: 860px) { html.has-sky:not(.dark) .hero-intro { background: rgb(255 255 255 / 0.62); } html.has-sky:not(.dark) .np, html.has-sky:not(.dark) .np-link { color: var(--ink); } }
 html.has-sky:not(.dark) .hero-title .words b { color: #4a2fb4 !important; -webkit-text-fill-color: #4a2fb4; background: none; }
+/* Tocadiscos: el lienzo cubre toda la portada, así no aparece un cuadro al acercarse */
+@media (min-width: 861px) { .vinyl { left: 0; width: 100%; pointer-events: none; } .has-sky .vinyl canvas, .vinyl canvas { pointer-events: none; -webkit-mask: linear-gradient(0deg, transparent, #000 14%); mask: linear-gradient(0deg, transparent, #000 14%); } .vinyl .np { pointer-events: auto; z-index: 2; } }
+.vinyl-pad { position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 60vw; pointer-events: auto; cursor: grab; touch-action: pan-y; } .vinyl-pad.grab { cursor: grabbing; }
+.tools-rail { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; } .has-sky .sk-pin { height: 100svh; }
+.ask-chips .ask-more { background: #16131f; color: #f6f0e4; } .ask-chips .ask-more:hover { background: #4a2fb4; }
+/* Casos y crema: también de borde a borde */
+.has-sky .cs { padding-left: 0; padding-right: 0; padding-bottom: 0; } .has-sky .cs > .big { padding: 0 var(--gutter); }
+.has-sky .cs-card { margin: 0; border-radius: 0; padding-left: var(--gutter); padding-right: var(--gutter); }
+@media (min-width: 861px) { .has-sky .cs-card { min-height: 100svh; padding-top: clamp(70px, 9svh, 110px); padding-bottom: clamp(50px, 7svh, 90px); } .tools-rail { padding: clamp(40px, 6svh, 76px) 0 clamp(30px, 4svh, 56px); } .tools-rail h2 { margin-bottom: clamp(22px, 4svh, 48px); } .rail-stage { height: clamp(280px, 48svh, 640px); } }
+.cream { margin: 0 calc(var(--gutter) * -1); } .cream-sign { border-radius: 0; } .cream-bar { padding-left: var(--gutter); padding-right: var(--gutter); }
+/* Ciudad sin 3D: las pantallas en cuadrícula */
+.city.flat { height: auto !important; } .city.flat .city-pin { position: relative; height: auto; padding: 100px var(--gutter) 90px; } .city.flat .city-ui { position: relative; left: 0; top: 0; }
+.city-flat { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 22px; margin-top: 44px; } .city-flat a { color: #fff; text-decoration: none; } .city-flat img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; } .city-flat b { display: block; margin-top: 10px; font-size: 1.15rem; } .city-flat a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) { .city-flat { grid-template-columns: 1fr 1fr; gap: 20px 12px; } }

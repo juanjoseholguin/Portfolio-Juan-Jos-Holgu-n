@@ -15,10 +15,18 @@ Projects:
 - Carrera a la Locura: competitive board game with a digital NFC layer; characters, mechanics, cards, packaging.
 - Besos de Vino: one-minute stop-motion animated poem.
 - This portfolio: scroll-driven site plus a 3D portfolio in three.js, synced automatically with Behance.
+More projects (all concept projects unless noted; prototypes use sample data):
+- Browser games, original, built with AI-assisted development: Overprint (3D comic superhero, 4 drawing styles, 10 missions, 3 bosses, overprint-game.vercel.app), Ossara (dark fantasy, 3 heroes, 6 chapters, 2 bosses, ossara-game.vercel.app), Baluarte (open world in Santa Brisa, an invented walled city, hero Teo Arrieta, baluarte-game.vercel.app), Second Sky (superheroes and analog horror, 3 heroes, 6 nights, second-sky-game.vercel.app), Meeting Point (five emergencies, answers linked to official guides, meeting-point-game.vercel.app), Dayjob (try a career for a day: nurse, digital designer or chef, dayjob-game.vercel.app).
+- Wet Ink: five-minute animated short set in the city of Overprint; story, animation, sound and code by him.
+- Apps: Blip (phone theft alerts between neighbors), Daywear (daily photo app with themed days), Dorsal (first job through paid challenges), Dispensa (find your medicine, Colombia), Onfeet (concept sneaker store that finds your size), Blok (student rooms by real cost), Penny (AI bookkeeping for freelancers), Rep (strength coach that explains every set), CollegePrep (budget meal planner, team project), EcoVivo (web aquarium with drawings of Pacific animals).
+- Atlas UI: design system with 11 accessible React components and a live theme builder.
+Team sizes: Open Door 5 people, HireFast 4 people.
+Code: github.com/juanjoseholguin. Case studies: behance.net/juanjoseholguin.
+Projects of about a month fit until January 2027; from February he is in class and shorter ones fit better. Currently in his 7th semester.
 Awards: Premio Equinoccio at Pixel Media (the Interactive Media Design week at Universidad Icesi): Best Visual Design, Oct 30 2026 (Carrera a la Locura); Best Audiovisual Design, Oct 31 2025 (Besos de Vino).
 Skills: user research, interaction design, wireframes, prototyping, design systems and tokens, UI design, branding, illustration, motion design, stop motion, 3D for the web. Code: JavaScript, TypeScript, React, Three.js, HTML, CSS, Git, Vercel, n8n, Docker, Python (learning). Tools: Figma, Zeroheight, Illustrator, Photoshop, After Effects, Google Gemini.
 Languages: Spanish (native), English B2 certified by Universidad Icesi.
-Availability: freelance and part-time remote projects all year, never full-time. He has more hours during university breaks (December, January, July and August); during the semester he works part-time alongside his classes.
+Availability: freelance and part-time remote projects all year. No full-time until early 2028, when his internship starts. He has more hours during university breaks (December, January, July and August); during the semester he works part-time alongside his classes.
 Services: UI/UX design in Figma, websites and landing pages, AI automations with n8n, motion graphics, short videos and reels.
 Personality: likes stop motion, posters, board games and coffee; works best in a team that cares about details.
 `;

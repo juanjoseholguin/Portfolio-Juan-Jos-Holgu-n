@@ -29,10 +29,10 @@ export async function createBadge(root) {
   m(face, glossy, 0, 0, 0.037); m(face, glossy, 0, 0, -0.037).rotation.y = Math.PI;
   m(new RoundedBoxGeometry(0.62, 0.13, 0.09, 3, 0.04), phys('#16130f', { roughness: 0.5 }), 0, CH / 2 - 0.13, 0); m(new THREE.TorusGeometry(0.15, 0.032, 14, 36), chrome, 0, CH / 2 + 0.06, 0); m(new THREE.CylinderGeometry(0.085, 0.085, 0.26, 24), chrome, 0, CH / 2 + 0.33, 0); m(new RoundedBoxGeometry(0.56, 0.16, 0.12, 3, 0.03), chrome, 0, CH / 2 + 0.52, 0);
 
-  const N = 9, TOP = 4.4, LEN = 0.36, pts = Array.from({ length: N }, (_, i) => ({ x: i * 0.06, y: TOP - i * LEN, z: 0, px: 0, py: TOP - i * LEN, pz: 0 })), HANG = CH / 2 + 0.58, c = { x: 0.9, y: TOP - (N - 1) * LEN - HANG, z: 0.3, px: 0.2, py: TOP - (N - 1) * LEN - HANG, pz: 0 };
+  const N = 9, TOP = 4.4, LEN = 0.36, UP = 0.72, pts = Array.from({ length: N }, (_, i) => ({ x: 0, y: TOP - i * LEN * UP, z: 0, px: 0, py: TOP - i * LEN * UP, pz: 0 })), HANG = CH / 2 + 0.58, c = { x: 0, y: TOP - (N - 1) * LEN * UP - HANG, z: 0, px: -0.007, py: TOP - (N - 1) * LEN * UP - HANG, pz: 0 }; // cae un poco y queda meciéndose de lado a lado
   const rg = new THREE.PlaneGeometry(1, 1, 1, 40), strap = new THREE.Mesh(rg, phys('#ffffff', { map: strapTex, roughness: 0.75, side: THREE.DoubleSide })); strap.frustumCulled = false; scene.add(strap); strapTex.repeat.set(1, 0.72);
   const key = new THREE.DirectionalLight('#fff4e2', 2.2); key.position.set(-3, 5, 7); scene.add(key);
-  let yaw = 0.5, vy = 0, grab = null; const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), v = new THREE.Vector3();
+  let yaw = 0.22, vy = 0, grab = null; const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), v = new THREE.Vector3();
   const at = (e) => { const b = canvas.getBoundingClientRect(); v2.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(v2, camera); const k = -ray.ray.origin.z / ray.ray.direction.z; return v.copy(ray.ray.origin).addScaledVector(ray.ray.direction, k); };
   canvas.addEventListener('pointerdown', (e) => { const q = at(e); if (!ray.intersectObject(card, true).length) return; grab = { dx: c.x - q.x, dy: c.y - q.y, tx: c.x, ty: c.y }; canvas.setPointerCapture(e.pointerId); canvas.classList.add('grab'); });
   canvas.addEventListener('pointermove', (e) => { if (!grab) return; const q = at(e); grab.tx = q.x + grab.dx; grab.ty = q.y + grab.dy; });

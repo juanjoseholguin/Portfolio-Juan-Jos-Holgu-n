@@ -98,7 +98,7 @@ new ResizeObserver(measure).observe(document.body);
 
 // Casco y lápiz: trayectoria con el scroll
 const heroPin = $('.hero-pin'), pupils = $$('.pupil');
-let deck = null; import('./turntable.js').then((m) => m.createTurntable($('[data-deck]'), $('.swap .words'))).then((d) => { deck = d; heroP = -1; });
+let deck = null; import('./turntable.js').then((m) => m.createTurntable($('[data-deck]'), $('.swap .words'))).then((d) => { deck = d; heroP = -1; }).catch((e) => { console.warn('deck', e); $('.swap .words').style.transform = 'none'; $$('.np button').forEach((b) => b.remove()); }); // sin 3D el título se lee completo
 let heroP = -1; function heroFrame(p) { if (p === heroP) return; heroP = p; deck?.progress(reduced ? 0 : p); heroPin.style.setProperty('--p', ease(p).toFixed(3)); }
 addEventListener('pointermove', (e) => {
   const dx = clamp((e.clientX / innerWidth - 0.7) * 2, -1, 1), dy = clamp((e.clientY / innerHeight - 0.3) * 2, -1, 1);
@@ -158,8 +158,16 @@ new IntersectionObserver(async ([e], o) => {
   if (!e.isIntersecting) return;
   o.disconnect();
   const [{ createCity }, list] = await Promise.all([import('./city.js'), projectsReady]);
-  queue(() => { cityApi = createCity($('.city-canvas'), list, $('.city-label')); return cityApi.ready; });
+  queue(() => { try { cityApi = createCity($('.city-canvas'), list, $('.city-label')); return cityApi.ready; } catch (e) { console.warn('city', e); flatCity(); } });
 }, { rootMargin: '250% 0px' }).observe(city);
+
+// Sin 3D la avenida se cambia por las mismas pantallas en fila
+function flatCity() {
+  const box = document.createElement('div'); box.className = 'city-flat';
+  box.innerHTML = [['overprint', '260453947', 'Overprint'], ['ossara', '260484853', 'Ossara'], ['baluarte', '260484921', 'Baluarte'], ['second-sky', '260484991', 'Second Sky'], ['meeting-point', '260448797', 'Meeting Point'], ['wet-ink', '260486039', 'Wet Ink, an animated short']].map(([f, id, n]) => `<a href="https://www.behance.net/gallery/${id}" target="_blank" rel="noopener"><img src="/video/city/${f}.jpg" alt="" loading="lazy" /><b>${n}</b></a>`).join('');
+  $('.city-hint').textContent = 'My games and a short film I animated. Click any of them to open it.';
+  city.classList.add('flat'); $('.city-canvas').remove(); $('.city-pin').append(box); measure();
+}
 
 // Bucle principal con scroll suavizado
 let sy = scrollY, lastY = scrollY;
@@ -179,7 +187,7 @@ function frame(t) {
     l.style.transform = `translateX(${(Number(l.dataset.speed) * (rel - 0.5) * 40) - (Number(l.dataset.speed) > 0 ? 30 : 10)}%)`;
   });
   if (lastIdx < 0 || (y + vh > M.work - 200 && y < M.work + M.workH + 200)) tunnelFrame(clamp((y - M.work) / (M.workH - vh)));
-  if (y + vh > M.city && y < M.city + M.cityH) cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 7)).toFixed(3);
+  if (cityApi && y + vh > M.city && y < M.city + M.cityH) cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 13)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
   if (sk && y + vh > M.sk && y < M.sk + M.skH) { const k = clamp((y - M.sk) / (M.skH - vh)); skPaths.forEach((p, i) => (p.style.strokeDashoffset = (1400 * (1 - clamp((k - i * 0.07) / 0.45))).toFixed(1))); sk.classList.toggle('in', k > 0.82); }
@@ -358,7 +366,7 @@ const sp = $('.scroll-progress');
 if (sp) { let full = 1; const upd = () => sp.style.setProperty('--sp', (scrollY / full).toFixed(4)); new ResizeObserver(() => { full = Math.max(1, document.documentElement.scrollHeight - innerHeight); upd(); }).observe(document.body); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
-const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.vinyl canvas', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
+const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.vinyl canvas, .vinyl-pad', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];
 const clabel = $('.cursor-label');
 document.addEventListener('pointerover', (e) => {
   const hit = LABELS.find(([sel]) => e.target.closest(sel));

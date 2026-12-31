@@ -1,4 +1,5 @@
-import { lite, fitRatio } from './stage.js';
+import { lite, fitRatio, calm } from './stage.js';
+import { adTex, titleTex, createPlane } from './cityads.js';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -91,8 +92,8 @@ export function createCity(canvas, projects, label) {
     return m;
   };
 
-  const count = 8;
-  const SPACING = 34;
+  const count = 11;
+  const SPACING = 27;
   const LENGTH = count * SPACING + 60;
 
   // Calle, andenes, líneas y cebras
@@ -192,49 +193,74 @@ export function createCity(canvas, projects, label) {
   const loader = new THREE.TextureLoader();
   const boards = [];
   const frameMat = std('#22212b', { roughness: 0.35, metalness: 0.85 });
-  const MSG = [null, ['2×', 'Premio Equinoccio', '#ffd400'], null, ['96.7', 'SUS on Open Door', '#7fd1ff'], null, ['OPEN', 'to work →', '#c9b5ff'], null, ['n8n', 'bots I built', '#ff7a45']];
-  const msgTex = ([a, b, bg]) => { const cv = document.createElement('canvas'); cv.width = 808; cv.height = 632; const x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 808, 632); x.fillStyle = '#111'; x.font = '900 190px Inter Tight, sans-serif'; x.textAlign = 'center'; x.fillText(a, 404, 340, 760); x.font = 'italic 110px Instrument Serif, serif'; x.fillText(b, 404, 480, 760); const t = new THREE.CanvasTexture(cv); return t; };
-  // Cada visita muestra otros proyectos: nunca los más recientes ni los de la visita pasada
+  // Pantallas con los juegos, anuncios propios y dos proyectos anteriores que cambian en cada visita
+  const BE = 'https://www.behance.net/gallery/', CLIPS = [['overprint', '260453947', 'Overprint', '#ff3db8'], ['ossara', '260484853', 'Ossara', '#ff9a4a'], ['baluarte', '260484921', 'Baluarte', '#ffd400'], ['second-sky', '260484991', 'Second Sky', '#7fd1ff'], ['meeting-point', '260448797', 'Meeting Point', '#5ee08a']];
+  const link = (id) => projects.find((p) => String(p.id) === id)?.url || BE + id;
+  const clip = (k) => { const [file, id, name, color] = CLIPS[k]; return { clip: file, url: link(id), title: name, color, name: `${name}, my game` }; };
+  const ad = (k, url, name) => ({ ad: k, url, name });
   let seen = []; try { seen = JSON.parse(localStorage.getItem('city') || '[]'); } catch {}
-  const names = new Set(projects.slice(0, 8).map((p) => p.name.slice(0, 6))), pool = projects.slice(8).filter((p) => !names.has(p.name.slice(0, 6)));
-  const mix = pool.map((p) => [Math.random() + (seen.includes(p.id) ? 1 : 0), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), pro = mix.slice(0, 6);
-  try { localStorage.setItem('city', JSON.stringify(pro.map((p) => p.id))); } catch {}
-  const list = [0, 1, 'm1', 2, 3, 'm5', 4, 5].map((k) => { if (typeof k === 'number') { const p = pro[k]; return p && { cover: p.cover, url: p.url, name: p.name }; } const m = MSG[+k[1]]; return { msg: m, url: m[0] === 'OPEN' ? '#contact' : '#awards', name: m[0] + ' ' + m[1] }; }).filter(Boolean);
+  const shown = new Set([...projects.slice(0, 8).map((p) => p.name.slice(0, 6)), ...CLIPS.map((c) => c[2].slice(0, 6)), 'Wet In']), pool = projects.slice(8).filter((p) => !shown.has(p.name.slice(0, 6)));
+  const pro = pool.map((p) => [Math.random() + (seen.includes(p.id) ? 1 : 0), p]).sort((a, b) => a[0] - b[0]).slice(0, 2).map(([, p]) => ({ cover: p.cover, url: p.url, name: p.name }));
+  try { localStorage.setItem('city', JSON.stringify(pro.map((p) => projects.find((o) => o.url === p.url)?.id))); } catch {}
+  const list = [clip(0), ad('award', '#awards', 'Two Premio Equinoccio awards'), clip(1), pro[0], ad('door', '#open-door', 'Open Door, 96.7 on the last usability test'), clip(2), clip(3), ad('open', '#contact', 'Open to work. Write to me'), pro[1], clip(4), ad('bots', link('259082025'), 'HireFast, a bot I built in n8n')].filter(Boolean);
+  // Cada video se carga y corre solo cuando la cámara está cerca; mientras tanto se ve una imagen fija
+  const screens = [];
+  function screen(file, color) {
+    const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none' }); video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    const still = loader.load(`/video/city/${file}.jpg`); still.colorSpace = THREE.SRGBColorSpace;
+    const film = new THREE.VideoTexture(video); film.colorSpace = THREE.SRGBColorSpace;
+    const poster = new THREE.MeshBasicMaterial({ map: still, color }), live = new THREE.MeshBasicMaterial({ map: film, color });
+    const s = { video, poster, live, file, z: 0, far: 70, face: null, on: false }; screens.push(s);
+    video.addEventListener('timeupdate', () => { if (s.face && s.face.material !== live) s.face.material = live; });
+    return s;
+  }
+  function runScreens(z) {
+    for (const s of screens) { const d = z - s.z, near = !calm && active && d > 2 && d < s.far; if (near === s.on) continue; s.on = near; if (near) { if (!s.video.src) s.video.src = `/video/city/${s.file}.mp4`; s.video.play().catch(() => {}); } else s.video.pause(); }
+  }
   list.forEach((p, i) => {
-    const s = i % 2 ? 1 : -1;
+    const s = i % 2 ? -1 : 1;
     const z = -14 - i * SPACING;
     const group = new THREE.Group();
     group.position.set(s * (ROAD + WALK + 0.5), 0, z);
     group.rotation.y = -s * 0.55;
-    const W = 13, H = W * 632 / 808, LIFT = 7.5;
+    const W = p.cover ? 12.4 : 14, H = p.cover ? W * 632 / 808 : p.clip ? W * 9 / 16 : W / 2, LIFT = p.cover ? 7 : 8.2;
     for (const px of [-W / 3, W / 3]) group.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, LIFT), frameMat, px, LIFT / 2, -0.3));
     group.add(mesh(new THREE.BoxGeometry(W + 0.8, H + 0.8, 0.5), frameMat, 0, LIFT + H / 2, -0.2));
-    const tex = p.cover ? loader.load(p.cover) : msgTex(p.msg);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, color: '#c4c4c4' }));
+    let mat; const scr = p.clip && screen(p.clip, '#e2e2e2');
+    if (scr) { mat = scr.poster; scr.z = z; } else { const tex = p.cover ? loader.load(p.cover) : adTex(p.ad); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; mat = new THREE.MeshBasicMaterial({ map: tex, color: p.cover ? '#c4c4c4' : '#d6d6d6' }); }
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), mat); if (scr) scr.face = face;
     face.position.set(0, LIFT + H / 2, 0.06);
     face.userData = { project: p, group };
     face.userData.live = true; group.add(face);
-    const neon = new THREE.Mesh(new THREE.BoxGeometry(W + 1.2, 0.15, 0.15), glowMat(['#21c55e', '#ff3db8', '#2f6bff', '#ffd400'][i % 4], 2.6));
-    neon.position.set(0, LIFT - 0.3, 0.3); group.add(neon);
+    if (!p.ad) { const neon = new THREE.Mesh(new THREE.BoxGeometry(W + 1.2, 0.15, 0.15), glowMat(p.color || ['#21c55e', '#ff3db8', '#2f6bff', '#ffd400'][i % 4], 2.6)); neon.position.set(0, LIFT - 0.3, 0.3); group.add(neon); }
+    // Marquesina con el nombre del juego, montada encima de la pantalla
+    if (p.clip) { const sign = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.72, W * 0.09), new THREE.MeshBasicMaterial({ map: titleTex(p.title, p.color) })); sign.position.set(0, LIFT + H + 1.12, 0.12); sign.userData.live = true; group.add(sign, mesh(new THREE.BoxGeometry(W * 0.72 + 0.3, W * 0.09 + 0.3, 0.3), frameMat, 0, LIFT + H + 1.12, -0.05)); }
+    // Los anuncios llevan pasarela con baranda y reflectores que los alumbran desde abajo
+    if (p.ad) {
+      group.add(mesh(new THREE.BoxGeometry(W + 0.8, 0.12, 1.5), frameMat, 0, LIFT - 0.75, 0.75));
+      for (const y of [0.05, 0.5]) group.add(mesh(new THREE.BoxGeometry(W + 0.8, 0.05, 0.05), frameMat, 0, LIFT - 0.65 + y, 1.48, false));
+      for (let k = 0; k <= 8; k++) group.add(mesh(new THREE.BoxGeometry(0.05, 0.55, 0.05), frameMat, (k / 8 - 0.5) * (W + 0.7), LIFT - 0.4, 1.48, false));
+      for (const px of [-W / 3, 0, W / 3]) { group.add(mesh(new THREE.BoxGeometry(0.5, 0.26, 0.34), frameMat, px, LIFT - 0.5, 1.2, false)); group.add(mesh(new THREE.BoxGeometry(0.4, 0.05, 0.24), glowMat('#fff0cc', 3), px, LIFT - 0.35, 1.18, false)); }
+    }
     // Lámparas sobre la valla
-    for (const px of [-W / 3, 0, W / 3]) group.add(mesh(new THREE.BoxGeometry(0.2, 0.2, 1.2), frameMat, px, LIFT + H + 0.5, 0.4, false));
+    if (p.cover) for (const px of [-W / 3, 0, W / 3]) group.add(mesh(new THREE.BoxGeometry(0.2, 0.2, 1.2), frameMat, px, LIFT + H + 0.5, 0.4, false));
     bake(group); scene.add(group);
     boards.push(face);
   });
 
-  // Valla gigante: Besos de Vino en stop motion
-  const bigVid = Object.assign(document.createElement('video'), { src: '/video/besos-de-vino.mp4', muted: true, loop: true, playsInline: true, preload: 'auto' });
-  bigVid.setAttribute('muted', ''); bigVid.setAttribute('playsinline', '');
-  const vtex = new THREE.VideoTexture(bigVid); vtex.colorSpace = THREE.SRGBColorSpace;
-  const bigMat = new THREE.MeshBasicMaterial({ map: vtex, color: '#cfcfcf' });
-  const big = new THREE.Mesh(new THREE.PlaneGeometry(26, 26 * 9 / 16), bigMat);
+  // Pantalla gigante al final de la avenida: Wet Ink, el corto animado
+  const end = screen('wet-ink', '#e2e2e2'); end.far = 130; end.z = 16 - LENGTH - 34;
+  const big = new THREE.Mesh(new THREE.PlaneGeometry(26, 26 * 9 / 16), end.poster); end.face = big;
+  big.userData.project = { url: link('260486039'), name: 'Wet Ink, my animated short' }; boards.push(big);
+  { const sign = new THREE.Mesh(new THREE.PlaneGeometry(17, 2.1), new THREE.MeshBasicMaterial({ map: titleTex('Wet Ink, an animated short', '#ff3db8') })); sign.position.set(0, 25.6, 16 - LENGTH - 33.9); sign.userData.live = true; scene.add(sign, mesh(new THREE.BoxGeometry(17.5, 2.5, 0.5), frameMat, 0, 25.6, 16 - LENGTH - 34.3)); }
   big.userData.live = true; big.position.set(0, 16, 16 - LENGTH - 34); scene.add(big);
   scene.add(mesh(new THREE.BoxGeometry(27.5, 26 * 9 / 16 + 1.5, 0.6), frameMat, 0, 16, 16 - LENGTH - 34.4));
   for (const px of [-8, 8]) scene.add(mesh(new THREE.BoxGeometry(0.6, 15, 0.6), frameMat, px, 7.5, 16 - LENGTH - 34.4));
-  new IntersectionObserver(([en]) => { if (en.isIntersecting) bigVid.play().catch(() => {}); else bigVid.pause(); }).observe(canvas);
 
   bake(scene);
+
+  // Avioneta con un aviso de tela: cruza el cielo por detrás de los edificios
+  const plane = createPlane(); scene.add(plane.group);
 
   // Gente caminando: cinco mallas instanciadas para todos
   const N = small ? 26 : 44, people = [];
@@ -295,7 +321,7 @@ export function createCity(canvas, projects, label) {
 
   // Cámara, puntero y clic
   let q = 0, qs = 0, active = false, mx = 0, my = 0;
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9, 9);
   let hovered = null;
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
@@ -331,7 +357,7 @@ export function createCity(canvas, projects, label) {
     sun.target.position.set(camera.position.x, 0, z - 20);
 
     sky.position.z = z; beacons.forEach((b, i) => (b.visible = (t * 0.7 + i * 0.37) % 1 < 0.55));
-    walk(t, dt);
+    walk(t, dt); plane.fly(t, z); if (small) plane.group.visible = qs > 0.075; runScreens(z);
     for (const c of cars) {
       c.car.position.z += c.dir * c.speed * dt;
       if (c.car.position.z > 30) c.car.position.z -= LENGTH + 60;
@@ -341,7 +367,7 @@ export function createCity(canvas, projects, label) {
     ray.setFromCamera(ndc, camera);
     const hit = ray.intersectObjects(boards)[0]?.object || null;
     if (hit !== hovered) {
-      hovered?.userData.group.scale.setScalar(1);
+      hovered?.userData.group?.scale.setScalar(1);
       hovered = hit;
       canvas.style.cursor = hit ? 'pointer' : '';
       canvas.classList.toggle('hot', !!hit);
@@ -349,7 +375,7 @@ export function createCity(canvas, projects, label) {
       if (hit) label.innerHTML = `${escapeHtml(hit.userData.project.name)}`;
     }
     if (hovered) {
-      hovered.userData.group.scale.lerp(v.set(1.06, 1.06, 1.06), 0.2);
+      hovered.userData.group?.scale.lerp(v.set(1.06, 1.06, 1.06), 0.2);
       hovered.getWorldPosition(v); v.y += 5.5; v.project(camera);
       label.style.left = `${(v.x * 0.5 + 0.5) * canvas.clientWidth}px`;
       label.style.top = `${(-v.y * 0.5 + 0.5) * canvas.clientHeight}px`;
@@ -375,7 +401,7 @@ export function createCity(canvas, projects, label) {
     progress(p, visible) {
       q = p;
       if (visible && !active) clock.getDelta();
-      active = visible;
+      const was = active; active = visible; if (was && !visible) runScreens(1e6);
     },
   };
 }

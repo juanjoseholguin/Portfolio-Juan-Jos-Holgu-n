@@ -16,7 +16,7 @@ const LINES = {
   sketch: 'Watch it draw itself as you scroll.',
   toolbox: 'Drop a coin, get a tool.',
   'tv-sec': 'Award-winning stop motion. Press play.',
-  city: 'Cali at night. Read the billboards.',
+  city: 'Cali at night. Those screens play his games.',
   awards: 'The hall of fame. Fancy, right?',
   ask: 'Ask me anything about Juan. I know it all.',
   contact: 'Your turn. Say hi to Juan!',
