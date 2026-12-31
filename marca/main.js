@@ -9,7 +9,6 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // Proyectos: los mismos datos en vivo que usa el portafolio 3D (se actualizan solos desde Behance).
-let wheelIds = [];
 async function loadProjects() {
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   const [data, profile] = await Promise.all([
@@ -17,7 +16,6 @@ async function loadProjects() {
     get('/data/profile.json').catch(() => ({})),
   ]);
   const hidden = new Set((profile.hiddenProjects || []).map(String));
-  wheelIds = (profile.wheelIds || []).map(String);
   return (data.projects || [])
     .filter((p) => !hidden.has(String(p.id)))
     .map((p) => ({ ...p, ...profile.projectCopy?.[p.id] }))
@@ -246,11 +244,11 @@ modeBtn.addEventListener('click', () => { const on = document.documentElement.cl
 $$('.toggles .tgl').forEach((t) => t.addEventListener('click', () => { const on = t.classList.toggle('on'); t.setAttribute('aria-checked', on); }));
 
 // Ruleta de proyectos: se gira arrastrando o con flechas, la página baja normal.
-// Hay 12 puestos y pasan todos los proyectos: los de atrás, que no se ven, se van cambiando. El orden sale de wheelIds (profile.json)
+// Hay 12 puestos y pasan todos los proyectos: los de atrás, que no se ven, se van cambiando. El orden es el del perfil de Behance.
 const rl = $('[data-roulette]');
 projectsReady.then((all) => {
   if (!rl || !all.length) return;
-  const rank = (p) => { const i = wheelIds.indexOf(String(p.id)); return i < 0 ? 999 : i; }, list = [...all].sort((a, b) => rank(a) - rank(b));
+  const list = all;
   const N = list.length, n = 12, STEP = 360 / n, mod = (a, b) => ((a % b) + b) % b, wheel = $('.wheel', rl), stage = $('.rl-stage', rl), info = $('.rl-info', rl);
   const short = (p) => firstSentence(p.description, 170);
   wheel.innerHTML = '<div class="wcard" role="button"><img alt="" /></div>'.repeat(n);
