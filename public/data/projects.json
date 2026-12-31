@@ -1,7 +1,16 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-31T21:04:14.441Z",
+  "syncedAt": "2026-12-31T23:39:29.438Z",
   "projects": [
+    {
+      "id": "260753811",
+      "name": "Blanco del Valle: a loud rebrand concept (unofficial)",
+      "url": "https://www.behance.net/gallery/260753811/Blanco-del-Valle-a-loud-rebrand-concept-%28unofficial%29",
+      "publishedOn": 1798753122,
+      "description": "A personal rebrand concept for Aguardiente Blanco del Valle, the anise spirit of Cali, Colombia. The letters climb and drop like El Valle, the flat land between two mountain ranges where the city sits. Four loud packs, four everyday bottles and four editions for local dates, plus a short trailer. Not affiliated with the brand or with Industria de Licores del Valle. Made with the help of artificial intelligence.",
+      "coverKey": "340743260753811.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "cover": "covers/260753811.webp"
+    },
     {
       "id": "260453947",
       "name": "Overprint, a 3D comic book game",
@@ -46,6 +55,15 @@
       "description": "A browser game that teaches the basic step of salsa caleña and then lets you dance to your own songs, on a made-up block, in an 80s salsa club or at the December street fair in Cali. Most salsa rests on the 4 and the 8. In Cali those counts get a small kick, and the whole game is built around it.",
       "coverKey": "d0e196260749275.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
       "cover": "covers/260749275.webp"
+    },
+    {
+      "id": "260754777",
+      "name": "mio, en clave. Rebranding conceptual del MIO de Cali",
+      "url": "https://www.behance.net/gallery/260754777/mio-en-clave-Rebranding-conceptual-del-MIO-de-Cali",
+      "publishedOn": 1798757034,
+      "description": "Concepto personal, no oficial, de marca, buses, estaciones, tarjeta y app para el MIO. La palabra \"mio\" tiene cinco trazos y la clave de la salsa tiene cinco golpes. De ahí sale todo, incluida una app que te avisa en el bolsillo cuándo bajarte para que no saques el celular. Sin relación con el MIO, Metro Cali ni la Alcaldía de Cali.\n\nEnglish: An unofficial concept rebrand of MIO, the bus rapid transit system in Cali, Colombia. The word \"mio\" has five strokes and salsa's clave has five beats, so the same 3-2 pattern shapes the logo, bus doors, stations and app. In a 2025 city survey, 59% of respondents said they avoid using their phone on the trip, so the app vibrates in your pocket: three taps to get ready, two to get off. Made with the help of artificial intelligence. Not affiliated with MIO, Metro Cali or the City of Cali.",
+      "coverKey": "7f2412260754777.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "cover": "covers/260754777.webp"
     },
     {
       "id": "260486039",
@@ -97,24 +115,6 @@
       "coverKey": "78a9bf258404671.Y3JvcCwxMzM0LDEwNDMsMzksMTY.png"
     },
     {
-      "id": "260083259",
-      "name": "Rep ? A Strength Coach That Explains Every Set",
-      "url": "https://www.behance.net/gallery/260083259/Rep-A-Strength-Coach-That-Explains-Every-Set",
-      "publishedOn": 1797466986,
-      "description": "Rep is a strength training app that works like a coach who explains every set. Most fitness apps only log sets and reps. Rep adjusts your next weight based on how the last set went and how hard it felt, and tells you why that number makes sense.\n\nIt brings together workout tracking, adaptive load changes and an AI coach you can ask questions, so training alone feels less like guessing.\n\nLive demo: https://rep-coach-eight.vercel.app",
-      "cover": "covers/260083259.webp",
-      "coverKey": "58c962260083259.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
-    },
-    {
-      "id": "260633735",
-      "name": "Blip, phone theft alerts between neighbors",
-      "url": "https://www.behance.net/gallery/260633735/Blip-phone-theft-alerts-between-neighbors",
-      "publishedOn": 1798544735,
-      "description": "A design project: Blip, phone theft alerts between neighbors, from research and concept to final interface. See the full process on Behance.",
-      "cover": "covers/260633735.webp",
-      "coverKey": "6bac01260633735.Y3JvcCwyNjg0LDIxMDAsNTksMA.jpg"
-    },
-    {
       "id": "260730263",
       "name": "Doomtoll - Dark Fantasy Action Game",
       "url": "https://www.behance.net/gallery/260730263/Doomtoll-Dark-Fantasy-Action-Game",
@@ -142,6 +142,15 @@
       "coverKey": "08893f260484853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
+      "id": "260633735",
+      "name": "Blip, phone theft alerts between neighbors",
+      "url": "https://www.behance.net/gallery/260633735/Blip-phone-theft-alerts-between-neighbors",
+      "publishedOn": 1798544735,
+      "description": "A design project: Blip, phone theft alerts between neighbors, from research and concept to final interface. See the full process on Behance.",
+      "cover": "covers/260633735.webp",
+      "coverKey": "6bac01260633735.Y3JvcCwyNjg0LDIxMDAsNTksMA.jpg"
+    },
+    {
       "id": "260484921",
       "name": "Baluarte, an open world game in a walled city",
       "url": "https://www.behance.net/gallery/260484921/Baluarte-an-open-world-game-in-a-walled-city",
@@ -149,6 +158,15 @@
       "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
       "cover": "covers/260484921.webp",
       "coverKey": "f62d8b260484921.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "260083259",
+      "name": "Rep ? A Strength Coach That Explains Every Set",
+      "url": "https://www.behance.net/gallery/260083259/Rep-A-Strength-Coach-That-Explains-Every-Set",
+      "publishedOn": 1797466986,
+      "description": "Rep is a strength training app that works like a coach who explains every set. Most fitness apps only log sets and reps. Rep adjusts your next weight based on how the last set went and how hard it felt, and tells you why that number makes sense.\n\nIt brings together workout tracking, adaptive load changes and an AI coach you can ask questions, so training alone feels less like guessing.\n\nLive demo: https://rep-coach-eight.vercel.app",
+      "cover": "covers/260083259.webp",
+      "coverKey": "58c962260083259.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "259082025",
