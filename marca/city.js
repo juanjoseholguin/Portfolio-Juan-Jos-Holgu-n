@@ -95,7 +95,7 @@ export async function createCity(canvas, projects, label) {
     return m;
   };
 
-  const count = 11;
+  const count = 7;
   const SPACING = 27;
   const LENGTH = count * SPACING + 60;
 
@@ -199,16 +199,12 @@ export async function createCity(canvas, projects, label) {
   const loader = new THREE.TextureLoader();
   const boards = [];
   const frameMat = std('#22212b', { roughness: 0.35, metalness: 0.85 });
-  // Pantallas con los juegos, anuncios propios y dos proyectos anteriores que cambian en cada visita
-  const BE = 'https://www.behance.net/gallery/', CLIPS = [['overprint', '260453947', 'Overprint', '#ff3db8'], ['ossara', '260484853', 'Ossara', '#ff9a4a'], ['baluarte', '260484921', 'Baluarte', '#ffd400'], ['second-sky', '260484991', 'Second Sky', '#7fd1ff'], ['meeting-point', '260448797', 'Meeting Point', '#5ee08a']];
+  // Pantallas con los juegos, y anuncios propios
+  const BE = 'https://www.behance.net/gallery/', CLIPS = [['ossara', '260484853', 'Ossara', '#ff9a4a'], ['baluarte', '260484921', 'Baluarte', '#ffd400'], ['second-sky', '260484991', 'Second Sky', '#7fd1ff'], ['meeting-point', '260448797', 'Meeting Point', '#5ee08a']];
   const link = (id) => projects.find((p) => String(p.id) === id)?.url || BE + id;
   const clip = (k) => { const [file, id, name, color] = CLIPS[k]; return { clip: file, url: link(id), title: name, color, name: `${name}, my game` }; };
   const ad = (k, url, name) => ({ ad: k, url, name });
-  let seen = []; try { seen = JSON.parse(localStorage.getItem('city') || '[]'); } catch {}
-  const shown = new Set([...projects.slice(0, 8).map((p) => p.name.slice(0, 6)), ...CLIPS.map((c) => c[2].slice(0, 6)), 'Wet In']), pool = projects.slice(8).filter((p) => !shown.has(p.name.slice(0, 6)));
-  const pro = pool.map((p) => [Math.random() + (seen.includes(p.id) ? 1 : 0), p]).sort((a, b) => a[0] - b[0]).slice(0, 2).map(([, p]) => ({ cover: p.cover, url: p.url, name: p.name }));
-  try { localStorage.setItem('city', JSON.stringify(pro.map((p) => projects.find((o) => o.url === p.url)?.id))); } catch {}
-  const list = [clip(0), ad('award', '#awards', 'Two Premio Equinoccio awards'), clip(1), pro[0], ad('door', '#open-door', 'Open Door, 96.7 on the last usability test'), clip(2), clip(3), ad('open', '#contact', 'Open to work. Write to me'), pro[1], clip(4), ad('bots', link('259082025'), 'HireFast, a bot I built in n8n')].filter(Boolean);
+  const list = [clip(0), ad('build', '#tools', 'I design it and I code it'), clip(1), ad('open', '#contact', 'Open to work. Write to me'), clip(2), ad('glitch', '#ask', 'Ask Glitch about me'), clip(3)];
   // Cada video se carga y corre solo cuando la cámara está cerca; mientras tanto se ve una imagen fija
   const screens = [];
   function screen(file, color) {

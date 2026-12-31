@@ -700,8 +700,8 @@ nav .mode.tgl { padding: 3px 10px 3px 3px; font-size: 0.7rem; }
 .mail { font-size: clamp(1.2rem, 3.2vw, 2.6rem) !important; }
 .big-logo { background: linear-gradient(90deg, currentColor 0 50%, #ff7a1a 50%) 100% 0 / 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; }
 .big-logo .i svg { fill: #ff7a1a !important; }
-@media (max-width: 860px) { .tv-sec { grid-template-columns: 1fr; } .hello { grid-template-columns: 1fr; } .city { height: 360vh !important; } }
-.city { height: 440vh; }
+@media (max-width: 860px) { .tv-sec { grid-template-columns: 1fr; } .hello { grid-template-columns: 1fr; } .city { height: 280vh !important; } }
+.city { height: 330vh; }
 .about { min-height: auto; padding-top: clamp(90px, 10vw, 140px); padding-bottom: clamp(90px, 10vw, 140px); }
 .about-side { grid-column: 1; grid-row: 1; justify-self: center; } .about-copy { grid-column: 2; grid-row: 1; position: relative; z-index: 2; }
 .st-text h2 { font-size: clamp(2.2rem, 5.8vw, 5.8rem); }

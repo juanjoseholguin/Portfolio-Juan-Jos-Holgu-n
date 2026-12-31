@@ -165,7 +165,7 @@ new IntersectionObserver(async ([e], o) => {
 // Sin 3D la avenida se cambia por las mismas pantallas en fila
 function flatCity() {
   const box = document.createElement('div'); box.className = 'city-flat';
-  box.innerHTML = [['overprint', '260453947', 'Overprint'], ['ossara', '260484853', 'Ossara'], ['baluarte', '260484921', 'Baluarte'], ['second-sky', '260484991', 'Second Sky'], ['meeting-point', '260448797', 'Meeting Point'], ['wet-ink', '260486039', 'Wet Ink, an animated short']].map(([f, id, n]) => `<a href="https://www.behance.net/gallery/${id}" target="_blank" rel="noopener"><img src="/video/city/${f}.jpg" alt="" loading="lazy" /><b>${n}</b></a>`).join('');
+  box.innerHTML = [['ossara', '260484853', 'Ossara'], ['baluarte', '260484921', 'Baluarte'], ['second-sky', '260484991', 'Second Sky'], ['meeting-point', '260448797', 'Meeting Point'], ['wet-ink', '260486039', 'Wet Ink, an animated short']].map(([f, id, n]) => `<a href="https://www.behance.net/gallery/${id}" target="_blank" rel="noopener"><img src="/video/city/${f}.jpg" alt="" loading="lazy" /><b>${n}</b></a>`).join('');
   $('.city-hint').textContent = 'My games and a short film I animated. Click any of them to open it.';
   city.classList.add('flat'); $('.city-canvas').remove(); $('.city-pin').append(box); measure();
 }
@@ -254,10 +254,12 @@ $$('.toggles .tgl').forEach((t) => t.addEventListener('click', () => { const on 
 
 // Ruleta de proyectos: se gira arrastrando o con flechas, la página baja normal.
 // Hay 12 puestos y pasan todos los proyectos: los de atrás, que no se ven, se van cambiando. El orden es el del perfil de Behance.
+// Proyectos que ya tienen su propia sección: la rueda muestra solo los demás
+const ELSEWHERE = new Set(['259286577', '260453947', '259082025', '258911583', '256507675', '221578125', '260484853', '260484921', '260484991', '260448797', '260486039']);
 const rl = $('[data-roulette]');
 projectsReady.then((all) => {
   if (!rl || !all.length) return;
-  const list = all;
+  const list = all.filter((p) => !ELSEWHERE.has(String(p.id))); if (!list.length) return;
   const N = list.length, n = 12, STEP = 360 / n, mod = (a, b) => ((a % b) + b) % b, wheel = $('.wheel', rl), stage = $('.rl-stage', rl), info = $('.rl-info', rl);
   const short = (p) => firstSentence(p.description, 170);
   wheel.innerHTML = '<div class="wcard" role="button"><img alt="" /></div>'.repeat(n);

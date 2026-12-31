@@ -8,30 +8,21 @@ const fit = (x, text, size, max, weight = 800, family = DISP) => { do { x.font =
 const shape = (x, pts, color) => { x.fillStyle = color; x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fill(); };
 
 const ADS = {
-  // Dos medallas grandes que se salen del borde
-  award(x, W, H) {
-    x.fillStyle = '#ffc400'; x.fillRect(0, 0, W, H);
-    const medal = (cx, cy, r, disc, ink, year) => {
-      shape(x, [[cx - r * 0.62, cy - r * 0.3], [cx - r * 1.05, -40], [cx - r * 0.3, -40], [cx + r * 0.1, cy - r * 0.6]], '#d4230f'); shape(x, [[cx + r * 0.62, cy - r * 0.3], [cx + r * 1.05, -40], [cx + r * 0.3, -40], [cx - r * 0.1, cy - r * 0.6]], '#a3160a');
-      x.fillStyle = disc; x.beginPath(); for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, k = i % 2 ? r : r * 0.93; x.lineTo(cx + Math.cos(a) * k, cy + Math.sin(a) * k); } x.fill();
-      x.lineWidth = 7; x.strokeStyle = ink; x.beginPath(); x.arc(cx, cy, r * 0.78, 0, 7); x.stroke();
-      x.fillStyle = ink; x.textAlign = 'center'; x.font = `800 ${r * 0.56}px ${DISP}`; x.fillText(year, cx, cy + r * 0.2);
-    };
-    medal(925, 430, 172, '#fff6d8', '#16130f', '2025'); medal(1238, 330, 172, '#16130f', '#ffc400', '2026');
-    x.fillStyle = '#16130f'; x.textAlign = 'left'; x.font = `800 172px ${DISP}`; x.fillText('Two', 70, 230); x.fillText('awards', 70, 385);
-    x.font = `600 46px ${SANS}`; x.fillText('Premio Equinoccio', 76, 490); x.fillText('Best Visual Design', 76, 552); x.fillText('Best Audiovisual Design', 76, 614);
+  // La misma pantalla dos veces: a lápiz y ya programada
+  build(x, W, H) {
+    x.fillStyle = '#f4efe2'; x.fillRect(0, 0, W, H); shape(x, [[760, 0], [W, 0], [W, H], [640, H]], '#1f4bff');
+    const ui = (draw) => { draw(0, 0, 470, 330, 26); draw(34, 34, 150, 150, 18); draw(214, 44, 220, 34, 10); draw(214, 100, 160, 26, 10); draw(34, 222, 400, 74, 37); };
+    x.save(); x.translate(110, 300); x.rotate(-0.03); x.strokeStyle = '#2a2a2e'; x.lineWidth = 7; x.lineCap = 'round';
+    ui((a, b, w, h) => { x.beginPath(); for (const [k, l] of [[-9, 4], [6, -5]]) { x.moveTo(a + k, b + l); x.lineTo(a + w + 7, b - l); x.moveTo(a + w - l, b - 8); x.lineTo(a + w + l, b + h + 9); x.moveTo(a + w + 8, b + h + l); x.lineTo(a - 8, b + h - l); x.moveTo(a + l, b + h + 8); x.lineTo(a - l, b - 8); } x.stroke(); }); x.restore();
+    x.save(); x.translate(830, 300); let i = 0; const C = ['#ffffff', '#ff5a36', '#15131c', '#b9b5c6', '#ffc21a']; ui((a, b, w, h, r) => { x.fillStyle = C[i++]; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); }); x.fillStyle = '#15131c'; x.textAlign = 'center'; x.font = `800 42px ${DISP}`; x.fillText('It works', 234, 273); x.restore();
+    x.textAlign = 'left'; x.font = `800 124px ${DISP}`; x.fillStyle = '#15131c'; x.fillText('I draw it.', 90, 200); x.fillStyle = '#fff'; x.fillText('I code it.', 830, 200);
   },
-  // Una puerta que se abre y deja salir la luz con el puntaje
-  door(x, W, H) {
-    x.fillStyle = '#d64a22'; x.fillRect(0, 0, W, H);
-    const g = x.createLinearGradient(980, 0, 300, 0); g.addColorStop(0, '#ffe9a8'); g.addColorStop(1, 'rgba(255,190,110,.15)'); x.fillStyle = g; x.beginPath(); x.moveTo(990, 60); x.lineTo(990, 640); x.lineTo(0, 700); x.lineTo(0, 250); x.fill();
-    x.fillStyle = '#ffe9a8'; x.fillRect(990, 60, 330, 580); x.strokeStyle = '#4a1406'; x.lineWidth = 20; x.strokeRect(990, 60, 330, 580);
-    shape(x, [[1320, 60], [1392, 14], [1392, 694], [1320, 640]], '#1a3fd0'); shape(x, [[1334, 110], [1378, 82], [1378, 300], [1334, 308]], '#3b60ee'); shape(x, [[1334, 360], [1378, 354], [1378, 612], [1334, 582]], '#3b60ee');
-    x.fillStyle = '#ffc21a'; x.beginPath(); x.arc(1336, 335, 13, 0, 7); x.fill();
-    x.fillStyle = '#2a0d04'; x.textAlign = 'left'; x.font = `800 330px ${DISP}`; x.fillText('96.7', 60, 470);
-    x.fillStyle = '#fff'; x.font = `800 84px ${DISP}`; x.fillText('Open Door', 66, 140);
-    x.fillStyle = '#2a0d04'; x.font = `600 44px ${SANS}`; x.fillText('Usability score. It started at 59.6.', 70, 575);
-    x.textAlign = 'center'; x.font = `800 60px ${DISP}`; x.fillText('Come', 1155, 335); x.fillText('in', 1155, 400);
+  // Glitch en píxeles, asomado
+  glitch(x, W, H) {
+    x.fillStyle = '#ff8fcf'; x.fillRect(0, 0, W, H);
+    const G = ['...####...', '.########.', '.########.', '##oo##oo##', '##oo##oo##', '##########', '##p####p##', '####mm####', '##########', '##########', '##.####.##', '#...##...#'], K = 52, C = { '#': '#6f6bff', o: '#15131c', p: '#ffb3dc', m: '#15131c' };
+    G.forEach((r, j) => [...r].forEach((k, i) => { if (C[k]) { x.fillStyle = C[k]; x.fillRect(800 + i * K, 70 + j * K, K - 3, K - 3); } })); x.fillStyle = '#fff'; for (const i of [2, 6]) x.fillRect(800 + i * K, 70 + 3 * K, 24, 24);
+    x.fillStyle = '#15131c'; x.textAlign = 'left'; x.font = `800 190px ${DISP}`; x.fillText('Ask', 70, 250); x.fillText('Glitch', 70, 425); x.font = `600 50px ${SANS}`; x.fillText('He knows my work,', 78, 525); x.fillText('and he answers fast.', 78, 588);
   },
   // Letrero de tienda colgado, con horario
   open(x, W, H) {
@@ -40,14 +31,6 @@ const ADS = {
     x.save(); x.translate(450, 380); x.rotate(-0.045); x.fillStyle = 'rgba(15,6,50,.4)'; x.beginPath(); x.roundRect(-342, -172, 700, 370, 46); x.fill(); x.fillStyle = '#f6f0e4'; x.beginPath(); x.roundRect(-350, -190, 700, 370, 46); x.fill(); x.strokeStyle = '#d4230f'; x.lineWidth = 12; x.beginPath(); x.roundRect(-324, -164, 648, 318, 30); x.stroke();
     x.fillStyle = '#d4230f'; x.textAlign = 'center'; x.font = `800 236px ${DISP}`; x.fillText('OPEN', 0, 78); x.restore();
     x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = `800 124px ${DISP}`; x.fillText('to work', 880, 270); x.font = `600 50px ${SANS}`; x.fillText('Remote', 886, 376); x.fillText('Part-time', 886, 444); x.fillText('Or by project', 886, 512);
-  },
-  // Un flujo de n8n dibujado con cables
-  bots(x, W, H) {
-    x.fillStyle = '#0e3b2e'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.13)'; for (let i = 20; i < W; i += 40) for (let j = 20; j < H; j += 40) { x.beginPath(); x.arc(i, j, 2.5, 0, 7); x.fill(); }
-    const N = [[800, 130, 'CV in', '#ff7a45'], [1060, 300, 'Score', '#ffd400'], [820, 520, 'Reply', '#7fd1ff'], [1210, 560, 'Report', '#c9b5ff']];
-    x.lineWidth = 9; x.strokeStyle = '#f6f0e4'; for (const [a, b] of [[0, 1], [1, 2], [1, 3]]) { const [ax, ay] = N[a], [bx, by] = N[b]; x.beginPath(); x.moveTo(ax, ay); x.bezierCurveTo(ax + 20, ay + 130, bx - 20, by - 130, bx, by); x.stroke(); }
-    for (const [cx, cy, s, c] of N) { x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.roundRect(cx - 122, cy - 48, 260, 112, 26); x.fill(); x.fillStyle = c; x.beginPath(); x.roundRect(cx - 130, cy - 58, 260, 112, 26); x.fill(); x.fillStyle = '#111'; x.textAlign = 'center'; x.font = `800 54px ${DISP}`; x.fillText(s, cx, cy + 16); }
-    x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `800 134px ${DISP}`; x.fillText('Bots', 70, 210); x.fillText('I built', 70, 340); x.font = `600 44px ${SANS}`; x.fillText('HireFast reads a job', 76, 470); x.fillText('application in 11 seconds.', 76, 528); x.fillText('Made in n8n.', 76, 586);
   },
 };
 export const adTex = (k) => paint(1400, 700, ADS[k]);

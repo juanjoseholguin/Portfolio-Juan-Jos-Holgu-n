@@ -1,15 +1,15 @@
-// Inicio: un tocadiscos de verdad. Cada disco es un proyecto y cambia la palabra del título. Se puede rayar con la mano.
+// Inicio: un tocadiscos de verdad. Cada disco es un oficio y cambia la palabra del título. Se puede rayar con la mano.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createStage, canvasTex, wood, calm } from './stage.js';
 
-const BE = 'https://www.behance.net/gallery/';
+// nombre, detalle, objeto de la funda, sección a la que lleva, color de la funda y la galleta, color del vinilo
 const RECORDS = [
-  ['Open Door', 'Community app, SUS 96.7', '/covers/259286577.webp', BE + '259286577/Open-Door-UI-UX', '#ff5a36', '#101014'],
-  ['Carrera a la Locura', 'Board game, Best Visual Design 2026', '/covers/256507675.webp', BE + '256507675/Carrera-a-la-Locura-Board-Game-Visual-Identity', '#ffc21a', '#123fb8'],
-  ['Besos de Vino', 'Stop motion, Best Audiovisual Design 2025', '/covers/221578125.webp', BE + '221578125/StopMotion-%28Animation%29-Poema-Besos-de-Vino', '#f3e4d0', '#7a0f22'],
-  ['LORE', 'Design system, 24 components', '/covers/258911583.webp', BE + '258911583/LORE-Design-System-A-story-worth-keeping', '#c9b5ff', '#101014'],
-  ['Night City', '3D portfolio in three.js', '/obj/city.webp', '/3d', '#ff3db8', '#2a1a86'],
+  ['Interfaces', 'Apps and websites, tested with people', '/obj/phone.webp', '#open-door', '#ff5a36', '#101014'],
+  ['Brands', 'Identities, packaging and games', '/obj/games.webp', '#awards', '#ffc21a', '#123fb8'],
+  ['Motion', 'Stop motion, film and 3D animation', '/obj/reel.webp', '#tv', '#f3e4d0', '#7a0f22'],
+  ['Systems', 'Components, tokens and documentation', '/obj/systems.webp', '#cases', '#c9b5ff', '#101014'],
+  ['3D worlds', 'Games, cities and this turntable', '/obj/keycap.webp', '/3d', '#ff7fce', '#2a1a86'],
 ];
 
 const VINYL_V = 'varying vec3 vW; varying vec3 vN; varying vec2 vP; void main(){ vP = position.xz; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }';
@@ -107,7 +107,11 @@ export async function createTurntable(root, words) {
   const sleeve = new THREE.Group(); sleeve.position.set(0.35, 0.92, -2.35); sleeve.rotation.x = -0.24; deck.add(sleeve);
   const art = phys('#6a6a72', { emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 }), card = std('#efe9dd', { roughness: 0.9 });
   add(new THREE.BoxGeometry(3.1, 3.1, 0.05), [card, card, card, card, art, card], 0, 0, 0, sleeve);
-  const loader = new THREE.TextureLoader(), covers = RECORDS.map(([, , src]) => { const t = loader.load(src, () => { const a = t.image.width / t.image.height; t.repeat.set(a > 1 ? 1 / a : 1, a > 1 ? 1 : a); t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2); st.redraw(); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+  // Cada funda es un afiche del oficio: su color y su objeto en grande
+  const covers = RECORDS.map(([, , src, , c]) => {
+    const t = canvasTex(1000, 1000, (x, W) => { x.fillStyle = c; x.fillRect(0, 0, W, W); });
+    const im = new Image(); im.onload = () => { const x = t.image.getContext('2d'), k = Math.min(760 / im.width, 640 / im.height), w = im.width * k, h = im.height * k; x.drawImage(im, 500 - w / 2, 490 - h / 2, w, h); t.needsUpdate = true; st.redraw(); }; im.src = src; t.anisotropy = 8; return t;
+  });
 
   const key = new THREE.DirectionalLight('#fff1de', 2.6); key.position.set(-3.4, 7, -2.2); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 }); rig.add(key, key.target);
   const p1 = new THREE.PointLight('#ff3db8', 26, 14); p1.position.set(-4.5, 1.8, 2.6); const p2 = new THREE.PointLight('#2f6bff', 34, 14); p2.position.set(4.6, 2.2, 0.6); rig.add(p1, p2);
@@ -119,7 +123,7 @@ export async function createTurntable(root, words) {
   const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
   const q = (s) => root.querySelector(s);
   function dress(i) { labelMat.map = labels[i]; labelMat.needsUpdate = true; vinyl.uniforms.uCol.value.set(RECORDS[i][5]); art.map = art.emissiveMap = covers[i]; art.needsUpdate = true; }
-  function say(i) { const [name, sub, , url] = RECORDS[i], a = q('.np-link'); q('.np-link b').textContent = name; q('.np-link span').textContent = sub; a.href = url; a.target = url[0] === '/' ? '' : '_blank'; if (words) words.style.transform = `translateY(${(-i * 1.12).toFixed(2)}em)`; }
+  function say(i) { const [name, sub, , url] = RECORDS[i], a = q('.np-link'); q('.np-link b').textContent = name; q('.np-link span').textContent = sub; a.href = url;  if (words) words.style.transform = `translateY(${(-i * 1.12).toFixed(2)}em)`; }
   async function play(i, first) {
     if (busy) return; busy = true; const n = RECORDS.length; cur = (i + n) % n;
     if (!first) { upT = 1; await wait(260); thT = REST; await wait(520); dropT = 1; flipT += 1; await wait(330); }
