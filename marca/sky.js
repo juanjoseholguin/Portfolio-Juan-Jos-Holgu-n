@@ -16,13 +16,15 @@ float m=smoothstep(.44,.74,a)*smoothstep(1.02-.1*f,.12,u.y);vec3 li=mix(low*1.25
 li=mix(li,vec3(1.),d*.75);sh=mix(sh,vec3(.86,.89,.96),d);c=mix(c,mix(sh,li,smoothstep(-.12,.2,a-b)),m*(.62+.08*f));}
 c+=(h(gl_FragCoord.xy+t)-.5)*.014;gl_FragColor=vec4(c,1.);}`;
 
-export function createSky() {
+export async function createSky() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
   const cv = document.createElement('canvas'); cv.className = 'sky'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
   root.classList.add('has-sky'); // sin WebGL queda el degradado del CSS
   const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return;
   const sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  // Se compila en segundo plano: mientras tanto queda el degradado del CSS
+  const par = gl.getExtension('KHR_parallel_shader_compile'); while (par && !gl.isContextLost() && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 40));
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('sky', gl.getProgramInfoLog(pr)); return; }
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = Object.fromEntries(['r', 't', 's', 'd'].map((k) => [k, gl.getUniformLocation(pr, k)]));

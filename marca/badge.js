@@ -35,16 +35,25 @@ export async function createBadge(root) {
   let yaw = 0.22, vy = 0, grab = null; const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), v = new THREE.Vector3();
   const at = (e) => { const b = canvas.getBoundingClientRect(); v2.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(v2, camera); const k = -ray.ray.origin.z / ray.ray.direction.z; return v.copy(ray.ray.origin).addScaledVector(ray.ray.direction, k); };
   canvas.addEventListener('pointerdown', (e) => { const q = at(e); if (!ray.intersectObject(card, true).length) return; grab = { dx: c.x - q.x, dy: c.y - q.y, tx: c.x, ty: c.y }; canvas.setPointerCapture(e.pointerId); canvas.classList.add('grab'); });
-  canvas.addEventListener('pointermove', (e) => { if (!grab) return; const q = at(e); grab.tx = q.x + grab.dx; grab.ty = q.y + grab.dy; });
+  canvas.addEventListener('pointermove', (e) => { if (!grab) return; const q = at(e); grab.tx = Math.max(lim.x0, Math.min(lim.x1, q.x + grab.dx)); grab.ty = Math.max(lim.y0, Math.min(lim.y1, q.y + grab.dy)); });
   const free = () => { grab = null; canvas.classList.remove('grab'); }; canvas.addEventListener('pointerup', free); canvas.addEventListener('pointercancel', free);
   const link = (a, b, len, wa, wb) => { const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.hypot(dx, dy, dz) || 1e-4, k = (d - len) / d / (wa + wb); a.x += dx * k * wa; a.y += dy * k * wa; a.z += dz * k * wa; b.x -= dx * k * wb; b.y -= dy * k * wb; b.z -= dz * k * wb; };
-  st.onResize = (W, H) => { camera.position.z = W / H < 0.62 ? 15.5 : 13; if (innerWidth > 860) camera.setViewOffset(W, H, W / 6, 0, W, H); else camera.clearViewOffset(); };
+  const lim = { x0: -9, x1: 9, y0: -9, y1: 9 };
+  // El lienzo llega hasta el borde izquierdo de la pantalla; el carnet sigue colgando del centro de su espacio
+  const reach = () => { if (innerWidth <= 860) { canvas.style.width = canvas.style.marginLeft = ''; return 0; } const b = root.getBoundingClientRect(), l = Math.max(0, b.left); canvas.style.marginLeft = `${-l}px`; canvas.style.width = `${l + b.width * 1.5}px`; return l + b.width / 2; };
+  st.onResize = (W, H) => {
+    const big = innerWidth > 860, mid = big ? reach() : (reach(), W / 2); camera.position.z = !big && W / H < 0.62 ? 15.5 : 13;
+    if (big) camera.setViewOffset(W, H, W / 2 - mid, 0, W, H); else camera.clearViewOffset();
+    // Tope al jalarlo: la tarjeta completa se queda siempre dentro de lo que se ve
+    const u = (2 * camera.position.z * Math.tan(13 * Math.PI / 180)) / H; Object.assign(lim, { x0: Math.min(-0.3, -mid * u + 1.75), x1: Math.max(0.3, (W - mid) * u - 1.75), y0: -H * u / 2 + 1.95, y1: H * u / 2 - 1.2 });
+  };
   const curve = new THREE.CatmullRomCurve3(Array.from({ length: N }, () => new THREE.Vector3())), A = new THREE.Vector3(), T = new THREE.Vector3(); let acc = 0;
   function step(t) {
     const G = -24 / 14400, D = 0.9935;
     for (const q of [...pts.slice(1), c]) { const vx = (q.x - q.px) * D, wy = (q.y - q.py) * D, vz = (q.z - q.pz) * D; q.px = q.x; q.py = q.y; q.pz = q.z; q.x += vx; q.y += wy + G; q.z += vz; }
     c.x += Math.sin(t * 0.8) * 0.000012; if (grab) { c.x += (grab.tx - c.x) * 0.16; c.y += (grab.ty - c.y) * 0.16; }
     for (let k = 0; k < 14; k++) { for (let i = 0; i < N - 1; i++) link(pts[i], pts[i + 1], LEN, i ? 1 : 0, 1); link(pts[N - 1], c, HANG, 1, 0.12); }
+    if (c.x < lim.x0) { c.x = lim.x0; c.px = Math.max(c.px, c.x); } else if (c.x > lim.x1) { c.x = lim.x1; c.px = Math.min(c.px, c.x); }
     vy += -yaw * 0.0011 + (c.x - c.px) * 0.018; vy *= 0.988; yaw = Math.max(-1.05, Math.min(1.05, yaw + vy));
   }
   st.frame = (dt, t) => {

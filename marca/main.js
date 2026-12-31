@@ -24,7 +24,8 @@ async function loadProjects() {
 }
 const projectsReady = loadProjects().catch(() => []);
 
-import('./sky.js').then((m) => m.createSky()).catch((e) => console.warn('sky', e));
+// Después del primer cuadro: preparar el cielo no debe retrasar lo primero que se ve
+requestAnimationFrame(() => setTimeout(() => import('./sky.js').then((m) => m.createSky()).catch((e) => console.warn('sky', e))));
 
 // Carga con contador
 const count = $('#count');
@@ -158,7 +159,7 @@ new IntersectionObserver(async ([e], o) => {
   if (!e.isIntersecting) return;
   o.disconnect();
   const [{ createCity }, list] = await Promise.all([import('./city.js'), projectsReady]);
-  queue(() => { try { cityApi = createCity($('.city-canvas'), list, $('.city-label')); return cityApi.ready; } catch (e) { console.warn('city', e); flatCity(); } });
+  queue(async () => { try { cityApi = await createCity($('.city-canvas'), list, $('.city-label')); idle = 0; return cityApi.ready; } catch (e) { console.warn('city', e); flatCity(); } });
 }, { rootMargin: '250% 0px' }).observe(city);
 
 // Sin 3D la avenida se cambia por las mismas pantallas en fila
@@ -322,7 +323,7 @@ $$('.tcard').forEach((c) => {
 
 
 // Holgui, el personaje 3D
-addEventListener('load', () => setTimeout(() => import('./ghost.js').then((m) => m.createGhost()), 900));
+addEventListener('load', () => setTimeout(() => queue(() => import('./ghost.js').then((m) => m.createGhost())), 900));
 
 // TV: se reproduce ahí mismo, perillas de escena y volumen
 const tv = $('[data-tv]');
@@ -363,7 +364,7 @@ const clockEl = $('[data-clock]');
 const tickClock = () => { if (clockEl) clockEl.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' }).format(new Date()); };
 tickClock(); setInterval(tickClock, 30000);
 const sp = $('.scroll-progress');
-if (sp) { let full = 1; const upd = () => sp.style.setProperty('--sp', (scrollY / full).toFixed(4)); new ResizeObserver(() => { full = Math.max(1, document.documentElement.scrollHeight - innerHeight); upd(); }).observe(document.body); addEventListener('scroll', upd, { passive: true }); upd(); }
+if (sp && !CSS.supports('animation-timeline: scroll()')) { let full = 1; const upd = () => sp.style.setProperty('--sp', (scrollY / full).toFixed(4)); new ResizeObserver(() => { full = Math.max(1, document.documentElement.scrollHeight - innerHeight); upd(); }).observe(document.body); addEventListener('scroll', upd, { passive: true }); upd(); }
 
 // Cursor con etiqueta según lo que hay debajo
 const LABELS = [['.wcard', 'View'], ['.tv70 .screen', 'Play'], ['.tcard', 'Open'], ['.garment', 'Drag'], ['.vinyl canvas, .vinyl-pad', 'Scratch'], ['.me-badge canvas', 'Pull'], ['.od-pin canvas', 'Knock'], ['.xp-pass canvas', 'Stamp'], ['.city canvas', 'Look'], ['.st-cta, .nav-3d', 'Go'], ['.cream-sign', 'Draw']];

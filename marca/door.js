@@ -87,8 +87,9 @@ export async function createDoor(root) {
     leaves.forEach(([l, ph]) => { l.rotation.z = Math.sin(t * 0.9 + ph) * 0.025; });
   };
   const now = (v) => { p = v; const k = v < 0.34 ? 0 : v < 0.7 ? 1 : 2; steps.forEach((s, i) => s.classList.toggle('on', i === k)); root.classList.toggle('inside', v > 0.66); if (calm) st.redraw(); };
-  let was = -1; const pull = () => { const b = root.getBoundingClientRect(), v = calm ? 0.95 : clamp(-b.top / (b.height - innerHeight)); if (v !== was) now(was = v); };
-  addEventListener('scroll', pull, { passive: true }); addEventListener('resize', pull); pull();
+  let was = -1; let y0 = 0, tall = 1; const place = () => { const b = root.getBoundingClientRect(); y0 = b.top + scrollY; tall = b.height - innerHeight; }; // se mide solo cuando cambia la página, no en cada scroll
+  const pull = () => { const v = calm ? 0.95 : clamp((scrollY - y0) / tall); if (v !== was) now(was = v); };
+  addEventListener('scroll', pull, { passive: true }); addEventListener('resize', () => { place(); pull(); }); new ResizeObserver(() => { place(); pull(); }).observe(document.body); place(); pull();
   // Dos toques seguidos abren: suena la madera y la página avanza sola hasta entrar
   let knocks = 0, lastKnock = 0, audio = null, ride = 0;
   const thump = () => { try { audio ||= new AudioContext(); const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.09); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.18); } catch {} };

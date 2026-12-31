@@ -4,7 +4,8 @@ import * as THREE from 'three';
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Gráfica integrada (portátiles): mismas escenas con menos píxeles, sombras más chicas y 30 cuadros
-export const lite = (() => { try { const g = document.createElement('canvas').getContext('webgl', { powerPreference: 'high-performance' }), x = g.getExtension('WEBGL_debug_renderer_info'), n = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /Intel|UHD|Iris|SwiftShader|Basic Render|Radeon(\(TM\))?( Vega \d+)? Graphics/i.test(n) && !/\bArc\b/.test(n); } catch { return false; } })();
+export const lite = (() => { try { const k = localStorage.getItem('lite'); if (k) return k === '1'; } catch {} const v = probe(); try { localStorage.setItem('lite', v ? '1' : '0'); } catch {} return v; })();
+function probe() { try { const g = document.createElement('canvas').getContext('webgl', { powerPreference: 'high-performance' }), x = g.getExtension('WEBGL_debug_renderer_info'), n = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /Intel|UHD|Iris|SwiftShader|Basic Render|Radeon(\(TM\))?( Vega \d+)? Graphics/i.test(n) && !/\bArc\b/.test(n); } catch { return false; } }
 export const fitRatio = (w, h, max, budget = lite ? 0.75e6 : 2.6e6) => Math.min(devicePixelRatio, max, Math.sqrt(budget / Math.max(1, w * h)));
 
 export function studioEnv(renderer, strips) {
@@ -14,7 +15,7 @@ export function studioEnv(renderer, strips) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
   }
-  const p = new THREE.PMREMGenerator(renderer), t = p.fromScene(s, 0.02).texture; p.dispose(); return t;
+  const p = new THREE.PMREMGenerator(renderer), t = p.fromScene(s).texture; p.dispose(); return t;
 }
 
 export function createStage(canvas, { fov = 28, dpr = 1.5, strips, shadows = true, exposure = 1 }) {

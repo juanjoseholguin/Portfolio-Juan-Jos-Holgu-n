@@ -31,7 +31,9 @@ const WET = {
 };
 
 // Ciudad 3D: una avenida con edificios, vallas con los proyectos, gente caminando y carros.
-export function createCity(canvas, projects, label) {
+// Se arma por partes, cediendo el turno entre una y otra, para que el scroll no se trabe
+const rest = () => new Promise((r) => setTimeout(r));
+export async function createCity(canvas, projects, label) {
   const small = innerWidth < 760;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = import.meta.env.DEV;
   const ratioFor = () => fitRatio(canvas.clientWidth, canvas.clientHeight, small ? 1.35 : 1, lite ? 0.62e6 : 2.2e6); let cut = 1;
@@ -56,8 +58,9 @@ export function createCity(canvas, projects, label) {
   for (const [c, x, y, z, w, h, k] of [['#ff3db8', -20, 6, 0, 3, 16, 5], ['#2f6bff', 20, 8, -8, 3, 20, 6], ['#ffd9a0', 0, 26, 0, 6, 34, 4], ['#ffb46a', 12, 4, 20, 14, 3, 4], ['#7fd1ff', -14, 12, -22, 16, 4, 4]]) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
   }
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(envScene, 0.03).texture; scene.environmentIntensity = 0.55; pm.dispose();
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(envScene).texture; scene.environmentIntensity = 0.55; pm.dispose();
 
+  await rest();
   // Cielo con degradado, luna y estrellas
   const sky = new THREE.Mesh(new THREE.SphereGeometry(330, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
@@ -74,7 +77,7 @@ export function createCity(canvas, projects, label) {
   const cache = new Map(), once = (key, make) => cache.get(key) || (cache.set(key, make()), cache.get(key));
   const glowMat = (color, k) => once(color + k, () => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k) }));
   // Une en una sola malla todo lo fijo que comparte material: de miles de dibujos a unas decenas
-  function bake(root) {
+  async function bake(root, slow) {
     root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), by = new Map();
     for (const m of [...root.children]) {
       if (!m.isMesh || m.isInstancedMesh || m.userData.live || Array.isArray(m.material)) continue;
@@ -83,7 +86,7 @@ export function createCity(canvas, projects, label) {
       g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); g.clearGroups();
       if (!by.has(m.material)) by.set(m.material, []); by.get(m.material).push(g); root.remove(m);
     }
-    for (const [mat, list] of by) { root.add(new THREE.Mesh(mergeGeometries(list), mat)); list.forEach((g) => g.dispose()); }
+    for (const [mat, list] of by) { if (slow) await rest(); root.add(new THREE.Mesh(mergeGeometries(list), mat)); list.forEach((g) => g.dispose()); }
   }
   const mesh = (geo, mat, x = 0, y = 0, z = 0, cast = true) => {
     const m = new THREE.Mesh(geo, mat);
@@ -136,7 +139,8 @@ export function createCity(canvas, projects, label) {
     }
     return [cc, ce, cr].map((c, i) => { const t = new THREE.CanvasTexture(c); if (i < 2) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; });
   }
-  const FACES = [facade(0.42, '#d9d3e6', false), facade(0.3, '#1c1b2b', true), facade(0.55, '#4a3b46', false)];
+  const FACES = []; for (const f of [[0.42, '#d9d3e6', false], [0.3, '#1c1b2b', true], [0.55, '#4a3b46', false]]) { await rest(); FACES.push(facade(...f)); }
+  await rest();
   const palette = ['#8f8aa8', '#a58c86', '#7a4a4e', '#5d6f8c', '#b39a78', '#4d4a6b', '#7f97a8', '#3b3558'];
   const mats = []; for (let i = 0; i < 9; i++) { const [map, emissiveMap, orm] = FACES[i % 3]; mats.push(std(palette[i % palette.length], { map, emissive: '#ffffff', emissiveMap, emissiveIntensity: 1.35, roughness: 1, roughnessMap: orm, metalness: 1, metalnessMap: orm })); }
   const roofMat = std('#1b1930', { roughness: 0.9 }), trim = std('#57506e', { roughness: 0.6 });
@@ -173,6 +177,7 @@ export function createCity(canvas, projects, label) {
     }
   }
 
+  await rest();
   // Árboles y postes de luz
   const coneMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, vertexShader: 'varying float y; void main(){ y = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying float y; void main(){ gl_FragColor = vec4(1., .74, .4, pow(clamp(y, 0., 1.), 2.2) * .13); }' });
   const trunk = std('#6b4f3a'), leaf = std('#2f5a44', { roughness: 0.9, flatShading: true }), leaf2 = std('#3f6b48', { roughness: 0.9, flatShading: true }), lamp = std('#232220', { metalness: 0.4, roughness: 0.4 });
@@ -189,6 +194,7 @@ export function createCity(canvas, projects, label) {
     }
   }
 
+  await rest();
   // Vallas con los proyectos
   const loader = new THREE.TextureLoader();
   const boards = [];
@@ -217,7 +223,7 @@ export function createCity(canvas, projects, label) {
   function runScreens(z) {
     for (const s of screens) { const d = z - s.z, near = !calm && active && d > 2 && d < s.far; if (near === s.on) continue; s.on = near; if (near) { if (!s.video.src) s.video.src = `/video/city/${s.file}.mp4`; s.video.play().catch(() => {}); } else s.video.pause(); }
   }
-  list.forEach((p, i) => {
+  for (const [i, p] of list.entries()) { await rest();
     const s = i % 2 ? -1 : 1;
     const z = -14 - i * SPACING;
     const group = new THREE.Group();
@@ -246,7 +252,7 @@ export function createCity(canvas, projects, label) {
     if (p.cover) for (const px of [-W / 3, 0, W / 3]) group.add(mesh(new THREE.BoxGeometry(0.2, 0.2, 1.2), frameMat, px, LIFT + H + 0.5, 0.4, false));
     bake(group); scene.add(group);
     boards.push(face);
-  });
+  }
 
   // Pantalla gigante al final de la avenida: Wet Ink, el corto animado
   const end = screen('wet-ink', '#e2e2e2'); end.far = 130; end.z = 16 - LENGTH - 34;
@@ -257,7 +263,7 @@ export function createCity(canvas, projects, label) {
   scene.add(mesh(new THREE.BoxGeometry(27.5, 26 * 9 / 16 + 1.5, 0.6), frameMat, 0, 16, 16 - LENGTH - 34.4));
   for (const px of [-8, 8]) scene.add(mesh(new THREE.BoxGeometry(0.6, 15, 0.6), frameMat, px, 7.5, 16 - LENGTH - 34.4));
 
-  bake(scene);
+  await rest(); await bake(scene, true); await rest();
 
   // Avioneta con un aviso de tela: cruza el cielo por detrás de los edificios
   const plane = createPlane(); scene.add(plane.group);
@@ -288,6 +294,7 @@ export function createCity(canvas, projects, label) {
     for (const k in P) P[k].instanceMatrix.needsUpdate = true;
   }
 
+  await rest();
   // Carros
   const cars = [], dirZ = (d) => d * 2.17;
   const carColors = ['#e3171f', '#f6f2ea', '#2347e8', '#ffd400', '#121110', '#21c55e'];
@@ -386,7 +393,13 @@ export function createCity(canvas, projects, label) {
   let slow = 0, lastT = 0, step = 0, warm = 0, ready = false;
   // el reflejo del piso usa otra versión de los shaders: se preparan las dos antes de mostrar
   renderer.setRenderTarget(road.getRenderTarget()); const c1 = renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null);
-  const warmed = Promise.all([c1, renderer.compileAsync(scene, camera).catch(() => {})]).then(() => { ready = true; });
+  await rest(); const c2 = renderer.compileAsync(scene, camera).catch(() => {});
+  // Las texturas se suben de a una antes de mostrar la calle, no todas en el primer cuadro
+  const warmed = Promise.all([c1, c2]).then(async () => {
+    const tex = new Set(); scene.traverse((o) => [].concat(o.material || []).forEach((m) => { for (const v of Object.values(m)) if (v?.isTexture && !v.isVideoTexture && !v.isRenderTargetTexture) tex.add(v); }));
+    for (const t of tex) if (t.image && (t.image.complete ?? true)) { renderer.initTexture(t); await rest(); }
+    ready = true;
+  });
   const ratios = [0.82, 0.68];
   function tune(now) {
     const ms = now - lastT; lastT = now; if (ms > 400 || warm++ < 15) return;

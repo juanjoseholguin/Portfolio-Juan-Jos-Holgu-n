@@ -159,7 +159,7 @@ export function createGhost() {
   Object.keys(LINES).forEach((c) => document.querySelectorAll('section.' + c).forEach((s) => io.observe(s)));
   // Mientras se baja revisa cada tanto; al parar, confirma. En reposo mira de vez en cuando por si algo cambió solo
   let beat = 0, settle = 0; const check = () => { beat = performance.now(); place(); };
-  addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { check(); settle = setTimeout(check, 750); }, 160); if (performance.now() - beat > 420) check(); }, { passive: true });
+  addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { check(); settle = setTimeout(check, 750); }, 160); if (performance.now() - beat > 900) check(); }, { passive: true });
   addEventListener('resize', () => place(true)); setInterval(() => { if (!document.hidden && performance.now() - beat > 1400) check(); }, 1500); place(true);
   setTimeout(() => say(LINES.hero), 700);
 
