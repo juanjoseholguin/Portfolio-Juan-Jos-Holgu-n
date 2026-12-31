@@ -47,18 +47,22 @@ export async function createBadge(root) {
     // Tope al jalarlo: la tarjeta completa se queda siempre dentro de lo que se ve
     const u = (2 * camera.position.z * Math.tan(13 * Math.PI / 180)) / H; Object.assign(lim, { x0: Math.min(-0.3, -mid * u + 1.75), x1: Math.max(0.3, (W - mid) * u - 1.75), y0: -H * u / 2 + 1.95, y1: H * u / 2 - 1.2 });
   };
+  // Aire suave todo el tiempo; al bajar la página o pasarle el mouse por encima recibe un empujón
+  const wind = 0.00005, push = (d) => { if (!grab && !calm) c.px = c.x - Math.max(-0.014, Math.min(0.014, c.x - c.px + d)); };
+  let sy = scrollY; addEventListener('scroll', () => { const d = scrollY - sy; sy = scrollY; push(Math.max(-0.003, Math.min(0.003, d * 0.00004))); }, { passive: true });
+  canvas.addEventListener('pointermove', (e) => { if (grab || e.pointerType !== 'mouse') return; at(e); if (ray.intersectObject(card, true).length) push(e.movementX * 0.00016); });
   const curve = new THREE.CatmullRomCurve3(Array.from({ length: N }, () => new THREE.Vector3())), A = new THREE.Vector3(), T = new THREE.Vector3(); let acc = 0;
   function step(t) {
-    const G = -24 / 14400, D = 0.9935;
+    const G = -24 / 14400, D = 0.9952;
     for (const q of [...pts.slice(1), c]) { const vx = (q.x - q.px) * D, wy = (q.y - q.py) * D, vz = (q.z - q.pz) * D; q.px = q.x; q.py = q.y; q.pz = q.z; q.x += vx; q.y += wy + G; q.z += vz; }
-    c.x += Math.sin(t * 0.8) * 0.000012; if (grab) { c.x += (grab.tx - c.x) * 0.16; c.y += (grab.ty - c.y) * 0.16; }
+    if (!grab) { c.x += Math.sin(t * 1.65) * (0.7 + 0.3 * Math.sin(t * 0.21)) * wind; c.z += Math.sin(t * 1.1 + 1) * wind * 0.5; } if (grab) { c.x += (grab.tx - c.x) * 0.16; c.y += (grab.ty - c.y) * 0.16; }
     for (let k = 0; k < 14; k++) { for (let i = 0; i < N - 1; i++) link(pts[i], pts[i + 1], LEN, i ? 1 : 0, 1); link(pts[N - 1], c, HANG, 1, 0.12); }
     if (c.x < lim.x0) { c.x = lim.x0; c.px = Math.max(c.px, c.x); } else if (c.x > lim.x1) { c.x = lim.x1; c.px = Math.min(c.px, c.x); }
     vy += -yaw * 0.0011 + (c.x - c.px) * 0.018; vy *= 0.988; yaw = Math.max(-1.05, Math.min(1.05, yaw + vy));
   }
   st.frame = (dt, t) => {
     if (calm) { pts.forEach((q, i) => { q.x = 0; q.y = TOP - i * LEN; }); c.x = 0; yaw = 0.12; } else { acc = Math.min(acc + dt, 0.05); while (acc > 1 / 120) { step(t); acc -= 1 / 120; } }
-    const e = pts[N - 1]; card.position.set(c.x, c.y, c.z); card.rotation.set(Math.max(-0.6, Math.min(0.6, (c.z - e.z) * 0.3)), yaw + Math.sin(t * 0.6) * 0.1, -Math.atan2(e.x - c.x, e.y - c.y), 'ZYX');
+    const e = pts[N - 1]; card.position.set(c.x, c.y, c.z); card.rotation.set(Math.max(-0.6, Math.min(0.6, (c.z - e.z) * 0.3)), yaw + Math.sin(t * 0.75) * 0.2, -Math.atan2(e.x - c.x, e.y - c.y), 'ZYX');
     pts.forEach((q, i) => curve.points[i].set(q.x, q.y, q.z)); const p = rg.attributes.position;
     for (let i = 0; i <= 40; i++) { curve.getPoint(i / 40, A); curve.getTangent(i / 40, T); const tw = yaw * (i / 40), nx = -T.y, ny = T.x, l = Math.hypot(nx, ny) || 1, s = 0.21; p.setXYZ(i * 2, A.x - (nx / l) * s * Math.cos(tw), A.y - (ny / l) * s, A.z + Math.sin(tw) * s); p.setXYZ(i * 2 + 1, A.x + (nx / l) * s * Math.cos(tw), A.y + (ny / l) * s, A.z - Math.sin(tw) * s); }
     p.needsUpdate = true; rg.computeVertexNormals();
