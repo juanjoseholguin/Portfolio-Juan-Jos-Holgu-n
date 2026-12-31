@@ -28,13 +28,14 @@ export async function createSky() {
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('sky', gl.getProgramInfoLog(pr)); return; }
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = Object.fromEntries(['r', 't', 's', 'd'].map((k) => [k, gl.getUniformLocation(pr, k)]));
-  const size = () => { const k = Math.min(1, 640 / Math.max(innerWidth, innerHeight)); cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k); gl.viewport(0, 0, cv.width, cv.height); };
+  const low = () => root.classList.contains('lite'); // las nubes van lento: con gráfica integrada bastan menos píxeles y cuadros
+  const size = () => { const k = Math.min(1, (low() ? 420 : 640) / Math.max(innerWidth, innerHeight)); cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k); gl.viewport(0, 0, cv.width, cv.height); };
   size(); addEventListener('resize', size);
   const seen = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: '60px 0px' });
   document.querySelectorAll('.hero, .lines, .about, .services, .cs, .roulette, .awards, .ask, .contact').forEach((e) => io.observe(e));
   let s = 0, day = root.classList.contains('dark') ? 0 : 1, last = 0, py = -1, pd = -1;
   const draw = (now) => {
-    requestAnimationFrame(draw); if (!seen.size || document.hidden || now - last < 40) return;
+    requestAnimationFrame(draw); if (!seen.size || document.hidden || now - last < (low() ? 66 : 40)) return;
     const goal = scrollY / Math.max(1, root.scrollHeight - innerHeight), dg = root.classList.contains('dark') ? 0 : 1; last = now;
     if (still) { if (py === scrollY && pd === dg) return; py = scrollY; pd = dg; s = goal; day = dg; } else { s += (goal - s) * 0.12; day += (dg - day) * 0.1; }
     gl.uniform2f(U.r, cv.width, cv.height); gl.uniform1f(U.t, still ? 20 : now / 1000); gl.uniform1f(U.s, s); gl.uniform1f(U.d, day); gl.drawArrays(gl.TRIANGLES, 0, 3);

@@ -76,7 +76,10 @@ import('./stage.js').then((m) => document.documentElement.classList.toggle('lite
 
 // Las escenas 3D se arman de a una y en ratos libres, para que no se junten en un mismo tirón
 let line = Promise.resolve();
-function queue(fn) { return (line = line.then(() => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 600 }) : setTimeout(r, 60)))).then(fn).catch((e) => console.warn('3d', e))); }
+// Lo pesado se arma cuando la página está quieta, para que el scroll no se trabe (espera 1,2 s como mucho)
+let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
+const still = () => new Promise((r) => { const t0 = performance.now(), f = () => (performance.now() - moved > 140 || performance.now() - t0 > 1200 ? r() : setTimeout(f, 60)); f(); });
+function queue(fn) { return (line = line.then(still).then(() => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 600 }) : setTimeout(r, 60)))).then(fn).catch((e) => console.warn('3d', e))); }
 // Firma en crema del pie: se construye cuando el usuario se acerca
 const sign = $('[data-sign]');
 if (sign) new IntersectionObserver(([en], io) => { if (!en.isIntersecting) return; io.disconnect(); queue(() => import('./cream.js').then((m) => m.createCream(sign, $('[data-cream]')))); }, { rootMargin: '200% 0px' }).observe(sign);

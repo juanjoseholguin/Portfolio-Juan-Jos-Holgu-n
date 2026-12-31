@@ -163,10 +163,10 @@ export function createGhost() {
   addEventListener('resize', () => place(true)); setInterval(() => { if (!document.hidden && performance.now() - beat > 1400) check(); }, 1500); place(true);
   setTimeout(() => say(LINES.hero), 700);
 
-  let odd = false; const clock = new THREE.Clock();
+  let shot = 0; const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
-    if (document.body.classList.contains('zipped') || (lite && (odd = !odd))) return;
-    const dt = Math.min(clock.getDelta(), 1 / 20);
+    if (document.body.classList.contains('zipped') || performance.now() - shot < 30) return;
+    shot = performance.now(); const dt = Math.min(clock.getDelta(), 1 / 20);
     if (document.hidden) return;
     t += dt;
     const v = (scrollY - lastY) / Math.max(dt, 1 / 120); lastY = scrollY;

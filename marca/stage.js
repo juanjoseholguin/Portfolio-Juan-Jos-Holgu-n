@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Gráfica integrada (portátiles): mismas escenas con menos píxeles, sombras más chicas y 30 cuadros
+// Gráfica integrada (portátiles): mismas escenas con menos píxeles y sombras más chicas
 export const lite = (() => { try { const k = localStorage.getItem('lite'); if (k) return k === '1'; } catch {} const v = probe(); try { localStorage.setItem('lite', v ? '1' : '0'); } catch {} return v; })();
 function probe() { try { const g = document.createElement('canvas').getContext('webgl', { powerPreference: 'high-performance' }), x = g.getExtension('WEBGL_debug_renderer_info'), n = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /Intel|UHD|Iris|SwiftShader|Basic Render|Radeon(\(TM\))?( Vega \d+)? Graphics/i.test(n) && !/\bArc\b/.test(n); } catch { return false; } }
 export const fitRatio = (w, h, max, budget = lite ? 0.75e6 : 2.6e6) => Math.min(devicePixelRatio, max, Math.sqrt(budget / Math.max(1, w * h)));
@@ -24,7 +24,7 @@ export function createStage(canvas, { fov = 28, dpr = 1.5, strips, shadows = tru
   renderer.shadowMap.enabled = shadows; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 100);
   scene.environment = studioEnv(renderer, strips);
-  let cut = 1, on = false, ready = false, last = 0, raf = 0, slow = 0, warm = 0;
+  let cut = 1, on = false, ready = false, last = 0, raf = 0, slow = 0, warm = 0, cap = 13; // hasta 60-72 cuadros; si ni bajando la resolución alcanza, 30 parejos
   const st = { renderer, scene, camera, onResize: null, frame: null, w: 1, h: 1 };
   function size() {
     st.w = canvas.clientWidth || 1; st.h = canvas.clientHeight || 1;
@@ -35,9 +35,9 @@ export function createStage(canvas, { fov = 28, dpr = 1.5, strips, shadows = tru
   function tick(now) {
     if (!on) return;
     const gap = now - raf; raf = now;
-    if (gap < 400 && warm++ > 12) { slow += ((gap > 30 ? 1 : 0) - slow) * 0.1; if (slow > 0.6 && cut > 0.6 && document.hasFocus()) { cut *= 0.8; slow = 0; warm = 0; size(); } }
+    if (gap < 400 && warm++ > 12) { slow += ((gap > 24 ? 1 : 0) - slow) * 0.1; if (slow > 0.6 && document.hasFocus()) { slow = 0; warm = 0; if (cut > 0.6) { cut *= 0.8; size(); } else cap = 28; } }
     const ms = now - last;
-    if (!lite || ms > 28) { last = now; st.frame?.(Math.min(ms / 1000, 0.05), now / 1000); renderer.render(scene, camera); }
+    if (ms > cap) { last = now; st.frame?.(Math.min(ms / 1000, 0.05), now / 1000); renderer.render(scene, camera); }
     if (calm) { on = false; return; }
     requestAnimationFrame(tick);
   }

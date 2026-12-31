@@ -1,5 +1,3 @@
-import { lite } from './stage.js';
-
 // Riel de ropa: cada herramienta es una prenda. Flechas, arrastre, rueda horizontal o clic en una vecina.
 const ITEMS = [
   ['figma', 'Figma', 'Interfaces and clickable prototypes.', 'Black leather bomber'],
@@ -18,12 +16,10 @@ const ITEMS = [
 
 export function createRail(root) {
   const $ = (s) => root.querySelector(s), n = ITEMS.length, stage = $('.rail-stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  stage.innerHTML = ITEMS.map(([id, name], i) => `<button class="garment" type="button" tabindex="-1" data-i="${i}" aria-label="${name}"><img src="/rail/${id}.webp" alt="" draggable="false" decoding="async" /></button>`).join('');
-  const els = [...stage.children], imgs = els.map((e) => e.firstChild);
+  stage.innerHTML = '<i class="rail-bar3d" aria-hidden="true"></i>' + ITEMS.map(([id, name], i) => `<button class="garment" type="button" tabindex="-1" data-i="${i}" aria-label="${name}"><img src="/rail/${id}.webp" alt="" draggable="false" decoding="async" /></button>`).join('');
+  const els = [...stage.querySelectorAll('.garment')], imgs = els.map((e) => e.firstChild);
   imgs.forEach((im, i) => { const fit = () => { els[i].style.marginLeft = `${-im.offsetWidth / 2}px`; }; im.addEventListener('load', fit); new ResizeObserver(fit).observe(im); });
-  const bar = $('.rail-bar3d'), place = () => { bar.style.top = `${stage.offsetTop + 2}px`; }; place(); addEventListener('resize', place);
-  const light = lite || innerWidth < 860;
-  let pos = 0, target = 0, vel = 0, swing = 0, sv = 0, cur = -1, drag = null, moved = 0, on = false, last = 0, hx = 0;
+  let pos = 0, target = 0, vel = 0, swing = 0, sv = 0, cur = -1, drag = null, moved = 0, on = false, last = 0, hx = 0, ox = 0;
   const wrap = (d) => ((d % n) + n * 1.5) % n - n / 2;
   const go = (d) => { target = Math.round(target) + d; };
 
@@ -42,9 +38,8 @@ export function createRail(root) {
       const k = Math.min(a, 1);
       // la prenda central mira al frente; las demás giran sobre el gancho, como en un perchero
       const x = s * (k * gap * 1.16 + Math.max(a - 1, 0) * gap * 0.62);
-      e.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-k * 190 - Math.max(a - 1, 0) * 70).toFixed(1)}px) rotateY(${(-s * k * 52 - s * Math.max(a - 1, 0) * 7 + (1 - k) * hx * 14).toFixed(2)}deg) rotateZ(${(swing * (1 + a * 0.25)).toFixed(2)}deg)`;
+      e.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-k * 190 - Math.max(a - 1, 0) * 70).toFixed(1)}px) rotateY(${(-s * k * 52 - s * Math.max(a - 1, 0) * 7 + (1 - k) * ox * 14).toFixed(2)}deg) rotateZ(${(swing * (1 + a * 0.25)).toFixed(2)}deg)`;
       e.style.zIndex = 20 - Math.round(a * 4);
-      if (!light) imgs[i].style.filter = a < 0.04 ? 'none' : `blur(${(Math.min(a, 2.5) * 1.5).toFixed(1)}px) brightness(${(1 - k * 0.1).toFixed(2)})`;
     });
     const c = ((Math.round(pos) % n) + n) % n; if (c !== cur) show(c);
   }
@@ -56,7 +51,8 @@ export function createRail(root) {
     vel = (pos - before) / dt;
     // péndulo: el movimiento del riel mece la ropa
     sv += (-swing * 60 - sv * 4.2 + vel * 26) * dt; swing = calm ? 0 : Math.max(-13, Math.min(13, swing + sv * dt));
-    draw(); requestAnimationFrame(tick);
+    // quieto no dibuja: solo cuando la ropa se mueve o el puntero la gira
+    if (Math.abs(target - pos) > 0.0005 || Math.abs(swing) > 0.02 || Math.abs(sv) > 0.05 || Math.abs(hx - ox) > 0.004) { ox += (hx - ox) * 0.2; draw(); } requestAnimationFrame(tick);
   }
   new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = 0; requestAnimationFrame(tick); } }, { rootMargin: '10% 0px' }).observe(root);
 

@@ -399,11 +399,11 @@ export async function createCity(canvas, projects, label) {
   const ratios = [0.82, 0.68];
   function tune(now) {
     const ms = now - lastT; lastT = now; if (ms > 400 || warm++ < 15) return;
-    slow += ((ms > 42 ? 1 : 0) - slow) * 0.1;
+    slow += ((ms > 24 ? 1 : 0) - slow) * 0.1;
     if (slow > 0.75 && step < ratios.length && document.hasFocus()) { cut = ratios[step]; resize(); step++; slow = 0; }
   }
   { const reflect = road.onBeforeRender; let n = 0; road.onBeforeRender = (...a) => { if (n++ % (small || lite ? 3 : 2) === 0) reflect.apply(road, a); }; }
-  renderer.setAnimationLoop((now) => { if (active && ready && (!lite || now - lastT > 28)) { render(); tune(now); } });
+  renderer.setAnimationLoop((now) => { if (active && ready && now - lastT > 13) { render(); tune(now); } });
 
   return {
     ready: warmed,
