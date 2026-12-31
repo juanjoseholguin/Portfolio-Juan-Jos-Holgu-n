@@ -27,8 +27,8 @@ const CODE = '<Player side="A" onPlay={spin} />';
 export function createSketch(root) {
   const svg = root.querySelector('.sk-art'), pin = root.querySelector('.sk-pin'), steps = [...root.querySelectorAll('.sk-steps li')];
   svg.innerHTML = `
-    <defs><clipPath id="sk-wipe"><rect x="0" y="0" width="0" height="560" /></clipPath><linearGradient id="sk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a86" /><stop offset="1" stop-color="#ff5a36" /></linearGradient></defs>
-    <g class="sk-lines" fill="none" stroke="#33313a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${STROKES.map(([d, c, w]) => `<path pathLength="1" d="${d}"${c ? ` stroke="${c}"` : ''}${w ? ` stroke-width="${w}"` : ''} />`).join('')}</g>
+    <defs><clipPath id="sk-wipe"><rect x="0" y="0" width="0" height="560" /></clipPath><clipPath id="sk-rest"><rect x="-20" y="-60" width="840" height="680" /></clipPath><linearGradient id="sk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a86" /><stop offset="1" stop-color="#ff5a36" /></linearGradient></defs>
+    <g class="sk-lines" fill="none" stroke="#33313a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${STROKES.map(([d, c, w]) => `<path pathLength="1" d="${d}"${c === BLUE ? '' : ' clip-path="url(#sk-rest)"'}${c ? ` stroke="${c}"` : ''}${w ? ` stroke-width="${w}"` : ''} />`).join('')}</g>
     <g class="sk-real" clip-path="url(#sk-wipe)">
       <rect x="54" y="90" width="202" height="388" rx="34" fill="#15131c" /><rect x="63" y="99" width="184" height="370" rx="26" fill="#ff5a36" /><rect x="127" y="108" width="56" height="13" rx="7" fill="#15131c" />
       <g class="sk-disc"><circle cx="155" cy="220" r="66" fill="#15131c" /><g fill="none" stroke="#fff" stroke-opacity=".16"><circle cx="155" cy="220" r="56" /><circle cx="155" cy="220" r="46" /><circle cx="155" cy="220" r="36" /></g><path d="M155 220L112 176A62 62 0 0 1 146 158Z" fill="#fff" fill-opacity=".16" /><circle cx="155" cy="220" r="21" fill="#d7ff3a" /><circle cx="155" cy="211" r="3" fill="#15131c" /><circle cx="155" cy="220" r="3.4" fill="#15131c" /></g>
@@ -46,7 +46,7 @@ export function createSketch(root) {
     ${NOTES.map(([x, y, r, c, t], i) => `<g class="sk-note" data-i="${i}" data-r="${r}" data-x="${x}" data-y="${y}"><path d="M4 6H112V84H4Z" fill="#000" opacity=".12" /><path d="M0 0H112V66L96 82H0Z" fill="${c}" /><path d="M112 66L96 82V66Z" fill="#000" opacity=".16" />${t.map((l, k) => `<text x="11" y="${34 + k * 27}" fill="#22201c">${l}</text>`).join('')}</g>`).join('')}
     <g class="sk-code" opacity="0"><rect x="270" y="470" width="352" height="60" rx="14" fill="#15131c" /><text x="290" y="507" fill="#d7ff3a"></text></g>
     <g class="sk-pencil" opacity="0"><path d="M0 0L9 -24L24 -9Z" fill="#f0d2a4" /><path d="M0 0L3.4 -9L9 -3.4Z" fill="#33313a" /><path d="M9 -24L24 -9L112 -97L97 -112Z" fill="#ffc21a" /><path d="M14 -19L19 -14L107 -102L102 -107Z" fill="#e0a200" /><path d="M97 -112L112 -97L121 -106L106 -121Z" fill="#b9b5c6" /><path d="M106 -121L121 -106L129 -114Q134 -121 127 -128T114 -129Z" fill="#ff8fb8" /></g>`;
-  const $ = (s) => svg.querySelector(s), paths = [...svg.querySelectorAll('.sk-lines path')], notes = [...svg.querySelectorAll('.sk-note')], hands = [...svg.querySelectorAll('.sk-hands text')], pencil = $('.sk-pencil'), wipe = $('#sk-wipe rect'), edge = $('.sk-edge'), code = $('.sk-code'), type = $('.sk-code text');
+  const $ = (s) => svg.querySelector(s), paths = [...svg.querySelectorAll('.sk-lines path')], notes = [...svg.querySelectorAll('.sk-note')], hands = [...svg.querySelectorAll('.sk-hands text')], pencil = $('.sk-pencil'), wipe = $('#sk-wipe rect'), rest = $('#sk-rest rect'), edge = $('.sk-edge'), code = $('.sk-code'), type = $('.sk-code text');
   // Cada trazo dura según su largo, para que la mano vaya pareja
   const len = paths.map((p) => Math.sqrt(p.getTotalLength())), sum = len.reduce((a, b) => a + b, 0), full = paths.map((p) => p.getTotalLength()); let acc = 0; const span = len.map((l) => { const a = acc / sum; acc += l; return [a, acc / sum]; });
   let was = -1, spun = false;
@@ -58,7 +58,8 @@ export function createSketch(root) {
     paths.forEach((p, i) => { const t = seg(d, span[i][0], span[i][1]); p.style.visibility = t > 0 ? 'visible' : 'hidden'; p.style.strokeDashoffset = (1 - t).toFixed(4); if (t > 0 && t < 1) tip = p.getPointAtLength(full[i] * t); });
     pencil.setAttribute('opacity', tip ? 1 : 0); if (tip) pencil.setAttribute('transform', `translate(${tip.x.toFixed(1)} ${tip.y.toFixed(1)})`);
     hands.forEach((h) => { h.style.opacity = seg(k, +h.dataset.a, +h.dataset.a + 0.05); });
-    const c = seg(k, 0.6, 0.82), e = c * c * (3 - 2 * c); wipe.setAttribute('width', (e * 760).toFixed(1)); edge.setAttribute('transform', `translate(${(e * 760).toFixed(1)} 0)`); edge.setAttribute('opacity', c > 0 && c < 1 ? 1 : 0);
+    const c = seg(k, 0.6, 0.82), e = c * c * (3 - 2 * c); wipe.setAttribute('width', (e * 760).toFixed(1)); rest.setAttribute('x', (e * 780 - 20).toFixed(1)); // el lápiz se borra donde ya hay color
+    edge.setAttribute('transform', `translate(${(e * 760).toFixed(1)} 0)`); edge.setAttribute('opacity', c > 0 && c < 1 ? 1 : 0);
     const n = Math.round(seg(k, 0.83, 0.94) * CODE.length); code.setAttribute('opacity', seg(k, 0.81, 0.84).toFixed(2)); type.textContent = CODE.slice(0, n) + (n && n < CODE.length ? '|' : '');
     const live = k > 0.945; if (live !== spun) { spun = live; spin(live); }
     const s = k < 0.1 ? 0 : k < 0.6 ? 1 : k < 0.82 ? 2 : 3; steps.forEach((li, i) => { li.classList.toggle('on', i === s); li.classList.toggle('ok', i < s || k > 0.945); });
@@ -84,5 +85,15 @@ export function createSketch(root) {
   const up = () => { pen = null; }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
   tools.addEventListener('click', (e) => { const b = e.target.closest('[data-ink]'); if (!b) return; ink = b.dataset.ink; tools.querySelectorAll('[data-ink]').forEach((o) => o.setAttribute('aria-pressed', o === b)); });
   wipeBtn.addEventListener('click', () => { x.clearRect(0, 0, W, H); root.classList.remove('drawn'); });
-  return { progress };
+
+  // Se dibuja sola al llegar (unos 5 s). Si siguen bajando va más rápido, pero nunca salta partes. Al volver desde arriba, empieza de nuevo
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let k = 0, scroll = 0, seen = false, raf = 0, last = 0;
+  const tick = (now) => { raf = 0; const dt = Math.min(now - last, 50) / 1000; last = now; k = Math.min(1, k + dt * (scroll > k ? 0.42 : 0.2)); progress(k); if (k < 1 && seen) raf = requestAnimationFrame(tick); };
+  progress(0);
+  new IntersectionObserver(([e]) => {
+    seen = e.intersectionRatio >= 0.6;
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) { k = 0; progress(0); }
+    if (seen && still) progress((k = 1)); else if (seen && k < 1 && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }, { threshold: [0, 0.6] }).observe(pin);
+  return { aim: (v) => { scroll = v; } };
 }

@@ -93,7 +93,7 @@ const hero = $('[data-hero]'), work = $('[data-tunnel]'), city = $('[data-city]'
 // Frases que corren solas: cada una se repite para que la vuelta no se note
 $$('.line').forEach((l) => { const g = l.innerHTML; l.innerHTML = [0, 1, 2, 3].map((i) => `<div${i ? ' aria-hidden="true"' : ''}>${g}</div>`).join(''); });
 const sk = document.querySelector('[data-sketch]'); let desk = null;
-if (sk) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); import('./sketch.js').then((m) => { desk = m.createSketch(sk); desk.progress(clamp((scrollY - M.sk) / (M.skH - M.vh))); }).catch((err) => console.warn('sketch', err)); }, { rootMargin: '150% 0px' }).observe(sk);
+if (sk) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); import('./sketch.js').then((m) => { desk = m.createSketch(sk); }).catch((err) => console.warn('sketch', err)); }, { rootMargin: '150% 0px' }).observe(sk);
 let M = {};
 const top = (el) => el.getBoundingClientRect().top + scrollY;
 function measure() {
@@ -192,7 +192,7 @@ function frame(t) {
   if (cityApi && y + vh > M.city && y < M.city + M.cityH) cityUi.style.opacity = (1 - clamp((y - M.city) / (M.cityH - vh) * 13)).toFixed(3);
   cityApi?.progress(clamp((y - M.city) / (M.cityH - vh)), y + vh > M.city && y < M.city + M.cityH);
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('hide', scrollY > lastY && scrollY > 300); lastY = scrollY; }
-  if (desk && y + vh > M.sk && y < M.sk + M.skH) desk.progress(clamp((y - M.sk) / (M.skH - vh)));
+  if (desk && y + vh > M.sk && y < M.sk + M.skH) desk.aim(clamp((y - M.sk) / (M.skH - vh)));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

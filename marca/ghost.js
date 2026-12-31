@@ -13,7 +13,7 @@ const LINES = {
   op: 'Help Nico give them their colour back.',
   od: 'Knock twice. Someone will open.', xp: 'Leave a stamp in his passport.', 'tools-rail': 'My outfit rotation. Try one on.',
   roulette: 'Spin it. Every card is a case study.',
-  sketch: 'Watch it draw itself as you scroll.',
+  sketch: 'Watch it draw itself.',
   toolbox: 'Drop a coin, get a tool.',
   'tv-sec': 'Award-winning stop motion. Press play.',
   city: 'Cali at night. Those screens play his games.',

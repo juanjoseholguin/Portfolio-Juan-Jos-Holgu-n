@@ -1251,7 +1251,7 @@ html:not(.dark) .sound { background: rgb(0 0 0 / 0.08); }
 @keyframes run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .line { animation: none; } }
 /* La mesa de trabajo */
-.sketch { height: 340vh; } .sk-pin { position: sticky; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sketch { height: 150vh; } .sk-pin { position: sticky; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .sk-paper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
 .sk-copy { position: relative; z-index: 4; } .sk-art { overflow: visible; max-height: 86svh; }
 .sk-lines path { stroke-dasharray: 1 1; visibility: hidden; }
@@ -1265,4 +1265,4 @@ html:not(.dark) .sound { background: rgb(0 0 0 / 0.08); }
 .sk-tools [data-ink] { width: 30px; height: 30px; padding: 0; border: 3px solid #f4f1e8; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #b9b3a7; cursor: pointer; } .sk-tools [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--c); }
 .sk-clear { padding: 7px 14px; border: 1.5px solid #16130f; border-radius: 99px; background: none; color: #16130f; font: 700 0.9rem var(--grot); cursor: pointer; visibility: hidden; } .drawn .sk-clear { visibility: visible; }
 .sk-tools button:focus-visible { outline: 3px solid #2347e8; outline-offset: 4px; }
-@media (max-width: 860px) { .sketch { height: 300vh; } .sk-pin { gap: 18px; } .sk-steps { gap: 2px 18px; margin-top: 10px; font-size: 1.5rem; } .sk-tools { margin-top: 12px; font-size: 0.9rem; } .sk-art { margin-top: 14px; } }
+@media (max-width: 860px) { .sketch { height: 140vh; } .sk-pin { gap: 18px; } .sk-steps { gap: 2px 18px; margin-top: 10px; font-size: 1.5rem; } .sk-tools { margin-top: 12px; font-size: 0.9rem; } .sk-art { margin-top: 14px; } }
