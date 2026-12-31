@@ -1,20 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-30T23:40:34.256Z",
-  "window": [
-    "258404671",
-    "256507675",
-    "252246803",
-    "250619175",
-    "248445809",
-    "246316083",
-    "239441539",
-    "236184621",
-    "221835013",
-    "247885537",
-    "234035797",
-    "213687773"
-  ],
+  "syncedAt": "2026-12-31T06:30:58.941Z",
   "projects": [
     {
       "id": "260453947",
@@ -22,7 +8,8 @@
       "url": "https://www.behance.net/gallery/260453947/Overprint-a-3D-comic-book-game",
       "publishedOn": 1798186228,
       "description": "A 3D superhero adventure where every power is a way of drawing. Change the style and the whole city turns from halftone print to pencil, poster or ink. Ten missions, three villains and an open city, playable in the browser. Story, design and code by Juan José Holguín. Play it: overprint-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260453947.webp"
+      "cover": "covers/260453947.webp",
+      "coverKey": "b6e586260453947.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "259286577",
@@ -30,7 +17,8 @@
       "url": "https://www.behance.net/gallery/259286577/Open-Door-UI-UX",
       "publishedOn": 1796139419,
       "description": "A UI/UX case study: Open Door, from research and concept to final interface. See the full process on Behance.",
-      "cover": "covers/259286577.webp"
+      "cover": "covers/259286577.webp",
+      "coverKey": "42804b259286577.Y3JvcCwyNjE0LDIwNDQsNTgsMA.png"
     },
     {
       "id": "260448797",
@@ -38,7 +26,8 @@
       "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
       "publishedOn": 1798171820,
       "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260448797.webp"
+      "cover": "covers/260448797.webp",
+      "coverKey": "413a0f260448797.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260486039",
@@ -46,7 +35,8 @@
       "url": "https://www.behance.net/gallery/260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin",
       "publishedOn": 1798263106,
       "description": "A misprint and a paper cutter fight on a rooftop in the rain. Every cut costs him a layer of ink, and the film loses its colour with him. A five minute animated short set in Puerto Tinta, the city of my game Overprint. Story, animation, sound and code by Juan José Holguín. Play the game: https://overprint-game.vercel.app",
-      "cover": "covers/260486039.webp"
+      "cover": "covers/260486039.webp",
+      "coverKey": "2c24eb260486039.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "258911583",
@@ -54,7 +44,8 @@
       "url": "https://www.behance.net/gallery/258911583/LORE-Design-System-A-story-worth-keeping",
       "publishedOn": 1795448948,
       "description": "LORE. is a design system for an app that turns shared memories into a curated, editorial book. Not everything. Just what mattered. The project includes a published Foundations Library (color variables, semantic tokens, typography, spacing, grid, effects and brand stickers), a Components Library with 24 reusable components with variants, properties and states, documentation in Zeroheight and Figma, and a fully navigable prototype for desktop and mobile (88 screens each). Live case study: lore-design-system.vercel.app · Documentation (Zeroheight): zeroheight.com/4ae49e34f · Foundations Library (Figma Community): figma.com/community/file/1702745948478079515 · Components Library (Figma Community): figma.com/community/file/1702746960043696673 · Prototype: figma.com/proto/8Ob3jND79257cva1kPmCnW",
-      "cover": "covers/258911583.webp"
+      "cover": "covers/258911583.webp",
+      "coverKey": "016c08258911583.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260633019",
@@ -62,7 +53,8 @@
       "url": "https://www.behance.net/gallery/260633019/Dispensa-an-app-to-find-your-medicine",
       "publishedOn": 1798543931,
       "description": "Dispensa shows where your medicine was last seen in stock and what to do when your health insurer does not deliver it. One snapped tablet is the logo, the stock status and the clock. Working prototype for Colombia, with sample data. Concept, identity, interface and code by Juan José Holguín, with the help of AI tools. Try it: https://dispensa-co.vercel.app",
-      "cover": "covers/260633019.webp"
+      "cover": "covers/260633019.webp",
+      "coverKey": "7fc5f5260633019.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260082853",
@@ -70,7 +62,8 @@
       "url": "https://www.behance.net/gallery/260082853/Atlas-UI-A-design-system-that-themes-itself",
       "publishedOn": 1797465774,
       "description": "Atlas UI is a design system for product teams: 11 accessible React components, documented tokens and a live theme builder. Change one hue and every component follows. If a color is too light to read, Atlas darkens it until it passes WCAG AA. Designed and built by me with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://atlas-ui-rosy-rho.vercel.app",
-      "cover": "covers/260082853.webp"
+      "cover": "covers/260082853.webp",
+      "coverKey": "f59942260082853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260633055",
@@ -78,7 +71,8 @@
       "url": "https://www.behance.net/gallery/260633055/Dorsal-A-first-job-app-where-your-number-is-your-work",
       "publishedOn": 1798544133,
       "description": "Dorsal helps young people without work experience get their first proof of work. Teams of 3 or 4 solve paid problems for small businesses, and everyone starts with a 0 on their shirt that goes up with each problem solved. Working prototype with sample data: https://dorsal-app.vercel.app - Research, product design, custom lettering and a React app, made with the help of AI tools.",
-      "cover": "covers/260633055.webp"
+      "cover": "covers/260633055.webp",
+      "coverKey": "df8474260633055.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "256507675",
@@ -88,7 +82,8 @@
       "description": "Best Visual Design winner at Equinnocio Pixel Media 2026, Universidad Icesi. In Carrera a la Locura, everyday objects become racers with distinct personalities and abilities. Two to six players compete across three tracks where shortcuts, obstacles and surprise events can change the lead. Our team combined a physical board game with digital interaction and drew on 1980s arcade graphics to connect the characters, cards, tiles and packaging through bold shapes and vivid colors.",
       "views": 94,
       "appreciations": 6,
-      "cover": "covers/256507675.webp"
+      "cover": "covers/256507675.webp",
+      "coverKey": "591383256507675.Y3JvcCw0NTcxLDM1NzYsNTA5LDA.jpg"
     },
     {
       "id": "260484853",
@@ -96,7 +91,8 @@
       "url": "https://www.behance.net/gallery/260484853/Ossara-a-dark-fantasy-game-in-the-browser",
       "publishedOn": 1798259384,
       "description": "An original dark fantasy game you play in the browser: three heroes, six chapters, two bosses and a serpent you ride. Design, 3D, code and sound by Juan José Holguín. Play it at ossara-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260484853.webp"
+      "cover": "covers/260484853.webp",
+      "coverKey": "08893f260484853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260633735",
@@ -104,7 +100,8 @@
       "url": "https://www.behance.net/gallery/260633735/Blip-phone-theft-alerts-between-neighbors",
       "publishedOn": 1798544735,
       "description": "A design project: Blip, phone theft alerts between neighbors, from research and concept to final interface. See the full process on Behance.",
-      "cover": "covers/260633735.webp"
+      "cover": "covers/260633735.webp",
+      "coverKey": "6bac01260633735.Y3JvcCwyNjg0LDIxMDAsNTksMA.jpg"
     },
     {
       "id": "260484921",
@@ -112,71 +109,8 @@
       "url": "https://www.behance.net/gallery/260484921/Baluarte-an-open-world-game-in-a-walled-city",
       "publishedOn": 1798259581,
       "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260484921.webp"
-    },
-    {
-      "id": "260484991",
-      "name": "Second Sky, a superhero game with analog horror",
-      "url": "https://www.behance.net/gallery/260484991/Second-Sky-a-superhero-game-with-analog-horror",
-      "publishedOn": 1798259796,
-      "description": "An original superhero game for the browser. Another city hangs over yours, its people wear your neighbours' clothes, and three heroes have six nights to push it back. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://second-sky-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260484991.webp"
-    },
-    {
-      "id": "260312953",
-      "name": "Dayjob. Try a career for a day",
-      "url": "https://www.behance.net/gallery/260312953/Dayjob-Try-a-career-for-a-day",
-      "publishedOn": 1797927567,
-      "description": "A small 3D game for teenagers who have to pick a degree. You work one shift as a nurse, a digital designer or a chef, and leave with a card of what you liked and what you did not. Concept, game design, 3D and front-end by me. Play it at dayjob-game.vercel.app\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260312953.webp"
-    },
-    {
-      "id": "260312943",
-      "name": "Blok. Student rooms by what they really cost",
-      "url": "https://www.behance.net/gallery/260312943/Blok-Student-rooms-by-what-they-really-cost",
-      "publishedOn": 1797927557,
-      "description": "You say what you can spend a month and a 3D neighbourhood lights up the rooms that fit, with bills, internet and the trip to class already counted. Concept, UX, 3D and front-end by me, with sample homes and prices. Live at blok-rooms.vercel.app",
-      "cover": "covers/260312943.webp"
-    },
-    {
-      "id": "260312917",
-      "name": "Onfeet. A sneaker store that tells you your size",
-      "url": "https://www.behance.net/gallery/260312917/Onfeet-A-sneaker-store-that-tells-you-your-size",
-      "publishedOn": 1797927547,
-      "description": "A concept sneaker store. You say what you usually wear, Onfeet reads the reviews from people with feet like yours and picks the size. UX, interface and front-end by me. The shoes were generated with Gemini and the reviews are samples. Live at onfeet-store.vercel.app",
-      "cover": "covers/260312917.webp"
-    },
-    {
-      "id": "260312807",
-      "name": "Popstars. Cream pops you order in under a minute",
-      "url": "https://www.behance.net/gallery/260312807/Popstars-Cream-pops-you-order-in-under-a-minute",
-      "publishedOn": 1797927530,
-      "description": "Popstars is a concept brand for cream pops: the pops, the box, the street posters and a shop where you fill a box of six and send the order on WhatsApp. Modelled in Blender, designed and coded by me. Live at popstars-shop.vercel.app",
-      "cover": "covers/260312807.webp"
-    },
-    {
-      "id": "260083259",
-      "name": "Rep ? A Strength Coach That Explains Every Set",
-      "url": "https://www.behance.net/gallery/260083259/Rep-A-Strength-Coach-That-Explains-Every-Set",
-      "publishedOn": 1797466986,
-      "description": "Rep is a strength training app that works like a coach who explains every set. Most fitness apps only log sets and reps. Rep adjusts your next weight based on how the last set went and how hard it felt, and tells you why that number makes sense.\n\nIt brings together workout tracking, adaptive load changes and an AI coach you can ask questions, so training alone feels less like guessing.\n\nLive demo: https://rep-coach-eight.vercel.app",
-      "cover": "covers/260083259.webp"
-    },
-    {
-      "id": "260082991",
-      "name": "Penny · AI bookkeeping that asks before it guesses",
-      "url": "https://www.behance.net/gallery/260082991/Penny-AI-bookkeeping-that-asks-before-it-guesses",
-      "publishedOn": 1797466321,
-      "description": "Penny is an AI bookkeeping agent for freelancers. It sorts card charges, reads receipts and only files what it is sure about. Everything else goes to a review queue with its confidence and the reasons behind each guess. Correct it once and it turns that into a rule. Product design, design system and front-end by me, built with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://penny-ai-seven.vercel.app",
-      "cover": "covers/260082991.webp"
-    },
-    {
-      "id": "259082025",
-      "name": "HireFast · AI Recruiter Built with n8n & Gemini",
-      "url": "https://www.behance.net/gallery/259082025/HireFast-AI-Recruiter-Built-with-n8n-Gemini",
-      "publishedOn": 1795709706,
-      "description": "HireFast is an AI recruiter for startups: it reads, scores and replies to every job applicant in seconds. Built in n8n with Google Gemini: a real form trigger, a prompt-injection guard, a 100-point rubric with validated JSON output, Switch routing, a Google Sheets CRM with live dashboard, personalized Gmail replies and a second AI agent that sends the founders a daily executive report. Results (48 test applicants): 6 min to ~11 s per candidate, 100% response rate, 3/3 attacks blocked. Self-hosted on Docker. Team: Juan José Holguín, Francisco Madrid, Mariana Galvis, Pablo Tinoco · Universidad Icesi.",
-      "cover": "covers/259082025.webp"
+      "cover": "covers/260484921.webp",
+      "coverKey": "f62d8b260484921.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "258404671",
@@ -186,47 +120,26 @@
       "description": "What helps riders decide whether to get into a car? Our team surveyed 18 riders in Cali, Colombia, about trust in Yango Economy and compared the experience with Uber, DiDi and inDrive. We proposed interface changes to make driver identification, ride requirements, safety features and support easier to find before pickup. This independent academic project was not commissioned or endorsed by Yango and is not affiliated with the company.",
       "views": 13,
       "appreciations": 4,
-      "cover": "covers/258404671.webp"
+      "cover": "covers/258404671.webp",
+      "coverKey": "78a9bf258404671.Y3JvcCwxMzM0LDEwNDMsMzksMTY.png"
     },
     {
-      "id": "252246803",
-      "name": "CollegePrep ? Smart Budget Meal Planner",
-      "url": "https://www.behance.net/gallery/252246803/CollegePrep-Smart-Budget-Meal-Planner",
-      "publishedOn": 1783305696,
-      "description": "CollegePrep es una aplicación web diseñada para ayudar a estudiantes universitarios a planificar sus comidas de forma saludable y económica. Permite generar planes alimenticios personalizados según el presupuesto, las preferencias alimenticias y las restricciones del usuario, además de ofrecer recetas, listas de compras y seguimiento de gastos en una interfaz moderna, responsive y accesible.",
-      "views": 11,
-      "appreciations": 2,
-      "cover": "covers/252246803.webp"
+      "id": "260083259",
+      "name": "Rep ? A Strength Coach That Explains Every Set",
+      "url": "https://www.behance.net/gallery/260083259/Rep-A-Strength-Coach-That-Explains-Every-Set",
+      "publishedOn": 1797466986,
+      "description": "Rep is a strength training app that works like a coach who explains every set. Most fitness apps only log sets and reps. Rep adjusts your next weight based on how the last set went and how hard it felt, and tells you why that number makes sense.\n\nIt brings together workout tracking, adaptive load changes and an AI coach you can ask questions, so training alone feels less like guessing.\n\nLive demo: https://rep-coach-eight.vercel.app",
+      "cover": "covers/260083259.webp",
+      "coverKey": "58c962260083259.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
-      "id": "250619175",
-      "name": "Uniwell",
-      "url": "https://www.behance.net/gallery/250619175/Uniwell",
-      "publishedOn": 1780682093,
-      "description": "A design project: Uniwell, from research and concept to final interface. See the full process on Behance.",
-      "views": 60,
-      "appreciations": 2,
-      "cover": "covers/250619175.webp"
-    },
-    {
-      "id": "248445809",
-      "name": "Care Cane",
-      "url": "https://www.behance.net/gallery/248445809/Care-Cane",
-      "publishedOn": 1777447113,
-      "description": "A design project: Care Cane, from research and concept to final interface. See the full process on Behance.",
-      "views": 55,
-      "appreciations": 3,
-      "cover": "covers/248445809.webp"
-    },
-    {
-      "id": "247885537",
-      "name": "Diseño de Producto ? Premio Mario Hernández 2026",
-      "url": "https://www.behance.net/gallery/247885537/Diseno-de-Producto-Premio-Mario-Hernandez-2026",
-      "publishedOn": 1776640516,
-      "description": "Este proyecto corresponde al desarrollo de un concepto de diseño de producto en marroquinería, realizado en el marco del Premio Mario Hernández 2026, enfocado en la creación de un bolso de lujo que integra identidad de marca, diseño de patrón y exploración material.\n\nEl proceso incluyó:\n\nDesarrollo de concepto inspirado en la cultura cafetera colombiana\nDiseño de patrón geométrico con monograma (MH) aplicado sobre superficie\nExploración de materiales como cuero vegetal y acabados premium\nPropuesta formal del bolso tipo bucket bag\nVisualización mediante mockups hiperrealistas\n\nLa propuesta busca resaltar la riqueza cultural de Colombia a través de una estética contemporánea, combinando tradición artesanal con lenguaje visual de lujo.",
-      "views": 301,
-      "appreciations": 6,
-      "cover": "covers/247885537.webp"
+      "id": "259082025",
+      "name": "HireFast · AI Recruiter Built with n8n & Gemini",
+      "url": "https://www.behance.net/gallery/259082025/HireFast-AI-Recruiter-Built-with-n8n-Gemini",
+      "publishedOn": 1795709706,
+      "description": "HireFast is an AI recruiter for startups: it reads, scores and replies to every job applicant in seconds. Built in n8n with Google Gemini: a real form trigger, a prompt-injection guard, a 100-point rubric with validated JSON output, Switch routing, a Google Sheets CRM with live dashboard, personalized Gmail replies and a second AI agent that sends the founders a daily executive report. Results (48 test applicants): 6 min to ~11 s per candidate, 100% response rate, 3/3 attacks blocked. Self-hosted on Docker. Team: Juan José Holguín, Francisco Madrid, Mariana Galvis, Pablo Tinoco · Universidad Icesi.",
+      "cover": "covers/259082025.webp",
+      "coverKey": "95be15259082025.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "239441539",
@@ -236,7 +149,47 @@
       "description": "Disclaimer:\nAll videogame characters, imagery, and trademarks featured in this project are the property of their respective owners. These assets were used strictly for illustrative and educational purposes within a design study. We do not claim ownership over any third-party content. Our work is limited to the conceptual app design and user interface showcased in this project.",
       "views": 81,
       "appreciations": 4,
-      "cover": "covers/239441539.webp"
+      "cover": "covers/239441539.webp",
+      "coverKey": "d29c19239441539.Y3JvcCw4MDgsNjMyLDAsMA.jpg"
+    },
+    {
+      "id": "260082991",
+      "name": "Penny · AI bookkeeping that asks before it guesses",
+      "url": "https://www.behance.net/gallery/260082991/Penny-AI-bookkeeping-that-asks-before-it-guesses",
+      "publishedOn": 1797466321,
+      "description": "Penny is an AI bookkeeping agent for freelancers. It sorts card charges, reads receipts and only files what it is sure about. Everything else goes to a review queue with its confidence and the reasons behind each guess. Correct it once and it turns that into a rule. Product design, design system and front-end by me, built with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://penny-ai-seven.vercel.app",
+      "cover": "covers/260082991.webp",
+      "coverKey": "ff9ad3260082991.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "260633065",
+      "name": "Daywear, a photo app with a theme for every day",
+      "url": "https://www.behance.net/gallery/260633065/Daywear-a-photo-app-with-a-theme-for-every-day",
+      "description": "An app design project: Daywear, a photo app with a theme for every day, from research and concept to final interface. See the full process on Behance.",
+      "coverKey": "c7a4a3260633065.Y3JvcCwzMjMyLDI1MjgsMCww.jpg",
+      "cover": "covers/260633065.webp"
+    },
+    {
+      "id": "248445809",
+      "name": "Care Cane",
+      "url": "https://www.behance.net/gallery/248445809/Care-Cane",
+      "publishedOn": 1777447113,
+      "description": "A design project: Care Cane, from research and concept to final interface. See the full process on Behance.",
+      "views": 55,
+      "appreciations": 3,
+      "cover": "covers/248445809.webp",
+      "coverKey": "37af8e248445809.Y3JvcCw4MDgsNjMyLDAsMA.png"
+    },
+    {
+      "id": "252246803",
+      "name": "CollegePrep ? Smart Budget Meal Planner",
+      "url": "https://www.behance.net/gallery/252246803/CollegePrep-Smart-Budget-Meal-Planner",
+      "publishedOn": 1783305696,
+      "description": "CollegePrep es una aplicación web diseñada para ayudar a estudiantes universitarios a planificar sus comidas de forma saludable y económica. Permite generar planes alimenticios personalizados según el presupuesto, las preferencias alimenticias y las restricciones del usuario, además de ofrecer recetas, listas de compras y seguimiento de gastos en una interfaz moderna, responsive y accesible.",
+      "views": 11,
+      "appreciations": 2,
+      "cover": "covers/252246803.webp",
+      "coverKey": "fa278d252246803.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "236184621",
@@ -246,55 +199,66 @@
       "description": "An app design project: Moova Fitness App  Design, from research and concept to final interface. See the full process on Behance.",
       "views": 88,
       "appreciations": 6,
-      "cover": "covers/236184621.webp"
+      "cover": "covers/236184621.webp",
+      "coverKey": "9b2fe2236184621.Y3JvcCwxMTUwLDkwMCwxMjUsMA.jpg"
     },
     {
-      "id": "234035797",
-      "name": "Fitness || UX Case Study",
-      "url": "https://www.behance.net/gallery/234035797/Fitness-UX-Case-Study",
-      "publishedOn": 1757083834,
-      "description": "A design project: Fitness, from research and concept to final interface. See the full process on Behance.",
-      "views": 76,
-      "appreciations": 3,
-      "cover": "covers/234035797.webp"
+      "id": "260312917",
+      "name": "Onfeet. A sneaker store that tells you your size",
+      "url": "https://www.behance.net/gallery/260312917/Onfeet-A-sneaker-store-that-tells-you-your-size",
+      "publishedOn": 1797927547,
+      "description": "A concept sneaker store. You say what you usually wear, Onfeet reads the reviews from people with feet like yours and picks the size. UX, interface and front-end by me. The shoes were generated with Gemini and the reviews are samples. Live at onfeet-store.vercel.app",
+      "cover": "covers/260312917.webp",
+      "coverKey": "bbd28a260312917.Y3JvcCwyMDk5LDE2NDIsMCww.jpg"
     },
     {
-      "id": "221835013",
-      "name": "Titeres | Bambalina web",
-      "url": "https://www.behance.net/gallery/221835013/Titeres-Bambalina-web",
-      "publishedOn": 1742413941,
-      "description": "A web design project: Titeres, from research and concept to final interface. See the full process on Behance.",
-      "views": 70,
-      "appreciations": 1,
-      "cover": "covers/221835013.webp"
+      "id": "260484991",
+      "name": "Second Sky, a superhero game with analog horror",
+      "url": "https://www.behance.net/gallery/260484991/Second-Sky-a-superhero-game-with-analog-horror",
+      "publishedOn": 1798259796,
+      "description": "An original superhero game for the browser. Another city hangs over yours, its people wear your neighbours' clothes, and three heroes have six nights to push it back. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://second-sky-game.vercel.app\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260484991.webp",
+      "coverKey": "7ae5be260484991.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
-      "id": "246316083",
-      "name": "Lipton UI/UX Website Redesign",
-      "url": "https://www.behance.net/gallery/246316083/Lipton-UIUX-Website-Redesign",
-      "publishedOn": 1774327697,
-      "description": "This project reimagines Lipton's website with a fresh and modern approach, enhancing navigation, visual appeal, and user interaction to create a more engaging digital experience.",
-      "views": 13,
-      "appreciations": 0,
-      "cover": "covers/246316083.webp"
+      "id": "250619175",
+      "name": "Uniwell",
+      "url": "https://www.behance.net/gallery/250619175/Uniwell",
+      "publishedOn": 1780682093,
+      "description": "A design project: Uniwell, from research and concept to final interface. See the full process on Behance.",
+      "views": 60,
+      "appreciations": 2,
+      "cover": "covers/250619175.webp",
+      "coverKey": "b7b718250619175.Y3JvcCwxMzA5LDEwMjQsNjQsMA.png"
     },
     {
-      "id": "258878569",
-      "name": "LORE. Design System ? A story worth keeping",
-      "url": "https://www.behance.net/gallery/258878569/LORE-Design-System-A-story-worth-keeping",
-      "publishedOn": 1795400558,
-      "description": "LORE. is a design system for an app that turns shared memories into an editorial book. Brand, foundations, 24 components, documentation and a playable prototype. Team 5: Juan José Holguín, Dayan Miranda, Mariana Parra, Mariana Galvis Posada.",
-      "cover": "covers/258878569.webp"
+      "id": "260312943",
+      "name": "Blok. Student rooms by what they really cost",
+      "url": "https://www.behance.net/gallery/260312943/Blok-Student-rooms-by-what-they-really-cost",
+      "publishedOn": 1797927557,
+      "description": "You say what you can spend a month and a 3D neighbourhood lights up the rooms that fit, with bills, internet and the trip to class already counted. Concept, UX, 3D and front-end by me, with sample homes and prices. Live at blok-rooms.vercel.app",
+      "cover": "covers/260312943.webp",
+      "coverKey": "fc17c3260312943.Y3JvcCwyMDk5LDE2NDIsMCww.jpg"
     },
     {
-      "id": "213687773",
-      "name": "Game Design Magazine",
-      "url": "https://www.behance.net/gallery/213687773/Game-Design-Magazine",
-      "publishedOn": 1732952347,
-      "description": "A game design project: Game Design Magazine, from research and concept to final interface. See the full process on Behance.",
-      "views": 140,
-      "appreciations": 4,
-      "cover": "covers/213687773.webp"
+      "id": "260312953",
+      "name": "Dayjob. Try a career for a day",
+      "url": "https://www.behance.net/gallery/260312953/Dayjob-Try-a-career-for-a-day",
+      "publishedOn": 1797927567,
+      "description": "A small 3D game for teenagers who have to pick a degree. You work one shift as a nurse, a digital designer or a chef, and leave with a card of what you liked and what you did not. Concept, game design, 3D and front-end by me. Play it at dayjob-game.vercel.app\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260312953.webp",
+      "coverKey": "b886bf260312953.Y3JvcCwyMDk5LDE2NDIsMCww.jpg"
+    },
+    {
+      "id": "247885537",
+      "name": "Diseño de Producto ? Premio Mario Hernández 2026",
+      "url": "https://www.behance.net/gallery/247885537/Diseno-de-Producto-Premio-Mario-Hernandez-2026",
+      "publishedOn": 1776640516,
+      "description": "Este proyecto corresponde al desarrollo de un concepto de diseño de producto en marroquinería, realizado en el marco del Premio Mario Hernández 2026, enfocado en la creación de un bolso de lujo que integra identidad de marca, diseño de patrón y exploración material.\n\nEl proceso incluyó:\n\nDesarrollo de concepto inspirado en la cultura cafetera colombiana\nDiseño de patrón geométrico con monograma (MH) aplicado sobre superficie\nExploración de materiales como cuero vegetal y acabados premium\nPropuesta formal del bolso tipo bucket bag\nVisualización mediante mockups hiperrealistas\n\nLa propuesta busca resaltar la riqueza cultural de Colombia a través de una estética contemporánea, combinando tradición artesanal con lenguaje visual de lujo.",
+      "views": 301,
+      "appreciations": 6,
+      "cover": "covers/247885537.webp",
+      "coverKey": "2ac4c7247885537.Y3JvcCwzMzMzLDI2MDcsMCwxODk3.jpg"
     },
     {
       "id": "221578125",
@@ -304,17 +268,28 @@
       "description": "A motion design piece: StopMotion (Animation) Poema \"Besos de Vino\", from research and concept to final interface. See the full process on Behance.",
       "views": 37,
       "appreciations": 4,
-      "cover": "covers/221578125.webp"
+      "cover": "covers/221578125.webp",
+      "coverKey": "76ec25221578125.Y3JvcCwyMzQwLDE4MzAsMCwxMTY0.jpg"
     },
     {
-      "id": "234185511",
-      "name": "Espaiserman App",
-      "url": "https://www.behance.net/gallery/234185511/Espaiserman-App",
-      "publishedOn": 1757335881,
-      "description": "An app design project: Espaiserman App, from research and concept to final interface. See the full process on Behance.",
-      "views": 32,
-      "appreciations": 1,
-      "cover": "covers/234185511.webp"
+      "id": "234035797",
+      "name": "Fitness || UX Case Study",
+      "url": "https://www.behance.net/gallery/234035797/Fitness-UX-Case-Study",
+      "publishedOn": 1757083834,
+      "description": "A design project: Fitness, from research and concept to final interface. See the full process on Behance.",
+      "views": 76,
+      "appreciations": 3,
+      "cover": "covers/234035797.webp",
+      "coverKey": "ed496a234035797.Y3JvcCwxMzAzLDEwMTksNDEsMA.jpg"
+    },
+    {
+      "id": "206815283",
+      "name": "Telecom Logo",
+      "url": "https://www.behance.net/gallery/206815283/Telecom-Logo",
+      "publishedOn": null,
+      "cover": "covers/206815283.webp",
+      "description": "A branding project: Telecom Logo, from research and concept to final interface. See the full process on Behance.",
+      "coverKey": "8366cb206815283.Y3JvcCwxMTU2LDkwNCw0MjMsMTcx.jpg"
     },
     {
       "id": "206810163",
@@ -324,127 +299,19 @@
       "description": "A branding project: Rebranding Telecom Colombia, from research and concept to final interface. See the full process on Behance.",
       "views": 72,
       "appreciations": 4,
-      "cover": "covers/206810163.webp"
+      "cover": "covers/206810163.webp",
+      "coverKey": "38c2fd206810163.Y3JvcCwxMzgwLDEwODAsMCww.jpg"
     },
     {
-      "id": "206815283",
-      "name": "Telecom Logo",
-      "url": "https://www.behance.net/gallery/206815283/Telecom-Logo",
-      "publishedOn": null,
-      "cover": "covers/206815283.webp",
-      "description": "A branding project: Telecom Logo, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "211102061",
-      "name": "manto solar sunscreen E-Commerce",
-      "url": "https://www.behance.net/gallery/211102061/manto-solar-sunscreen-E-Commerce",
-      "publishedOn": null,
-      "cover": "covers/211102061.webp",
-      "description": "A design project: manto solar sunscreen E-Commerce, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "207340831",
-      "name": "Greenpeace Brochure",
-      "url": "https://www.behance.net/gallery/207340831/Greenpeace-Brochure",
-      "publishedOn": null,
-      "cover": "covers/207340831.webp",
-      "description": "A design project: Greenpeace Brochure, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "225070249",
-      "name": "After Hours - The Weeknd: Video Lyrics en After Effects",
-      "url": "https://www.behance.net/gallery/225070249/After-Hours-The-Weeknd-Video-Lyrics-en-After-Effects",
-      "publishedOn": null,
-      "cover": "covers/225070249.webp",
-      "description": "A design project: After Hours - The Weeknd, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "230018955",
-      "name": "The Legend of Zelda: Artbook Rococó",
-      "url": "https://www.behance.net/gallery/230018955/The-Legend-of-Zelda-Artbook-Rococo",
-      "publishedOn": null,
-      "cover": "covers/230018955.webp",
-      "description": "A design project: The Legend of Zelda, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "221577429",
-      "name": "Infografía Obra \"María Magdalena en Éxtasis\"",
-      "url": "https://www.behance.net/gallery/221577429/Infografia-Obra-Maria-Magdalena-en-Extasis",
-      "publishedOn": null,
-      "cover": "covers/221577429.webp",
-      "description": "A design project: Infografía Obra \"María Magdalena en Éxtasis\", from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "230018329",
-      "name": "Trailer Sunflower Jack",
-      "url": "https://www.behance.net/gallery/230018329/Trailer-Sunflower-Jack",
-      "publishedOn": null,
-      "cover": "covers/230018329.webp",
-      "description": "A design project: Trailer Sunflower Jack, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "200378247",
-      "name": "SHERLOCK VS. THE WORLD",
-      "url": "https://www.behance.net/gallery/200378247/SHERLOCK-VS-THE-WORLD",
-      "publishedOn": null,
-      "cover": "covers/200378247.webp",
-      "description": "A design project: SHERLOCK VS. THE WORLD, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "205225273",
-      "name": "Olympic Caligram Angel Brajas OLympic Games",
-      "url": "https://www.behance.net/gallery/205225273/Olympic-Caligram-Angel-Brajas-OLympic-Games",
-      "publishedOn": null,
-      "cover": "covers/205225273.webp",
-      "description": "A game design project: Olympic Caligram Angel Brajas OLympic Games, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "206810735",
-      "name": "Triangulo de exposición primera entrefa fotografía",
-      "url": "https://www.behance.net/gallery/206810735/Triangulo-de-exposicion-primera-entrefa-fotografia",
-      "publishedOn": null,
-      "cover": "covers/206810735.webp",
-      "description": "A design project: Triangulo de exposición primera entrefa fotografía, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "195032543",
-      "name": "Putumayo Records: Japan",
-      "url": "https://www.behance.net/gallery/195032543/Putumayo-Records-Japan",
-      "publishedOn": null,
-      "cover": "covers/195032543.webp",
-      "description": "A design project: Putumayo Records, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "192151093",
-      "name": "Holiday Stickers Juan José Holguín",
-      "url": "https://www.behance.net/gallery/192151093/Holiday-Stickers-Juan-Jos-Holguin",
-      "publishedOn": null,
-      "cover": "covers/192151093.webp",
-      "description": "A design project: Holiday Stickers Juan José Holguín, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "193297007",
-      "name": "Puss in Boots poker cards",
-      "url": "https://www.behance.net/gallery/193297007/Puss-in-Boots-poker-cards",
-      "publishedOn": null,
-      "cover": "covers/193297007.webp",
-      "description": "A design project: Puss in Boots poker cards, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "195483745",
-      "name": "Infographic: red color according to Eva Heller",
-      "url": "https://www.behance.net/gallery/195483745/Infographic-red-color-according-to-Eva-Heller",
-      "publishedOn": null,
-      "cover": "covers/195483745.webp",
-      "description": "A design project: Infographic, from research and concept to final interface. See the full process on Behance."
-    },
-    {
-      "id": "195829491",
-      "name": "self-portrait: colors of my personality",
-      "url": "https://www.behance.net/gallery/195829491/self-portrait-colors-of-my-personality",
-      "publishedOn": null,
-      "cover": "covers/195829491.webp",
-      "description": "A design project: self-portrait, from research and concept to final interface. See the full process on Behance."
+      "id": "213687773",
+      "name": "Game Design Magazine",
+      "url": "https://www.behance.net/gallery/213687773/Game-Design-Magazine",
+      "publishedOn": 1732952347,
+      "description": "A game design project: Game Design Magazine, from research and concept to final interface. See the full process on Behance.",
+      "views": 140,
+      "appreciations": 4,
+      "cover": "covers/213687773.webp",
+      "coverKey": "2294ae213687773.Y3JvcCwxMzA5LDEwMjQsMjU2LDA.png"
     }
   ]
 }
