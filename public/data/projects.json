@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2027-01-01T21:28:16.759Z",
+  "syncedAt": "2027-01-01T23:44:19.203Z",
   "projects": [
     {
       "id": "260753811",
@@ -90,7 +90,7 @@
       "publishedOn": 1797465774,
       "description": "Atlas UI is a design system for product teams: 11 accessible React components, documented tokens and a live theme builder. Change one hue and every component follows. If a color is too light to read, Atlas darkens it until it passes WCAG AA. Designed and built by me with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://atlas-ui-rosy-rho.vercel.app",
       "cover": "covers/260082853.webp",
-      "coverKey": "f59942260082853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+      "coverKey": "316dd8260082853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260448797",
@@ -204,7 +204,7 @@
       "publishedOn": 1797466321,
       "description": "Penny is an AI bookkeeping agent for freelancers. It sorts card charges, reads receipts and only files what it is sure about. Everything else goes to a review queue with its confidence and the reasons behind each guess. Correct it once and it turns that into a rule. Product design, design system and front-end by me, built with React 19, TypeScript, Vite and Tailwind 4. Live demo: https://penny-ai-seven.vercel.app",
       "cover": "covers/260082991.webp",
-      "coverKey": "ff9ad3260082991.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+      "coverKey": "670b8a260082991.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260633065",
