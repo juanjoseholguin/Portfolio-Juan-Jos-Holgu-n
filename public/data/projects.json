@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2026-12-31T23:39:29.438Z",
+  "syncedAt": "2027-01-01T07:00:45.610Z",
   "projects": [
     {
       "id": "260753811",
@@ -8,7 +8,7 @@
       "url": "https://www.behance.net/gallery/260753811/Blanco-del-Valle-a-loud-rebrand-concept-%28unofficial%29",
       "publishedOn": 1798753122,
       "description": "A personal rebrand concept for Aguardiente Blanco del Valle, the anise spirit of Cali, Colombia. The letters climb and drop like El Valle, the flat land between two mountain ranges where the city sits. Four loud packs, four everyday bottles and four editions for local dates, plus a short trailer. Not affiliated with the brand or with Industria de Licores del Valle. Made with the help of artificial intelligence.",
-      "coverKey": "340743260753811.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "coverKey": "456d40260753811.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
       "cover": "covers/260753811.webp"
     },
     {
@@ -46,6 +46,15 @@
       "description": "Dispensa shows where your medicine was last seen in stock and what to do when your health insurer does not deliver it. One snapped tablet is the logo, the stock status and the clock. Working prototype for Colombia, with sample data. Concept, identity, interface and code by Juan José Holguín, with the help of AI tools. Try it: https://dispensa-co.vercel.app",
       "cover": "covers/260633019.webp",
       "coverKey": "7fc5f5260633019.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "260757975",
+      "name": "Kodak: a rebrand drawn by light (unofficial)",
+      "url": "https://www.behance.net/gallery/260757975/Kodak-a-rebrand-drawn-by-light-%28unofficial%29",
+      "publishedOn": 1798772318,
+      "description": "A personal rebrand concept for Kodak, now that young people are buying film again. The logo is five frames of film and the light draws the letters. The five films spell the name on a shelf, and on the camera the O is the lens, the D is the flash and the A is the viewfinder. Identity, packaging, a post-it-back camera and an app that lights up one letter a day while you wait. Unofficial concept, not affiliated with Kodak. Made with the help of artificial intelligence.",
+      "coverKey": "04a6d4260757975.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "cover": "covers/260757975.webp"
     },
     {
       "id": "260749275",
@@ -104,17 +113,6 @@
       "coverKey": "591383256507675.Y3JvcCw0NTcxLDM1NzYsNTA5LDA.jpg"
     },
     {
-      "id": "258404671",
-      "name": "Yango | Rider Trust Research & UX/UI Redesign",
-      "url": "https://www.behance.net/gallery/258404671/Yango-Rider-Trust-Research-UXUI-Redesign",
-      "publishedOn": 1794494076,
-      "description": "What helps riders decide whether to get into a car? Our team surveyed 18 riders in Cali, Colombia, about trust in Yango Economy and compared the experience with Uber, DiDi and inDrive. We proposed interface changes to make driver identification, ride requirements, safety features and support easier to find before pickup. This independent academic project was not commissioned or endorsed by Yango and is not affiliated with the company.",
-      "views": 13,
-      "appreciations": 4,
-      "cover": "covers/258404671.webp",
-      "coverKey": "78a9bf258404671.Y3JvcCwxMzM0LDEwNDMsMzksMTY.png"
-    },
-    {
       "id": "260730263",
       "name": "Doomtoll - Dark Fantasy Action Game",
       "url": "https://www.behance.net/gallery/260730263/Doomtoll-Dark-Fantasy-Action-Game",
@@ -158,6 +156,17 @@
       "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
       "cover": "covers/260484921.webp",
       "coverKey": "f62d8b260484921.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "258404671",
+      "name": "Yango | Rider Trust Research & UX/UI Redesign",
+      "url": "https://www.behance.net/gallery/258404671/Yango-Rider-Trust-Research-UXUI-Redesign",
+      "publishedOn": 1794494076,
+      "description": "What helps riders decide whether to get into a car? Our team surveyed 18 riders in Cali, Colombia, about trust in Yango Economy and compared the experience with Uber, DiDi and inDrive. We proposed interface changes to make driver identification, ride requirements, safety features and support easier to find before pickup. This independent academic project was not commissioned or endorsed by Yango and is not affiliated with the company.",
+      "views": 13,
+      "appreciations": 4,
+      "cover": "covers/258404671.webp",
+      "coverKey": "78a9bf258404671.Y3JvcCwxMzM0LDEwNDMsMzksMTY.png"
     },
     {
       "id": "260083259",
