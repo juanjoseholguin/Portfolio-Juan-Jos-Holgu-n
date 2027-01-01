@@ -15,11 +15,10 @@ const esc = (value = '') =>
 
 const dataUrl = (file) => `${import.meta.env.BASE_URL}data/${file}`;
 const number = new Intl.NumberFormat('en-US');
-const yearOf = (seconds) => (seconds ? new Date(seconds * 1000).getFullYear() : '');
 const firstParagraph = (text = '') => text.split(/\n\s*\n/)[0].trim();
 
 function projectMeta(p) {
-  const parts = [yearOf(p.publishedOn)];
+  const parts = [];
   if (p.views) parts.push(`${number.format(p.views)} views`);
   return parts.filter(Boolean).join(', ');
 }
