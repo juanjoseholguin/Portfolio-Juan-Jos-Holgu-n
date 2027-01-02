@@ -1,15 +1,24 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2027-01-01T23:44:19.203Z",
+  "syncedAt": "2027-01-02T06:30:42.675Z",
   "projects": [
     {
       "id": "260753811",
       "name": "Blanco del Valle: a loud rebrand concept (unofficial)",
       "url": "https://www.behance.net/gallery/260753811/Blanco-del-Valle-a-loud-rebrand-concept-%28unofficial%29",
       "publishedOn": 1798753122,
-      "description": "A personal rebrand concept for Aguardiente Blanco del Valle, the anise spirit of Cali, Colombia. The letters climb and drop like El Valle, the flat land between two mountain ranges where the city sits. Four loud packs, four everyday bottles and four editions for local dates, plus a short trailer. Not affiliated with the brand or with Industria de Licores del Valle. Made with the help of artificial intelligence.",
+      "description": "A personal rebrand concept for Aguardiente Blanco del Valle, the anise spirit of Cali, Colombia. The letters climb and drop like El Valle, the flat land between two mountain ranges where the city sits. Four loud packs, four everyday bottles and four editions for local dates, plus a short trailer. Not affiliated with the brand or with Industria de Licores del Valle.",
       "coverKey": "456d40260753811.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
       "cover": "covers/260753811.webp"
+    },
+    {
+      "id": "259286577",
+      "name": "Open Door: a community app for new housing projects",
+      "url": "https://www.behance.net/gallery/259286577/Open-Door-a-community-app-for-new-housing-projects",
+      "publishedOn": 1796139419,
+      "description": "Buying a home off-plan means years of waiting with little news. Open Door keeps future neighbors informed and connected from the purchase to the first year in the building: progress updates, delivery steps, an agenda and a community that starts before move-in. UX research, journey map, interface and a working web app, made as a team at Universidad Icesi.",
+      "cover": "covers/259286577.webp",
+      "coverKey": "42804b259286577.Y3JvcCwyNjE0LDIwNDQsNTgsMA.png"
     },
     {
       "id": "260453947",
@@ -21,13 +30,13 @@
       "coverKey": "b6e586260453947.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
-      "id": "259286577",
-      "name": "Open Door UI UX",
-      "url": "https://www.behance.net/gallery/259286577/Open-Door-UI-UX",
-      "publishedOn": 1796139419,
-      "description": "A UI/UX case study: Open Door, from research and concept to final interface. See the full process on Behance.",
-      "cover": "covers/259286577.webp",
-      "coverKey": "42804b259286577.Y3JvcCwyNjE0LDIwNDQsNTgsMA.png"
+      "id": "260633019",
+      "name": "Dispensa, an app to find your medicine",
+      "url": "https://www.behance.net/gallery/260633019/Dispensa-an-app-to-find-your-medicine",
+      "publishedOn": 1798543931,
+      "description": "Dispensa shows where your medicine was last seen in stock and what to do when your health insurer does not deliver it. One snapped tablet is the logo, the stock status and the clock. Working prototype for Colombia, with sample data. Concept, identity, interface and code by Juan José Holguín. Try it: https://dispensa-co.vercel.app",
+      "cover": "covers/260633019.webp",
+      "coverKey": "7fc5f5260633019.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "258911583",
@@ -39,20 +48,31 @@
       "coverKey": "432e59258911583.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
-      "id": "260633019",
-      "name": "Dispensa, an app to find your medicine",
-      "url": "https://www.behance.net/gallery/260633019/Dispensa-an-app-to-find-your-medicine",
-      "publishedOn": 1798543931,
-      "description": "Dispensa shows where your medicine was last seen in stock and what to do when your health insurer does not deliver it. One snapped tablet is the logo, the stock status and the clock. Working prototype for Colombia, with sample data. Concept, identity, interface and code by Juan José Holguín, with the help of AI tools. Try it: https://dispensa-co.vercel.app",
-      "cover": "covers/260633019.webp",
-      "coverKey": "7fc5f5260633019.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+      "id": "260486039",
+      "name": "Wet Ink, an animated short by Juan José Holguín",
+      "url": "https://www.behance.net/gallery/260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin",
+      "publishedOn": 1798263106,
+      "description": "A misprint and a paper cutter fight on a rooftop in the rain. Every cut costs him a layer of ink, and the film loses its colour with him. A five minute animated short set in Puerto Tinta, the city of my game Overprint. Story, animation, sound and code by Juan José Holguín. Play the game: https://overprint-game.vercel.app",
+      "cover": "covers/260486039.webp",
+      "coverKey": "2c24eb260486039.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "258404671",
+      "name": "Yango | Rider Trust Research & UX/UI Redesign",
+      "url": "https://www.behance.net/gallery/258404671/Yango-Rider-Trust-Research-UXUI-Redesign",
+      "publishedOn": 1794494076,
+      "description": "What helps riders decide whether to get into a car? Our team surveyed 18 riders in Cali, Colombia, about trust in Yango Economy and compared the experience with Uber, DiDi and inDrive. We proposed interface changes to make driver identification, ride requirements, safety features and support easier to find before pickup. This independent academic project was not commissioned or endorsed by Yango and is not affiliated with the company.",
+      "views": 13,
+      "appreciations": 4,
+      "cover": "covers/258404671.webp",
+      "coverKey": "78a9bf258404671.Y3JvcCwxMzM0LDEwNDMsMzksMTY.png"
     },
     {
       "id": "260757975",
       "name": "Kodak: a rebrand drawn by light (unofficial)",
       "url": "https://www.behance.net/gallery/260757975/Kodak-a-rebrand-drawn-by-light-%28unofficial%29",
       "publishedOn": 1798772318,
-      "description": "A personal rebrand concept for Kodak, now that young people are buying film again. The logo is five frames of film and the light draws the letters. The five films spell the name on a shelf, and on the camera the O is the lens, the D is the flash and the A is the viewfinder. Identity, packaging, a post-it-back camera and an app that lights up one letter a day while you wait. Unofficial concept, not affiliated with Kodak. Made with the help of artificial intelligence.",
+      "description": "A personal rebrand concept for Kodak, now that young people are buying film again. The logo is five frames of film and the light draws the letters. The five films spell the name on a shelf, and on the camera the O is the lens, the D is the flash and the A is the viewfinder. Identity, packaging, a post-it-back camera and an app that lights up one letter a day while you wait. Unofficial concept, not affiliated with Kodak.",
       "coverKey": "04a6d4260757975.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
       "cover": "covers/260757975.webp"
     },
@@ -70,18 +90,9 @@
       "name": "mio, en clave. Rebranding conceptual del MIO de Cali",
       "url": "https://www.behance.net/gallery/260754777/mio-en-clave-Rebranding-conceptual-del-MIO-de-Cali",
       "publishedOn": 1798757034,
-      "description": "Concepto personal, no oficial, de marca, buses, estaciones, tarjeta y app para el MIO. La palabra \"mio\" tiene cinco trazos y la clave de la salsa tiene cinco golpes. De ahí sale todo, incluida una app que te avisa en el bolsillo cuándo bajarte para que no saques el celular. Sin relación con el MIO, Metro Cali ni la Alcaldía de Cali.\n\nEnglish: An unofficial concept rebrand of MIO, the bus rapid transit system in Cali, Colombia. The word \"mio\" has five strokes and salsa's clave has five beats, so the same 3-2 pattern shapes the logo, bus doors, stations and app. In a 2025 city survey, 59% of respondents said they avoid using their phone on the trip, so the app vibrates in your pocket: three taps to get ready, two to get off. Made with the help of artificial intelligence. Not affiliated with MIO, Metro Cali or the City of Cali.",
+      "description": "Concepto personal, no oficial, de marca, buses, estaciones, tarjeta y app para el MIO. La palabra \"mio\" tiene cinco trazos y la clave de la salsa tiene cinco golpes. De ahí sale todo, incluida una app que te avisa en el bolsillo cuándo bajarte para que no saques el celular. Sin relación con el MIO, Metro Cali ni la Alcaldía de Cali.\n\nEnglish: An unofficial concept rebrand of MIO, the bus rapid transit system in Cali, Colombia. The word \"mio\" has five strokes and salsa's clave has five beats, so the same 3-2 pattern shapes the logo, bus doors, stations and app. In a 2025 city survey, 59% of respondents said they avoid using their phone on the trip, so the app vibrates in your pocket: three taps to get ready, two to get off. Not affiliated with MIO, Metro Cali or the City of Cali.",
       "coverKey": "7f2412260754777.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
       "cover": "covers/260754777.webp"
-    },
-    {
-      "id": "260486039",
-      "name": "Wet Ink, an animated short by Juan José Holguín",
-      "url": "https://www.behance.net/gallery/260486039/Wet-Ink-an-animated-short-by-Juan-Jos-Holguin",
-      "publishedOn": 1798263106,
-      "description": "A misprint and a paper cutter fight on a rooftop in the rain. Every cut costs him a layer of ink, and the film loses its colour with him. A five minute animated short set in Puerto Tinta, the city of my game Overprint. Story, animation, sound and code by Juan José Holguín. Play the game: https://overprint-game.vercel.app",
-      "cover": "covers/260486039.webp",
-      "coverKey": "2c24eb260486039.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260082853",
@@ -102,17 +113,6 @@
       "coverKey": "413a0f260448797.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
-      "id": "256507675",
-      "name": "Carrera a la Locura | Board Game & Visual Identity",
-      "url": "https://www.behance.net/gallery/256507675/Carrera-a-la-Locura-Board-Game-Visual-Identity",
-      "publishedOn": 1790849037,
-      "description": "Best Visual Design winner at Equinnocio Pixel Media 2026, Universidad Icesi. In Carrera a la Locura, everyday objects become racers with distinct personalities and abilities. Two to six players compete across three tracks where shortcuts, obstacles and surprise events can change the lead. Our team combined a physical board game with digital interaction and drew on 1980s arcade graphics to connect the characters, cards, tiles and packaging through bold shapes and vivid colors.",
-      "views": 94,
-      "appreciations": 6,
-      "cover": "covers/256507675.webp",
-      "coverKey": "591383256507675.Y3JvcCw0NTcxLDM1NzYsNTA5LDA.jpg"
-    },
-    {
       "id": "260730263",
       "name": "Doomtoll - Dark Fantasy Action Game",
       "url": "https://www.behance.net/gallery/260730263/Doomtoll-Dark-Fantasy-Action-Game",
@@ -128,7 +128,18 @@
       "publishedOn": 1798544133,
       "description": "Dorsal helps young people without work experience get their first proof of work. Teams of 3 or 4 solve paid problems for small businesses, and everyone starts with a 0 on their shirt that goes up with each problem solved. Working prototype with sample data: https://dorsal-app.vercel.app - Research, product design, custom lettering and a React app, made with the help of AI tools.",
       "cover": "covers/260633055.webp",
-      "coverKey": "df8474260633055.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+      "coverKey": "ec7742260633055.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "256507675",
+      "name": "Carrera a la Locura | Board Game & Visual Identity",
+      "url": "https://www.behance.net/gallery/256507675/Carrera-a-la-Locura-Board-Game-Visual-Identity",
+      "publishedOn": 1790849037,
+      "description": "Best Visual Design winner at Equinnocio Pixel Media 2026, Universidad Icesi. In Carrera a la Locura, everyday objects become racers with distinct personalities and abilities. Two to six players compete across three tracks where shortcuts, obstacles and surprise events can change the lead. Our team combined a physical board game with digital interaction and drew on 1980s arcade graphics to connect the characters, cards, tiles and packaging through bold shapes and vivid colors.",
+      "views": 94,
+      "appreciations": 6,
+      "cover": "covers/256507675.webp",
+      "coverKey": "591383256507675.Y3JvcCw0NTcxLDM1NzYsNTA5LDA.jpg"
     },
     {
       "id": "260484853",
@@ -156,17 +167,6 @@
       "description": "An original open world game for the browser, set in Santa Brisa, a made-up walled city by the Caribbean with Cartagena in mind. A courier, a motorbike and a neighbourhood worth defending. Design, 3D, code and sound by Juan José Holguín.\n\nPlay it free: https://baluarte-game.vercel.app\n\nBuilt with AI-assisted development.",
       "cover": "covers/260484921.webp",
       "coverKey": "f62d8b260484921.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
-    },
-    {
-      "id": "258404671",
-      "name": "Yango | Rider Trust Research & UX/UI Redesign",
-      "url": "https://www.behance.net/gallery/258404671/Yango-Rider-Trust-Research-UXUI-Redesign",
-      "publishedOn": 1794494076,
-      "description": "What helps riders decide whether to get into a car? Our team surveyed 18 riders in Cali, Colombia, about trust in Yango Economy and compared the experience with Uber, DiDi and inDrive. We proposed interface changes to make driver identification, ride requirements, safety features and support easier to find before pickup. This independent academic project was not commissioned or endorsed by Yango and is not affiliated with the company.",
-      "views": 13,
-      "appreciations": 4,
-      "cover": "covers/258404671.webp",
-      "coverKey": "78a9bf258404671.Y3JvcCwxMzM0LDEwNDMsMzksMTY.png"
     },
     {
       "id": "260083259",
