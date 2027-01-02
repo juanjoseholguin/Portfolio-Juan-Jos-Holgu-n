@@ -1,6 +1,6 @@
 {
   "username": "juanjoseholguin",
-  "syncedAt": "2027-01-02T06:30:42.675Z",
+  "syncedAt": "2027-01-02T16:19:53.549Z",
   "projects": [
     {
       "id": "260753811",
@@ -37,6 +37,15 @@
       "description": "Dispensa shows where your medicine was last seen in stock and what to do when your health insurer does not deliver it. One snapped tablet is the logo, the stock status and the clock. Working prototype for Colombia, with sample data. Concept, identity, interface and code by Juan José Holguín. Try it: https://dispensa-co.vercel.app",
       "cover": "covers/260633019.webp",
       "coverKey": "7fc5f5260633019.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
+    },
+    {
+      "id": "260802295",
+      "name": "Sereno, the collabs Colombia never got",
+      "url": "https://www.behance.net/gallery/260802295/Sereno-the-collabs-Colombia-never-got",
+      "publishedOn": 1798897943,
+      "description": "A 3D concept store behind wet glass. Twenty-four pieces join global streetwear brands with Colombian ones, and with crafts and landscapes everybody here knows. You wipe the fog, push the cloth and take each garment apart. Unofficial concept, not affiliated with any of the brands. Nothing is for sale.",
+      "coverKey": "04b847260802295.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
+      "cover": "covers/260802295.webp"
     },
     {
       "id": "258911583",
@@ -104,15 +113,6 @@
       "coverKey": "316dd8260082853.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
-      "id": "260448797",
-      "name": "Meeting Point: a game to practise emergencies",
-      "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
-      "publishedOn": 1798171820,
-      "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.\n\nBuilt with AI-assisted development.",
-      "cover": "covers/260448797.webp",
-      "coverKey": "413a0f260448797.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
-    },
-    {
       "id": "260730263",
       "name": "Doomtoll - Dark Fantasy Action Game",
       "url": "https://www.behance.net/gallery/260730263/Doomtoll-Dark-Fantasy-Action-Game",
@@ -120,6 +120,15 @@
       "description": "An original first-person dark fantasy game for the browser. King Hush stole the tongue out of every bell so morning would never come. He missed one. You swing it as a mace, with a talking candle as your only light. Identity, lettering, key art, trailer, music, five places and four bosses, playable on computer and phone. Made with the help of artificial intelligence.",
       "coverKey": "e452fc260730263.Y3JvcCwxNjE2LDEyNjQsMCww.jpg",
       "cover": "covers/260730263.webp"
+    },
+    {
+      "id": "260448797",
+      "name": "Meeting Point: a game to practise emergencies",
+      "url": "https://www.behance.net/gallery/260448797/Meeting-Point-a-game-to-practise-emergencies",
+      "publishedOn": 1798171820,
+      "description": "Meeting Point is a first-person game about five emergencies: earthquake, flood, landslide, volcano and tsunami. When it is time to decide, time stops. You choose, you find out why, and you can try again. It runs in the browser, works as study cards on a phone, and every right answer links to the official guide it comes from. Concept, design, 3D, sound and code by Juan José Holguín. It is a learning game, not official training.\n\nBuilt with AI-assisted development.",
+      "cover": "covers/260448797.webp",
+      "coverKey": "413a0f260448797.Y3JvcCwxNjE2LDEyNjQsMCww.jpg"
     },
     {
       "id": "260633055",
