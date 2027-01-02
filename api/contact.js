@@ -1,10 +1,12 @@
 /* Formulario de contacto de /marca: envía el mensaje al correo de Juan José con Resend. */
+import { blocked } from './_guard.js';
 const TO = process.env.CONTACT_TO || 'juanjoseholguindesign@gmail.com';
 const FROM = process.env.CONTACT_FROM || 'holguín · portfolio <onboarding@resend.dev>';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method' });
+  if (blocked(req, res, { max: 5, minutes: 10 })) return;
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(503).json({ ok: false, error: 'not_configured' });
 

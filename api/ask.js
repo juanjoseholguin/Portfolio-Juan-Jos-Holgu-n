@@ -1,4 +1,5 @@
 /* Glitch, el fantasma del portafolio: responde preguntas sobre la carrera de Juan José con Vercel AI Gateway. */
+import { blocked } from './_guard.js';
 import { generateText } from 'ai';
 
 const FACTS = `
@@ -43,6 +44,7 @@ ${FACTS}`;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  if (blocked(req, res, { max: 20, minutes: 10 })) return;
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
   const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
   const messages = history
